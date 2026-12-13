@@ -343,11 +343,10 @@ a {
   color: var(--ink);
 }
 
-// Status chip used on project cards and pages
+// Status labels can wrap within narrow cards.
 .status-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
+  display: inline-block;
+  max-inline-size: 100%;
   padding: 0.15rem 0.55rem;
   border-radius: var(--radius-pill);
   border: 1px solid color-mix(in srgb, var(--accent-live) 45%, transparent);
@@ -357,7 +356,7 @@ a {
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.02em;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .tag-list {
