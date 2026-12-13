@@ -1,4 +1,4 @@
-import { formatProfileDate, formatProfileRange } from './profileDates';
+import { formatProfileDate, formatProfileRange } from './profileDates.js';
 
 const ISSUERS = {
   google: 'Google Cloud',

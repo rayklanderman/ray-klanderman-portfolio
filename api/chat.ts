@@ -1,12 +1,12 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { CREDENTIALS, credentialIssuer, credentialPeriod } from '../src/data/credentials';
-import { EDUCATION } from '../src/data/education';
-import { ROLES } from '../src/data/experience';
-import { EXPERTISE } from '../src/data/expertise';
-import { formatProfileDate, formatProfileRange } from '../src/data/profileDates';
-import { PROJECTS, getProjectBySlug, projectPath, publicRepoUrl } from '../src/data/projects';
-import { LINKS, PERSON, SITE_URL } from '../src/data/site';
-import en from '../src/i18n/en.json';
+import { CREDENTIALS, credentialIssuer, credentialPeriod } from '../src/data/credentials.js';
+import { EDUCATION } from '../src/data/education.js';
+import { ROLES } from '../src/data/experience.js';
+import { EXPERTISE } from '../src/data/expertise.js';
+import { formatProfileDate, formatProfileRange } from '../src/data/profileDates.js';
+import { PROJECTS, getProjectBySlug, projectPath, publicRepoUrl } from '../src/data/projects.js';
+import { LINKS, PERSON, SITE_URL } from '../src/data/site.js';
+import en from '../src/i18n/en.json' with { type: 'json' };
 
 const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
