@@ -47,7 +47,7 @@ describe('ProjectPage', () => {
 });
 
 describe('Projects filter', () => {
-  it('filters featured and gallery projects by category', async () => {
+  it('shows each project once and filters all cards under one Projects heading', async () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter>
@@ -56,16 +56,31 @@ describe('Projects filter', () => {
     );
     const all = screen.getByRole('button', { name: 'All' });
     expect(all).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText('Showing 13 projects')).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 2 })).toEqual([
+      screen.getByRole('heading', { name: 'Projects', level: 2 }),
+    ]);
+    const cards = screen.getAllByRole('heading', { level: 3 });
+    expect(cards).toHaveLength(17);
+    expect(new Set(cards.map((card) => card.textContent)).size).toBe(17);
+    expect(cards.slice(0, 4).map((card) => card.textContent)).toEqual([
+      'AI Health Chat',
+      'TutaLearn',
+      'Sauti Mtaani Nairobi',
+      'DevRay DataLab MCP',
+    ]);
+    expect(screen.getByText('Showing 17 projects')).toBeInTheDocument();
 
     const ml = screen.getByRole('button', { name: 'Machine Learning & Data' });
     await user.click(ml);
     expect(ml).toHaveAttribute('aria-pressed', 'true');
     expect(all).toHaveAttribute('aria-pressed', 'false');
-    expect(screen.getByText('Showing 1 project')).toBeInTheDocument();
+    expect(screen.getByText('Showing 5 projects')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Movie Recommendation Project' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'DevRay DataLab MCP' })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'AI Health Chat' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'More projects' })).not.toBeInTheDocument();
+
+    await user.click(all);
+    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(17);
   });
 });
 

@@ -92,8 +92,38 @@
     font-size: 1.08rem;
     color: var(--text-color);
     max-width: var(--measure);
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.25rem;
     text-wrap: pretty;
+  }
+
+  &__evidence {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+
+    @media (max-width: 760px) {
+      justify-content: center;
+    }
+  }
+
+  &__evidence-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+
+    strong {
+      color: var(--text-color);
+      font-weight: 600;
+    }
+  }
+
+  &__evidence-separator {
+    opacity: 0.4;
   }
 
   &__ctas {

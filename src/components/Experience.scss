@@ -1,18 +1,3 @@
-.experience-columns {
-  display: grid;
-  grid-template-columns: 3fr 2fr;
-  gap: 2.5rem;
-
-  @media (max-width: 860px) {
-    grid-template-columns: 1fr;
-  }
-
-  &__title {
-    font-size: 1.15rem;
-    margin-bottom: 1rem;
-  }
-}
-
 .timeline {
   list-style: none;
   border-left: 2px solid var(--border-strong);

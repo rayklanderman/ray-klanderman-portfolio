@@ -17,8 +17,6 @@
   "projects": {
     "title": "Projects",
     "subtitle": "Applied AI products, ML systems and web and mobile apps that I build end to end as full-stack and AI engineer, with case studies on the engineering decisions behind them.",
-    "featured": "Featured case studies",
-    "more": "More projects",
     "filterLabel": "Filter projects by category",
     "filterAll": "All",
     "showing_one": "Showing {{count}} project",
@@ -45,7 +43,7 @@
         "status": "In progress",
         "description": [
           "Cumulative GPA 3.98; 57 of 120 credits earned (as of September 2026)",
-          "Honours: President’s List, Term 6",
+          "Honours: President's List, Term 6",
           "November 2026 term: Software Engineering 1, Data Structures, Globalization and World Literature"
         ],
         "skills": []
@@ -64,6 +62,51 @@
           "Software Development",
           "IT Infrastructure",
           "Project Management"
+        ]
+      },
+      "stanford_pai": {
+        "name": "Stanford Probability for AI",
+        "type": "completed",
+        "institution": "Stanford University, Stanford Engineering",
+        "period": "Oct 12 – Nov 23, 2026",
+        "status": "Completed",
+        "description": [
+          "Certificate of Completion (non-credit programme)",
+          "Based on material from Stanford CS109: probability, conditional probabilities, independence, random variables, probabilistic models, gradient ascent, maximum likelihood, logistic regression, data splits, deep learning, AI alignment",
+          "Attended 5+ live sections; completed all lessons; final project verified by course staff; earned Final Project badge",
+          "Credential ID: x90tlv",
+          "Verify Certificate: https://pai.stanford.edu/pai1/certificate/x90tlv",
+          "Explore Project Portfolio: https://pai.stanford.edu/pai1/portfolio/vkT4Pq7wygeZK6dn3nSriEKgOXG3",
+          "Instructor: Christopher James Piech; Advisor: Mehran Sahami"
+        ],
+        "skills": [
+          "Probability for AI",
+          "Model Editing",
+          "Probability Calibration",
+          "Statistical Inference",
+          "Bootstrap Confidence Intervals",
+          "Maximum Likelihood Estimation",
+          "Logistic Regression",
+          "Deep Learning",
+          "AI Alignment"
+        ]
+      },
+      "tokyo_gci": {
+        "name": "GCI World 2026 (Matsuo-Iwasawa Lab)",
+        "type": "completed",
+        "institution": "University of Tokyo",
+        "period": "2026",
+        "status": "Completed",
+        "description": [
+          "GCI World 2026 Winter final assignment",
+          "Profit-Targeted Churn Retention: ~100k telecom records, 113 features, LightGBM/XGBoost, ROC-AUC 0.698, modelled net profit ~$49.5k/month per 100k customers, ROI 74%, sensitivity analysis, proposed randomised pilot"
+        ],
+        "skills": [
+          "Applied Machine Learning",
+          "Decision Analytics",
+          "LightGBM",
+          "XGBoost",
+          "Cost-Sensitive Learning"
         ]
       },
       "alx_ds": {
@@ -152,6 +195,183 @@
         "skills": [
           "Python",
           "Programming Fundamentals"
+        ]
+      },
+      "google_certs": {
+        "name": "Google Cloud Certifications & Skill Badges",
+        "type": "completed",
+        "institution": "Google Cloud",
+        "period": "2023 – Present",
+        "status": "Completed",
+        "description": [
+          "Professional Cloud Architect (certified, expires Jul 2028)",
+          "27 skill badges (Silver League, 20,106 points): Cloud Run, Cloud Build, Cloud Functions, Cloud Storage, Pub/Sub, IAM, Security, GKE, Vertex AI, Prompt Design, MLOps, Serverless, Load Balancing, App Dev Environment"
+        ],
+        "skills": [
+          "Google Cloud Architecture",
+          "Cloud Security",
+          "Serverless",
+          "Kubernetes (GKE)",
+          "Vertex AI",
+          "MLOps",
+          "Prompt Engineering"
+        ]
+      },
+      "oracle_ai": {
+        "name": "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate",
+        "type": "completed",
+        "institution": "Oracle",
+        "period": "2025",
+        "status": "Completed",
+        "description": [
+          "Foundational AI/ML concepts and practical applications within OCI, including generative AI, LLMs, and OCI AI services",
+          "Expires October 2027"
+        ],
+        "skills": [
+          "AI & ML Fundamentals",
+          "Deep Learning (CNNs, RNNs, LSTMs)",
+          "OCI AI Tools & Services",
+          "Generative AI & Large Language Models",
+          "Oracle 23ai & Select AI"
+        ]
+      },
+      "linux_kcna": {
+        "name": "Kubernetes and Cloud Native Associate (KCNA)",
+        "type": "completed",
+        "institution": "The Linux Foundation",
+        "period": "2025",
+        "status": "Completed",
+        "description": [
+          "Demonstrated basic knowledge of Kubernetes and cloud-native technologies, including deploying applications using kubectl commands, architecture (containers, pods, nodes, clusters), service mesh, and GitOps",
+          "LFS250: Kubernetes and Cloud Native Essentials completed"
+        ],
+        "skills": [
+          "Application Containers",
+          "Cloud Native",
+          "Clusters",
+          "GitOps",
+          "Kubernetes",
+          "Pods",
+          "Service Mesh"
+        ]
+      },
+      "ibm_skills": {
+        "name": "IBM SkillsBuild Certifications",
+        "type": "completed",
+        "institution": "IBM SkillsBuild",
+        "period": "2025",
+        "status": "Completed",
+        "description": [
+          "Data Fundamentals",
+          "Cybersecurity Fundamentals"
+        ],
+        "skills": [
+          "Data Analysis",
+          "Data Science",
+          "Data Visualization",
+          "Watson Studio",
+          "Data Cleaning",
+          "Cybersecurity",
+          "Cryptography",
+          "Social Engineering",
+          "Incident Response",
+          "Threat Analysis"
+        ]
+      },
+      "mckinsey_forward": {
+        "name": "McKinsey.org Forward Program",
+        "type": "completed",
+        "institution": "McKinsey.org",
+        "period": "2025",
+        "status": "Completed",
+        "description": [
+          "Completed the McKinsey.org Forward online learning program: the McKinsey approach to problem-solving, effective communication, adaptable mindsets and habits, and a foundational digital toolkit"
+        ],
+        "skills": [
+          "Problem Solving",
+          "Communication",
+          "Adaptability",
+          "Digital Toolkit"
+        ]
+      },
+      "aws_educate": {
+        "name": "AWS Educate Training Badges",
+        "type": "completed",
+        "institution": "Amazon Web Services (AWS)",
+        "period": "2025",
+        "status": "Completed",
+        "description": [
+          "Introduction to Generative AI - Training Badge",
+          "Machine Learning Foundations - Training Badge"
+        ],
+        "skills": [
+          "Generative AI",
+          "Large Language Models",
+          "Prompt Engineering",
+          "Responsible AI",
+          "Machine Learning",
+          "Model Training",
+          "AWS"
+        ]
+      },
+      "bcs_genai": {
+        "name": "BCS Foundation Certificate in Generative AI",
+        "type": "completed",
+        "institution": "BCS, The Chartered Institute for IT",
+        "period": "2025",
+        "status": "Completed",
+        "description": [
+          "Demonstrates foundational knowledge of Generative AI principles, applications, and ethical considerations"
+        ],
+        "skills": [
+          "Generative AI",
+          "AI Ethics",
+          "AI Principles"
+        ]
+      },
+      "anthropic_fluency": {
+        "name": "Anthropic AI Fluency Framework & Foundations",
+        "type": "completed",
+        "institution": "Anthropic",
+        "period": "2025",
+        "status": "Completed",
+        "description": [
+          "Completed the AI Fluency Framework & Foundations program from Anthropic, demonstrating a clear understanding of fundamental AI concepts"
+        ],
+        "skills": [
+          "AI Foundations",
+          "AI Fluency",
+          "LLM Basics"
+        ]
+      },
+      "microsoft_ai": {
+        "name": "Microsoft Elevate AI Skills Badge 2025-26",
+        "type": "completed",
+        "institution": "Microsoft Elevate",
+        "period": "2025-26",
+        "status": "Completed",
+        "description": [
+          "Recognises cumulative achievement across AI learning experiences using tools in the Microsoft ecosystem, such as Microsoft Copilot and Copilot Studio"
+        ],
+        "skills": [
+          "Generative AI",
+          "Prompting",
+          "Responsible Use of AI",
+          "Innovation"
+        ]
+      },
+      "google_adk": {
+        "name": "Engineer AI Agents with Agent Development Kit (ADK)",
+        "type": "completed",
+        "institution": "Google Cloud",
+        "period": "2025",
+        "status": "Completed",
+        "description": [
+          "Google Cloud skill badge for building AI agents with the Agent Development Kit (ADK)"
+        ],
+        "skills": [
+          "Agent Development Kit",
+          "AI Agents"
         ]
       }
     },
@@ -542,23 +762,6 @@
     "digital": "Digital badges & course completions",
     "skills": "Skills"
   },
-  "contact": {
-    "title": "Contact",
-    "name": "Name",
-    "email": "Email",
-    "message": "Message",
-    "send": "Send Message",
-    "sending": "Sending...",
-    "success": "Thanks, your message was sent. I’ll get back to you soon.",
-    "error": "Failed to send message. Please try again.",
-    "subtitle": "Questions about a role, a collaboration or a project? Send a message and I’ll reply by email.",
-    "messageHint": "Up to {{max}} characters.",
-    "errorRequired": "Please fill in your name, email and message.",
-    "otherTitle": "Prefer LinkedIn?",
-    "otherText": "You can also reach me through LinkedIn messages.",
-    "linkedin": "Message me on LinkedIn",
-    "privacy": "Messages are delivered through Formspree and used only to reply to you."
-  },
   "showcase": {
     "title": "Demo videos",
     "description": "Recorded project presentations, demos and technical walkthroughs.",
@@ -591,14 +794,14 @@
         "url": "https://medium.com/@raymondklanderman/the-irreplaceable-role-of-human-developers-in-the-age-of-ai-d2a3356db2a5"
       },
       {
-        "title": "Open-source LLMs aren’t just chasing — they’ve arrived",
+        "title": "Open-source LLMs aren't just chasing — they've arrived",
         "venue": "X",
         "date": "February 2026",
         "teaser": "A short take on open-source LLMs closing the gap with proprietary models.",
         "url": "https://x.com/rayklanderman/status/2018610898332528928"
       },
       {
-        "title": "Open-Source Frontier AI Models: Why They’re Essential Amid the Intensifying 2026 AI Race",
+        "title": "Open-Source Frontier AI Models: Why They're Essential Amid the Intensifying 2026 AI Race",
         "venue": "X",
         "date": "January 2026",
         "teaser": "Why open frontier models matter for access, transparency and competition as the 2026 AI race intensifies.",
@@ -612,6 +815,23 @@
         "url": "https://www.linkedin.com/pulse/code-utopia-2026-four-pillars-production-ready-raymond-klanderman-mctef/"
       }
     ]
+  },
+  "contact": {
+    "title": "Contact",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send Message",
+    "sending": "Sending...",
+    "success": "Thanks, your message was sent. I'll get back to you soon.",
+    "error": "Failed to send message. Please try again.",
+    "subtitle": "Questions about a role, a collaboration or a project? Send a message and I'll reply by email.",
+    "messageHint": "Up to {{max}} characters.",
+    "errorRequired": "Please fill in your name, email and message.",
+    "otherTitle": "Prefer LinkedIn?",
+    "otherText": "You can also reach me through LinkedIn messages.",
+    "linkedin": "Message me on LinkedIn",
+    "privacy": "Messages are delivered through Formspree and used only to reply to you."
   },
   "language": {
     "en": "English",
@@ -639,9 +859,9 @@
       "How can I contact Ray?",
       "What makes Ray stand out as a developer?"
     ],
-    "pageTitle": "AI chat about Raymond’s work",
+    "pageTitle": "AI chat about Raymond's work",
     "conversation": "Conversation",
-    "thinking": "Thinking…",
+    "thinking": "Thinking...",
     "inputLabel": "Your question",
     "send": "Send message"
   },
@@ -673,18 +893,19 @@
     "location": "Nairobi, Kenya",
     "title": "Software & AI Engineer",
     "headline": "Building AI systems that solve real-world problems.",
-    "supporting": "Applied AI · Machine Learning · Agentic Systems · Cloud & Full-Stack Engineering",
-    "intro": "I work across healthcare, education, accessibility, civic technology and machine learning. On every product I am both the full-stack and the AI engineer, from data and models to interface and deployment, with testing, privacy and accessibility built in from the start.",
+    "supporting": "Agentic AI & MCP · Applied Machine Learning · Cloud & Full-Stack Engineering",
+    "intro": "I architect, build, evaluate, secure, test and deploy complete software and AI systems — from data and models to interface and infrastructure.",
     "portraitAlt": "Portrait of Raymond Klanderman",
     "ctaProjects": "Explore projects",
     "ctaGithub": "View GitHub",
     "ctaDownloadCv": "Download CV",
     "ctaContact": "Contact me",
-    "liveWork": "Live now"
+    "liveWork": "Live now",
+    "evidenceLabel": "Engineering evidence"
   },
   "about": {
     "title": "About",
-    "summary": "I’m a software and AI engineer building practical systems for healthcare, education, accessibility and public participation. On my projects I work end to end as both the full-stack engineer and the AI engineer: data models, APIs, interfaces, testing and deployment, as well as model selection, prompt and agent design, evaluation and guardrails. My work combines LLM applications, machine learning, agentic workflows, web and mobile engineering, and cloud infrastructure, with close attention to data privacy and reliable deployment. I aim to make emerging technology useful to people and communities.",
+    "summary": "I'm a software and AI engineer building practical systems for healthcare, education, accessibility and public participation. On my projects I work end to end as both the full-stack engineer and the AI engineer: data models, APIs, interfaces, testing and deployment, as well as model selection, prompt and agent design, evaluation and guardrails. My work combines LLM applications, machine learning, agentic workflows, web and mobile engineering, and cloud infrastructure, with close attention to data privacy and reliable deployment. I aim to make emerging technology useful to people and communities.",
     "openTo": "Open to software engineering, AI/ML and data roles, and to collaborations on human-centred AI.",
     "backgroundTitle": "Background",
     "background": "Alongside engineering, I have a background in digital media: I was Digital Media Specialist at the Office of the Nairobi Woman Representative (2017–2024) and Media Specialist on contract with the Pan-African Parliament (2025). I trained through Power Learn Project (2024) and the ALX Data Science programme (2025–2026), and I am studying for a BSc in Computer Science at the University of the People.",
@@ -700,7 +921,7 @@
       },
       {
         "title": "Measured ML results",
-        "text": "Hybrid SVD + LightGBM recommender on ~10M ratings: public-leaderboard RMSE 1.21 → 0.82."
+        "text": "Hybrid SVD + LightGBM recommender on ~10M ratings: public-leaderboard RMSE 1.21 → 0.82. Profit-targeted churn retention: ~100k records, ROC-AUC 0.698, modelled $49.5k/month net profit per 100k customers (ROI 74%)."
       },
       {
         "title": "Accessible and multilingual",
@@ -708,11 +929,11 @@
       },
       {
         "title": "Cloud and agents",
-        "text": "Google Cloud Professional Cloud Architect; the five-agent Luminae and a seven-agent Vertex AI ADK capstone."
+        "text": "Google Cloud Professional Cloud Architect; DevRay DataLab MCP (27 tools, PyPI, MCP Registry); five-agent Luminae and seven-agent Vertex AI ADK AutoResearcher."
       },
       {
         "title": "Recognition",
-        "text": "1st place at the Power Learn Project Class of 2024 graduate hackathon; President’s List and a 3.98 cumulative GPA at University of the People."
+        "text": "1st place at the Power Learn Project Class of 2024 graduate hackathon; President's List and a 3.98 cumulative GPA at University of the People."
       }
     ]
   },
@@ -728,7 +949,7 @@
     "source": "Source code",
     "techStack": "Technology",
     "problem": "Problem",
-    "users": "Who it’s for",
+    "users": "Who it's for",
     "built": "What I built",
     "architecture": "Architecture",
     "challenges": "Engineering challenges",
@@ -750,7 +971,9 @@
     "title": "Experience",
     "subtitle": "Professional roles, and the training programmes behind my engineering work.",
     "roles": "Professional roles",
+    "rolesSubtitle": "Full-time, contract and freelance engineering positions.",
     "training": "Training & apprenticeships",
+    "trainingSubtitle": "Formal degrees, structured programmes and accredited coursework.",
     "related": "Related projects"
   },
   "expertise": {
@@ -759,7 +982,7 @@
   },
   "cvModal": {
     "title": "Request my CV",
-    "description": "Leave your email address and I’ll send you my current CV.",
+    "description": "Leave your email address and I'll send you my current CV.",
     "emailLabel": "Your email",
     "noteLabel": "Role or organisation (optional)",
     "submit": "Send request",
@@ -773,7 +996,7 @@
   "notFound": {
     "title": "Page not found",
     "projectTitle": "Project not found",
-    "text": "The page you were looking for doesn’t exist or has moved.",
+    "text": "The page you were looking for doesn't exist or has moved.",
     "home": "Go to the home page",
     "projects": "Browse projects",
     "featured": "Featured case studies"

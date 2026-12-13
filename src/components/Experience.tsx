@@ -44,7 +44,7 @@ const Entry: FC<{ entry: ExperienceEntry }> = ({ entry }) => {
   );
 };
 
-const Experience: FC = () => {
+const ProfessionalExperience: FC = () => {
   const { t } = useTranslation();
   return (
     <section id="experience" className="section section--alt" aria-labelledby="experience-title">
@@ -52,28 +52,41 @@ const Experience: FC = () => {
         <h2 id="experience-title" className="section-title">
           {t('experience.title')}
         </h2>
-        <p className="section-subtitle">{t('experience.subtitle')}</p>
-        <div className="experience-columns">
-          <div>
-            <h3 className="experience-columns__title">{t('experience.roles')}</h3>
-            <ol className="timeline" role="list">
-              {ROLES.map((entry) => (
-                <Entry key={entry.id} entry={entry} />
-              ))}
-            </ol>
-          </div>
-          <div>
-            <h3 className="experience-columns__title">{t('experience.training')}</h3>
-            <ol className="timeline" role="list">
-              {TRAINING.map((entry) => (
-                <Entry key={entry.id} entry={entry} />
-              ))}
-            </ol>
-          </div>
-        </div>
+        <p className="section-subtitle">{t('experience.rolesSubtitle')}</p>
+        <ol className="timeline" role="list">
+          {ROLES.map((entry) => (
+            <Entry key={entry.id} entry={entry} />
+          ))}
+        </ol>
       </div>
     </section>
   );
 };
+
+const EducationTraining: FC = () => {
+  const { t } = useTranslation();
+  return (
+    <section id="education-training" className="section" aria-labelledby="education-training-title">
+      <div className="container">
+        <h2 id="education-training-title" className="section-title">
+          {t('education.title')}
+        </h2>
+        <p className="section-subtitle">{t('experience.trainingSubtitle')}</p>
+        <ol className="timeline" role="list">
+          {TRAINING.map((entry) => (
+            <Entry key={entry.id} entry={entry} />
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+};
+
+const Experience: FC = () => (
+  <>
+    <ProfessionalExperience />
+    <EducationTraining />
+  </>
+);
 
 export default Experience;

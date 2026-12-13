@@ -9,7 +9,6 @@ import Badges from '../components/Badges';
 import Writing from '../components/Writing';
 import Contact from '../components/Contact';
 
-/** Recruiter journey: who → what I build → evidence → background → contact. */
 const HomePage: FC = () => (
   <>
     <Hero />

@@ -9,7 +9,7 @@ export const PERSON = {
   displayName: 'Raymond (DevRay) Klanderman',
   alias: 'DevRay',
   title: 'Software & AI Engineer',
-  supportingLine: 'Applied AI · Machine Learning · Agentic Systems · Cloud & Full-Stack Engineering',
+  supportingLine: 'Agentic AI & MCP · Applied Machine Learning · Cloud & Full-Stack Engineering',
   location: 'Nairobi, Kenya',
   portrait: '/images/profile1.webp',
   portraitFallback: '/images/profile1.png',

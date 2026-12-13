@@ -2,12 +2,30 @@
 
 [![CI](https://github.com/rayklanderman/ray-klanderman-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/rayklanderman/ray-klanderman-portfolio/actions/workflows/ci.yml)
 
-Source for **https://rayklanderman.is-a.dev/**, the portfolio of Raymond (DevRay) Klanderman, Software & AI Engineer (applied AI, machine learning, agentic systems, cloud and full-stack engineering).
+Source for **https://rayklanderman.is-a.dev/**, the portfolio of Raymond (DevRay) Klanderman, **Software & AI Engineer** (Applied AI · Machine Learning · Agentic Systems · Cloud & Full-Stack Engineering).
 
-The site presents featured AI and engineering projects with case-study pages, professional experience, education, credentials, technical writing, an AI assistant that answers questions about my work, and a contact form.
+The site presents featured AI and engineering projects with detailed case-study pages, professional experience, education, credentials, technical writing, an AI assistant that answers questions about my work, and a contact form.
 
 - GitHub: [rayklanderman](https://github.com/rayklanderman)
 - LinkedIn: [rayklanderman](https://www.linkedin.com/in/rayklanderman/)
+
+## Featured projects (11)
+
+| Project | Type | Status | Key result |
+|---------|------|--------|------------|
+| **DevRay DataLab MCP** | Open-source developer infrastructure | Published package (v0.3.4) | 27 MCP tools, PyPI, MCP Registry, 31 tests |
+| **AI Health Chat** | Independent product | Public beta | 5 languages (web PWA + WhatsApp), 144 tests |
+| **EyeSense** | Innovation showcase | Mobile prototype | Offline OCR, TalkBack-first, consent-gated cloud |
+| **Movie Recommendation** | ML competition entry | Competition entry | ~10M ratings, RMSE 1.21 → 0.82 (public LB) |
+| **Profit-Targeted Churn Retention** | Academic capstone (GCI World 2026) | Course final assignment | ~100k records, ROC-AUC 0.698, modelled $49.5k/mo profit per 100k (ROI 74%) |
+| **Rewriting GPT-2** | Research experiment (Stanford PAI) | Coursework | 1,536/124.4M params edited, 99% target prob, 4/4 held-out |
+| **Bank Marketing Calibration** | Course project (Stanford PAI) | Course final project | 41,188 records, calibration gap 23.27 → 18.26 pp |
+| **Sauti Mtaani Nairobi** | Civic platform | Live web app | Human-reviewed AI, PII scrubbing, staff approval |
+| **TutaLearn** | Independent product | Live + active dev | Every CBC grade, quizzes, exams, grade-aware AI tutor |
+| **Luminae** | Hackathon entry | Live web app | 5 agents (Mistral OCR), budget middleware, Redis |
+| **AutoResearcher** | Course capstone (Google ADK) | Course capstone | 7 agents (Vertex AI ADK), Tavily, Pandoc/LaTeX PDF |
+
+Plus 6 additional projects: PostShifterPro, Live Interviewer, SerenityAI, Codebase Genius, Kazi Connect, UrbanSpark AI.
 
 ## Tech stack
 
@@ -105,7 +123,7 @@ api/chat.ts              Serverless AI chat endpoint (system prompt, input limit
 scripts/prerender.mjs    Build-time prerender and sitemap
 src/components/          Page sections, header, footer, chat page, dialogs
 src/data/                Typed content registry (projects, experience, expertise, site)
-src/i18n/                i18next setup and translations
+src/i18n/                i18next setup and translations (en, fr, nl)
 src/pages/               Home, project case study, 404
 src/seo/                 Route metadata, JSON-LD, sitemap, head sync
 src/services/            Formspree and Groq clients
@@ -113,3 +131,17 @@ src/styles/              Design tokens and shared styles
 src/test/                SEO, prerender, chat API and component tests
 public/                  Static assets (images, badges, icons, robots.txt, manifest)
 ```
+
+## Recent modernization (2026)
+
+This portfolio was comprehensively updated in December 2026 to reflect current engineering capabilities:
+
+- **DevRay DataLab MCP** added as flagship project (27 MCP tools, PyPI v0.3.4, MCP Registry)
+- **Profit-Targeted Churn Retention** added (GCI World 2026, ROC-AUC 0.698, decision analytics)
+- **Stanford Probability for AI** projects added: GPT-2 targeted parameter editing and Bank Marketing calibration
+- **Professional positioning** updated to "Software & AI Engineer | Applied AI · Machine Learning · Agentic Systems · Cloud & Full-Stack Engineering"
+- **Expertise registry** expanded with Developer Infrastructure & Tooling category (MCP, PyPI, model export)
+- **Experience** updated with BSc Computer Science (UoPeople, in progress), Stanford PAI, GCI World 2026, and extensive certifications
+- **AI assistant knowledge** fully synchronized with updated portfolio
+- **All three languages** (English, French, Dutch) updated with new content
+- **SEO/JSON-LD** updated with new projects, credentials, and structured data

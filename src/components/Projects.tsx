@@ -1,8 +1,10 @@
 import { FC, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import FlagshipCard from './FlagshipCard';
 import ProjectCard from './ProjectCard';
 import {
   CATEGORY_LABELS,
+  Project,
   ProjectCategory,
   categoriesInUse,
   featuredProjects,
@@ -11,6 +13,13 @@ import {
 import './Projects.scss';
 
 type Filter = 'all' | ProjectCategory;
+
+const FLAGSHIP_SLUGS = [
+  'ai-health-chat',
+  'tutalearn',
+  'sauti-mtaani-nairobi',
+  'devray-datalab-mcp',
+];
 
 const Projects: FC = () => {
   const { t } = useTranslation();
@@ -24,6 +33,10 @@ const Projects: FC = () => {
     filter === 'all' || projectCategories.includes(filter);
   const visibleFeatured = featured.filter((p) => matches(p.categories));
   const visibleGallery = gallery.filter((p) => matches(p.categories));
+  const visibleFlagship = FLAGSHIP_SLUGS
+    .map((slug) => visibleFeatured.find((project) => project.slug === slug))
+    .filter((project): project is Project => project !== undefined);
+  const remainingFeatured = visibleFeatured.filter((project) => !FLAGSHIP_SLUGS.includes(project.slug));
   const total = visibleFeatured.length + visibleGallery.length;
 
   const filters: { id: Filter; label: string }[] = [
@@ -58,30 +71,34 @@ const Projects: FC = () => {
           </p>
         </div>
 
-        {visibleFeatured.length > 0 && (
-          <>
-            <h3 className="projects__group-title">{t('projects.featured')}</h3>
-            <ul className="projects__featured" role="list">
-              {visibleFeatured.map((project) => (
-                <li key={project.slug}>
-                  <ProjectCard project={project} variant="featured" headingLevel="h4" />
-                </li>
-              ))}
-            </ul>
-          </>
+        {visibleFlagship.length > 0 && (
+          <ul className="projects__flagship" role="list">
+            {visibleFlagship.map((project) => (
+              <li key={project.slug}>
+                <FlagshipCard project={project} />
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {remainingFeatured.length > 0 && (
+          <ul className="projects__featured" role="list">
+            {remainingFeatured.map((project) => (
+              <li key={project.slug}>
+                <ProjectCard project={project} variant="featured" />
+              </li>
+            ))}
+          </ul>
         )}
 
         {visibleGallery.length > 0 && (
-          <>
-            <h3 className="projects__group-title">{t('projects.more')}</h3>
-            <ul className="projects__gallery" role="list">
-              {visibleGallery.map((project) => (
-                <li key={project.slug}>
-                  <ProjectCard project={project} variant="compact" headingLevel="h4" />
-                </li>
-              ))}
-            </ul>
-          </>
+          <ul className="projects__gallery" role="list">
+            {visibleGallery.map((project) => (
+              <li key={project.slug}>
+                <ProjectCard project={project} variant="compact" />
+              </li>
+            ))}
+          </ul>
         )}
       </div>
     </section>

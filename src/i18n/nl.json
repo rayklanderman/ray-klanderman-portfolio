@@ -16,9 +16,7 @@
   },
   "projects": {
     "title": "Projecten",
-    "subtitle": "Toegepaste AI-producten, ML-systemen en web- en mobiele apps die ik van begin tot eind bouw als full-stack- en AI-engineer, met casestudy’s over de technische keuzes.",
-    "featured": "Uitgelichte casestudy’s",
-    "more": "Meer projecten",
+    "subtitle": "Toegepaste AI-producten, ML-systemen en web- en mobiele apps die ik van begin tot eind bouw als full-stack- en AI-engineer, met casestudy's over de technische keuzes.",
     "filterLabel": "Projecten filteren op categorie",
     "filterAll": "Alle",
     "showing_one": "{{count}} project zichtbaar",
@@ -45,7 +43,7 @@
         "status": "Bezig",
         "description": [
           "Cumulatieve GPA 3,98; 57 van de 120 studiepunten behaald (stand september 2026)",
-          "Eervolle vermelding: President’s List, term 6",
+          "Eervolle vermelding: President's List, term 6",
           "Term november 2026: Software Engineering 1, Data Structures, Globalization en World Literature"
         ],
         "skills": []
@@ -64,6 +62,51 @@
           "Software Development",
           "IT Infrastructure",
           "Project Management"
+        ]
+      },
+      "stanford_pai": {
+        "name": "Stanford Probability for AI",
+        "type": "completed",
+        "institution": "Stanford University, Stanford Engineering",
+        "period": "12 okt – 23 nov 2026",
+        "status": "Voltooid",
+        "description": [
+          "Certificaat van voltooiing (niet-krediet programma)",
+          "Gebaseerd op materiaal van Stanford CS109: kansrekening, voorwaardelijke kans, onafhankelijkheid, willekeurige variabelen, probabilistische modellen, gradient ascent, maximum likelihood, logistische regressie, data splits, deep learning, AI alignment",
+          "Minstens 5 live sessies bijgewoond; alle lessen voltooid; eindproject geverifieerd door cursuspersoneel; Final Project badge behaald",
+          "Certificaat ID: x90tlv",
+          "Certificaat verifiëren: https://pai.stanford.edu/pai1/certificate/x90tlv",
+          "Projectportfolio verkennen: https://pai.stanford.edu/pai1/portfolio/vkT4Pq7wygeZK6dn3nSriEKgOXG3",
+          "Instructeur: Christopher James Piech; Adviseur: Mehran Sahami"
+        ],
+        "skills": [
+          "Probability for AI",
+          "Model Editing",
+          "Probability Calibration",
+          "Statistical Inference",
+          "Bootstrap Confidence Intervals",
+          "Maximum Likelihood Estimation",
+          "Logistic Regression",
+          "Deep Learning",
+          "AI Alignment"
+        ]
+      },
+      "tokyo_gci": {
+        "name": "GCI World 2026 (Matsuo-Iwasawa Lab)",
+        "type": "completed",
+        "institution": "Universiteit van Tokio",
+        "period": "2026",
+        "status": "Voltooid",
+        "description": [
+          "GCI World 2026 Winter eindopdracht",
+          "Profit-Targeted Churn Retention: ~100k telecom records, 113 features, LightGBM/XGBoost, ROC-AUC 0,698, gemodelleerd nettowinst ~$49,5k/maand per 100k klanten, ROI 74%, gevoeligheidsanalyse, voorgestelde gerandomiseerde pilot"
+        ],
+        "skills": [
+          "Applied Machine Learning",
+          "Decision Analytics",
+          "LightGBM",
+          "XGBoost",
+          "Cost-Sensitive Learning"
         ]
       },
       "alx_ds": {
@@ -155,10 +198,187 @@
           "Python",
           "Basisprincipes van programmeren"
         ]
+      },
+      "google_certs": {
+        "name": "Google Cloud Certificeringen & Skill Badges",
+        "type": "completed",
+        "institution": "Google Cloud",
+        "period": "2023 – Present",
+        "status": "Voltooid",
+        "description": [
+          "Professional Cloud Architect (gecertificeerd, verloopt jul 2028)",
+          "27 skill badges (Silver League, 20.106 punten): Cloud Run, Cloud Build, Cloud Functions, Cloud Storage, Pub/Sub, IAM, Security, GKE, Vertex AI, Prompt Design, MLOps, Serverless, Load Balancing, App Dev Environment"
+        ],
+        "skills": [
+          "Google Cloud Architecture",
+          "Cloud Security",
+          "Serverless",
+          "Kubernetes (GKE)",
+          "Vertex AI",
+          "MLOps",
+          "Prompt Engineering"
+        ]
+      },
+      "oracle_ai": {
+        "name": "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate",
+        "type": "completed",
+        "institution": "Oracle",
+        "period": "2025",
+        "status": "Voltooid",
+        "description": [
+          "Fundamentele AI/ML-concepten en praktische toepassingen binnen OCI, inclusief generatieve AI, LLM's en OCI AI-services",
+          "Verloopt oktober 2027"
+        ],
+        "skills": [
+          "AI & ML Fundamentals",
+          "Deep Learning (CNNs, RNNs, LSTMs)",
+          "OCI AI Tools & Services",
+          "Generative AI & Large Language Models",
+          "Oracle 23ai & Select AI"
+        ]
+      },
+      "linux_kcna": {
+        "name": "Kubernetes and Cloud Native Associate (KCNA)",
+        "type": "completed",
+        "institution": "The Linux Foundation",
+        "period": "2025",
+        "status": "Voltooid",
+        "description": [
+          "Basiskennis aangetoond van Kubernetes en cloud-native technologieën, inclusief het implementeren van applicaties met kubectl-commando's, architectuur (containers, pods, nodes, clusters), service mesh en GitOps",
+          "LFS250: Kubernetes and Cloud Native Essentials voltooid"
+        ],
+        "skills": [
+          "Application Containers",
+          "Cloud Native",
+          "Clusters",
+          "GitOps",
+          "Kubernetes",
+          "Pods",
+          "Service Mesh"
+        ]
+      },
+      "ibm_skills": {
+        "name": "IBM SkillsBuild Certificeringen",
+        "type": "completed",
+        "institution": "IBM SkillsBuild",
+        "period": "2025",
+        "status": "Voltooid",
+        "description": [
+          "Data Fundamentals",
+          "Cybersecurity Fundamentals"
+        ],
+        "skills": [
+          "Data Analysis",
+          "Data Science",
+          "Data Visualization",
+          "Watson Studio",
+          "Data Cleaning",
+          "Cybersecurity",
+          "Cryptography",
+          "Social Engineering",
+          "Incident Response",
+          "Threat Analysis"
+        ]
+      },
+      "mckinsey_forward": {
+        "name": "McKinsey.org Forward Program",
+        "type": "completed",
+        "institution": "McKinsey.org",
+        "period": "2025",
+        "status": "Voltooid",
+        "description": [
+          "McKinsey.org Forward online leerprogramma voltooid: de McKinsey-aanpak voor probleemoplossing, effectieve communicatie, aanpasbare denkwijzen en gewoonten, en een digitale basistoolkit"
+        ],
+        "skills": [
+          "Probleemoplossing",
+          "Communicatie",
+          "Aanpassingsvermogen",
+          "Digitale Toolkit"
+        ]
+      },
+      "aws_educate": {
+        "name": "AWS Educate Training Badges",
+        "type": "completed",
+        "institution": "Amazon Web Services (AWS)",
+        "period": "2025",
+        "status": "Voltooid",
+        "description": [
+          "Introduction to Generative AI - Training Badge",
+          "Machine Learning Foundations - Training Badge"
+        ],
+        "skills": [
+          "Generatieve AI",
+          "Grote Taalmodellen",
+          "Prompt Engineering",
+          "Verantwoorde AI",
+          "Machine Learning",
+          "Modeltraining",
+          "AWS"
+        ]
+      },
+      "bcs_genai": {
+        "name": "BCS Foundation Certificate in Generative AI",
+        "type": "completed",
+        "institution": "BCS, The Chartered Institute for IT",
+        "period": "2025",
+        "status": "Voltooid",
+        "description": [
+          "Toont fundamentele kennis van Generative AI-principes, toepassingen en ethische overwegingen"
+        ],
+        "skills": [
+          "Generative AI",
+          "AI Ethics",
+          "AI Principles"
+        ]
+      },
+      "anthropic_fluency": {
+        "name": "Anthropic AI Fluency Framework & Foundations",
+        "type": "completed",
+        "institution": "Anthropic",
+        "period": "2025",
+        "status": "Voltooid",
+        "description": [
+          "AI Fluency Framework & Foundations-programma van Anthropic voltooid, met aantoonbaar helder begrip van fundamentele AI-concepten"
+        ],
+        "skills": [
+          "AI Foundations",
+          "AI Fluency",
+          "LLM Basics"
+        ]
+      },
+      "microsoft_ai": {
+        "name": "Microsoft Elevate AI Skills Badge 2025-26",
+        "type": "completed",
+        "institution": "Microsoft Elevate",
+        "period": "2025-26",
+        "status": "Voltooid",
+        "description": [
+          "Erkent de cumulatieve prestaties in diverse AI-leertrajecten met tools uit het Microsoft-ecosysteem, zoals Microsoft Copilot en Copilot Studio"
+        ],
+        "skills": [
+          "Generatieve AI",
+          "Prompting",
+          "Verantwoord AI-gebruik",
+          "Innovatie"
+        ]
+      },
+      "google_adk": {
+        "name": "Engineer AI Agents with Agent Development Kit (ADK)",
+        "type": "completed",
+        "institution": "Google Cloud",
+        "period": "2025",
+        "status": "Voltooid",
+        "description": [
+          "Google Cloud-vaardigheidsbadge voor het bouwen van AI-agents met de Agent Development Kit (ADK)"
+        ],
+        "skills": [
+          "Agent Development Kit",
+          "AI-agents"
+        ]
       }
     },
-    "degrees": "Diploma’s",
-    "programmes": "Programma’s en cursussen"
+    "degrees": "Diploma's",
+    "programmes": "Programma's en cursussen"
   },
   "badges": {
     "title": "Certificaten en leren",
@@ -286,7 +506,7 @@
       "linux_kcna": {
         "platform": "Linux Foundation",
         "certification": "Kubernetes and Cloud Native Associate (KCNA)",
-        "description": "Basiskennis aangetoond van Kubernetes en cloud-native technologieën, inclusief het implementeren van applicaties met kubectl-commando's, architectuur (containers, pods, nodes, clusters), service mesh en GitOps.",
+        "description": "Basiskennis aangetoond van Kubernetes en cloud-native technologieën, inclusief het implementeren van applicaties met kubectl-commando's, architectuur (conteneurs, pods, nodes, clusters), service mesh en GitOps.",
         "issued_by": "Linux Foundation",
         "credential_url": "https://www.credly.com/badges/565da7e7-3a27-4327-a1d8-af11b3e62362",
         "skills": [
@@ -545,20 +765,20 @@
     "skills": "Vaardigheden"
   },
   "showcase": {
-    "title": "Demovideo’s",
-    "description": "Opgenomen projectpresentaties, demo’s en technische uitleg.",
+    "title": "Demovideo's",
+    "description": "Opgenomen projectpresentaties, demo's en technische uitleg.",
     "play": "„{{title}}” afspelen",
-    "videoCount": "{{count}} video’s",
-    "listLabel": "Video’s in de playlist",
+    "videoCount": "{{count}} video's",
+    "listLabel": "Video's in de playlist",
     "nowPlaying": "Speelt nu",
     "caseStudy": "Casestudy",
     "privacy": "Laadt de YouTube-speler (youtube-nocookie.com).",
-    "iframeTitle": "YouTube-playlist met projectdemo’s",
+    "iframeTitle": "YouTube-playlist met projectdemo's",
     "openOnYoutube": "Playlist openen op YouTube"
   },
   "writing": {
-    "title": "Artikelen en demo’s",
-    "subtitle": "Artikelen en posts over AI-ondersteunde engineering, open-source AI en productieklare software, op LinkedIn, Medium en X, plus opgenomen demo’s.",
+    "title": "Artikelen en demo's",
+    "subtitle": "Artikelen en posts over AI-ondersteunde engineering, open-source AI en productieklare software, op LinkedIn, Medium en X, plus opgenomen demo's.",
     "readMore": "Meer artikelen op LinkedIn",
     "items": [
       {
@@ -576,14 +796,14 @@
         "url": "https://medium.com/@raymondklanderman/the-irreplaceable-role-of-human-developers-in-the-age-of-ai-d2a3356db2a5"
       },
       {
-        "title": "Open-source LLMs aren’t just chasing — they’ve arrived",
+        "title": "Open-source LLMs aren't just chasing — they've arrived",
         "venue": "X",
         "date": "Februari 2026",
-        "teaser": "Een korte visie op open-source LLM’s die de achterstand op gesloten modellen inhalen.",
+        "teaser": "Een korte visie op open-source LLM's die de achterstand op gesloten modellen inhalen.",
         "url": "https://x.com/rayklanderman/status/2018610898332528928"
       },
       {
-        "title": "Open-Source Frontier AI Models: Why They’re Essential Amid the Intensifying 2026 AI Race",
+        "title": "Open-Source Frontier AI Models: Why They're Essential Amid the Intensifying 2026 AI Race",
         "venue": "X",
         "date": "Januari 2026",
         "teaser": "Waarom open frontier-modellen belangrijk zijn voor toegang, transparantie en concurrentie nu de AI-race van 2026 heviger wordt.",
@@ -643,7 +863,7 @@
     ],
     "pageTitle": "AI-chat over het werk van Raymond",
     "conversation": "Gesprek",
-    "thinking": "Bezig met nadenken…",
+    "thinking": "Bezig met nadenken...",
     "inputLabel": "Je vraag",
     "send": "Bericht versturen"
   },
@@ -675,18 +895,19 @@
     "location": "Nairobi, Kenia",
     "title": "Software- en AI-engineer",
     "headline": "Ik bouw AI-systemen die echte problemen oplossen.",
-    "supporting": "Toegepaste AI · Machine learning · Agentische systemen · Cloud en full-stack",
-    "intro": "Ik werk in de zorg, het onderwijs, toegankelijkheid, civic tech en machine learning. Bij elk product ben ik zowel de full-stack- als de AI-engineer, van data en modellen tot interface en uitrol, met testen, privacy en toegankelijkheid vanaf het begin ingebouwd.",
+    "supporting": "Agentische AI & MCP · Toegepaste ML · Cloud en full-stack",
+    "intro": "Ik ontwerp, bouw, evalueer, beveilig, test en deploy compleet software- en AI-systemen — van data en modellen tot interface en infrastructuur.",
     "portraitAlt": "Portret van Raymond Klanderman",
     "ctaProjects": "Bekijk projecten",
     "ctaGithub": "Bekijk GitHub",
     "ctaDownloadCv": "CV downloaden",
     "ctaContact": "Neem contact op",
-    "liveWork": "Nu live"
+    "liveWork": "Nu live",
+    "evidenceLabel": "Engineering-bewijzen"
   },
   "about": {
     "title": "Over mij",
-    "summary": "Ik ben software- en AI-engineer en bouw praktische systemen voor de zorg, het onderwijs, toegankelijkheid en publieke participatie. Bij mijn projecten werk ik van begin tot eind als full-stack engineer én als AI-engineer: datamodellen, API’s, interfaces, tests en uitrol, maar ook modelkeuze, prompt- en agentontwerp, evaluatie en veiligheidsmaatregelen. Mijn werk combineert LLM-toepassingen, machine learning, agentische workflows, web- en mobiele ontwikkeling en cloudinfrastructuur, met veel aandacht voor gegevensbescherming en betrouwbare uitrol. Mijn doel is nieuwe technologie nuttig te maken voor mensen en gemeenschappen.",
+    "summary": "Ik ben software- en AI-engineer en bouw praktische systemen voor de zorg, het onderwijs, toegankelijkheid en publieke participatie. Bij mijn projecten werk ik van begin tot eind als full-stack engineer én als AI-engineer: datamodellen, API's, interfaces, tests en uitrol, maar ook modelkeuze, prompt- en agentontwerp, evaluatie en veiligheidsmaatregelen. Mijn werk combineert LLM-toepassingen, machine learning, agentische workflows, web- en mobiele ontwikkeling en cloudinfrastructuur, met veel aandacht voor gegevensbescherming en betrouwbare uitrol. Mijn doel is nieuwe technologie nuttig te maken voor mensen en gemeenschappen.",
     "openTo": "Open voor functies in software-engineering, AI/ML en data, en voor samenwerkingen rond mensgerichte AI.",
     "backgroundTitle": "Achtergrond",
     "background": "Naast engineering heb ik een achtergrond in digitale media: Digital Media Specialist bij het kantoor van de Nairobi Woman Representative (2017–2024) en Media Specialist op contractbasis bij het Pan-Afrikaans Parlement (2025). Ik volgde opleidingen bij Power Learn Project (2024) en het ALX Data Science-programma (2025–2026), en ik studeer voor een BSc Computer Science aan de University of the People.",
@@ -694,7 +915,7 @@
     "highlights": [
       {
         "title": "Full-stack + AI, van begin tot eind",
-        "text": "Ik bouw het hele product: database, API’s, interface en uitrol, plus modelkeuze, prompts, agents, evaluatie en veiligheidsmaatregelen. AI Health Chat, TutaLearn, Sauti Mtaani Nairobi en Luminae staan live."
+        "text": "Ik bouw het hele product: database, API's, interface en uitrol, plus modelkeuze, prompts, agents, evaluatie en veiligheidsmaatregelen. AI Health Chat, TutaLearn, Sauti Mtaani Nairobi en Luminae staan live."
       },
       {
         "title": "Veiligheid en privacy",
@@ -702,7 +923,7 @@
       },
       {
         "title": "Meetbare ML-resultaten",
-        "text": "Hybride SVD + LightGBM-aanbevelingsmodel op ~10 mln. beoordelingen: publieke-leaderboard-RMSE van 1,21 naar 0,82."
+        "text": "Hybride SVD + LightGBM-aanbevelingsmodel op ~10 mln. beoordelingen: publieke-leaderboard-RMSE van 1,21 naar 0,82. Winst-gerichte churn-retentie: ~100k records, ROC-AUC 0,698, gemodelleerd €49,5k/maand nettowinst per 100k klanten (ROI 74%)."
       },
       {
         "title": "Toegankelijk en meertalig",
@@ -710,11 +931,11 @@
       },
       {
         "title": "Cloud en agents",
-        "text": "Google Cloud Professional Cloud Architect; Luminae met vijf agents en een eindproject met zeven agents in Vertex AI ADK."
+        "text": "Google Cloud Professional Cloud Architect; DevRay DataLab MCP (27 tools, PyPI, MCP Registry); Luminae met vijf agents en AutoResearcher met zeven agents in Vertex AI ADK."
       },
       {
         "title": "Erkenning",
-        "text": "1e plaats bij de afstudeerhackathon van Power Learn Project, lichting 2024; President’s List en een cumulatieve GPA van 3,98 aan de University of the People."
+        "text": "1e plaats bij de afstudeerhackathon van Power Learn Project, lichting 2024; President's List en een cumulatieve GPA van 3,98 aan de University of the People."
       }
     ]
   },
@@ -752,7 +973,9 @@
     "title": "Ervaring",
     "subtitle": "Professionele functies en de opleidingen achter mijn engineeringwerk.",
     "roles": "Professionele functies",
+    "rolesSubtitle": "Full-time, contract en freelance engineering-functies.",
     "training": "Opleidingen en leertrajecten",
+    "trainingSubtitle": "Formele diploma's, gestructureerde programma's en geaccordeerde cursussen.",
     "related": "Gerelateerde projecten"
   },
   "expertise": {
@@ -778,6 +1001,6 @@
     "text": "De pagina die je zoekt bestaat niet of is verplaatst.",
     "home": "Naar de homepage",
     "projects": "Bekijk projecten",
-    "featured": "Uitgelichte casestudy’s"
+    "featured": "Uitgelichte casestudy's"
   }
 }

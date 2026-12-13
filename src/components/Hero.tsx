@@ -57,6 +57,24 @@ const Hero: FC = () => {
           <p className="hero__supporting mono">{t('hero.supporting')}</p>
           <p className="hero__intro">{t('hero.intro')}</p>
 
+          <div className="hero__evidence" aria-label={t('hero.evidenceLabel')}>
+            <span className="hero__evidence-item">
+              <strong>Published MCP</strong> infrastructure
+            </span>
+            <span className="hero__evidence-separator" aria-hidden="true">·</span>
+            <span className="hero__evidence-item">
+              <strong>4 deployed</strong> software products
+            </span>
+            <span className="hero__evidence-separator" aria-hidden="true">·</span>
+            <span className="hero__evidence-item">
+              <strong>Stanford PAI</strong> completed
+            </span>
+            <span className="hero__evidence-separator" aria-hidden="true">·</span>
+            <span className="hero__evidence-item">
+              <strong>PLP 1st place</strong> AI hackathon
+            </span>
+          </div>
+
           <div className="hero__ctas">
             <Link to={{ pathname: '/', hash: '#projects' }} className="btn btn--primary">
               {t('hero.ctaProjects')}

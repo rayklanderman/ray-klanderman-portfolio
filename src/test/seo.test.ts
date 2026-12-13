@@ -28,7 +28,9 @@ describe('route metadata', () => {
     const person = getRouteMeta('/').jsonLd.find((n) => n['@type'] === 'Person')!;
     expect(person.jobTitle).toBe('Software & AI Engineer');
     expect(JSON.stringify(person)).toContain('linkedin.com/in/rayklanderman');
-    expect(JSON.stringify(person)).not.toContain('Stanford');
+    // Stanford should not appear in alumniOf (not a graduate) but may appear in hasCredential
+    const alumniOf = (person.alumniOf as Array<{ name: string }> | undefined) ?? [];
+    expect(alumniOf.map((a) => a.name).join(' ')).not.toContain('Stanford');
     expect(JSON.stringify(person)).not.toMatch(/email|telephone/i);
   });
 

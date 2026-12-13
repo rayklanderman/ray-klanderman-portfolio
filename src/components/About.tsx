@@ -32,11 +32,6 @@ const About: FC = () => {
 
         <div className="about__summary">
           <p className="about__lead">{t('about.summary')}</p>
-          <p className="about__open">{t('about.openTo')}</p>
-          <details className="about__details">
-            <summary>{t('about.backgroundTitle')}</summary>
-            <p>{t('about.background')}</p>
-          </details>
         </div>
 
         <h3 className="about__highlights-title">{t('about.highlightsTitle')}</h3>

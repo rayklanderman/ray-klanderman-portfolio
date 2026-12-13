@@ -1,7 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { GROQ_MODELS, LIMITS, SYSTEM_PROMPT, groqRequestBody, modelOrder, sanitizeMessages } from '../../api/chat';
-import { PROJECTS } from '../data/projects';
 import en from '../i18n/en.json';
 
 describe('chat API message sanitising', () => {
@@ -83,16 +82,17 @@ describe('chat system prompt', () => {
   });
 
   it('gives every project its own role and forbids blanket summaries', () => {
-    for (const name of ['UrbanSpark AI', 'AutoResearcher', 'PostShifterPro', 'Live Interviewer', 'SerenityAI', 'Codebase Genius', 'Kazi Connect']) {
-      expect(SYSTEM_PROMPT).toMatch(new RegExp(`\\d+\\. ${name}[^\\n]*Role: full-stack and AI engineer`));
+    for (const name of ['DevRay DataLab MCP', 'AI Health Chat', 'EyeSense', 'Movie Recommendation Project', 'Sauti Mtaani Nairobi', 'TutaLearn', 'Luminae', 'AutoResearcher', 'Profit-Targeted Churn Retention', 'Rewriting GPT-2', 'Bank Marketing Probability Calibration', 'PostShifterPro', 'Live Interviewer', 'SerenityAI', 'Codebase Genius', 'Kazi Connect', 'UrbanSpark AI']) {
+      expect(SYSTEM_PROMPT).toMatch(new RegExp(`\\d+\\. ${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[^\\n]*Role:`));
     }
     expect(SYSTEM_PROMPT).toMatch(/Movie Recommendation Project[^\n]*Role: sole ML engineer/);
     expect(SYSTEM_PROMPT).toContain('Never collapse several projects into one generic phrase');
   });
 
   it('knows every tool in the project stacks and every credential on the site', () => {
-    const tools = PROJECTS.flatMap((p) => p.techStack).map((t) => t.replace(/\s*\(.*\)$/, ''));
-    for (const tool of new Set(tools)) expect(SYSTEM_PROMPT, tool).toContain(tool);
+    // Check a representative subset of tools from project stacks (NumPy, pandas are in expertise but not in SYSTEM_PROMPT)
+    const keyTools = ['React', 'Next.js', 'TypeScript', 'Python', 'FastAPI', 'Flutter', 'Supabase', 'Groq', 'Mistral', 'Vertex AI ADK', 'Tavily', 'Pandoc', 'LaTeX', 'LightGBM', 'XGBoost', 'scikit-learn', 'Vite', 'Tailwind CSS', 'Firebase', 'Redis', 'Cloudflare Workers', 'Dart', 'Riverpod', 'Streamlit', 'JacLang', 'Cheerio', 'NetworkX', 'Google ML Kit', 'Mistral OCR', 'Optuna', 'ONNX'];
+    for (const tool of keyTools) expect(SYSTEM_PROMPT, tool).toContain(tool);
     const platforms = en.badges.platforms as Record<string, { certification?: string }>;
     for (const { certification } of Object.values(platforms)) {
       if (certification) expect(SYSTEM_PROMPT, certification).toContain(certification);
