@@ -11,7 +11,7 @@ const ISSUERS = {
   plp: 'Power Learn Project',
   tokyo: 'Matsuo Lab, University of Tokyo',
   ouk: 'Open University of Kenya and BCS Technology International',
-  anthropic: 'Anthropic',
+  anthropic: 'Claude Academy',
   microsoft: 'Microsoft Elevate',
   aws: 'Amazon Web Services Training and Certification',
   ibm: 'IBM SkillsBuild',
@@ -42,6 +42,7 @@ export interface CredentialRecord {
 }
 
 const credly = (id: string) => 'https://www.credly.com/badges/' + id;
+const claudeAcademy = (id: string) => 'https://academy.claude.com/verify/' + id;
 
 export const CREDENTIALS: readonly CredentialRecord[] = [
   {
@@ -117,13 +118,30 @@ export const CREDENTIALS: readonly CredentialRecord[] = [
   },
   { id: 'alx_professional_development', title: 'ALX Professional Development Skills', provider: 'alx', kind: 'course', status: 'completed' },
   {
-    id: 'anthropic_fluency', title: 'AI Fluency: Framework & Foundations', provider: 'anthropic', kind: 'course', status: 'completed',
-    url: 'https://verify.skilljar.com/c/3tkg8je2ykb9', asset: 'AI Fluency-Framework & Foundations.jpg',
+    id: 'anthropic_fluency', title: 'AI Fluency: Framework and foundations', provider: 'anthropic',
+    kind: 'course', status: 'completed', issued: '2026-12-01',
+    url: claudeAcademy('c7fd3f1a872accf867ea78e5191e7e20'), asset: 'claude-academy-badge-ai-fluency-framework-foundations.jpg',
   },
-  { id: 'anthropic_claude_code', title: 'Claude Code 101', provider: 'anthropic', kind: 'course', status: 'completed' },
-  { id: 'anthropic_claude', title: 'Claude 101', provider: 'anthropic', kind: 'course', status: 'completed' },
-  { id: 'anthropic_api', title: 'Building with the Claude API', provider: 'anthropic', kind: 'course', status: 'completed' },
-  { id: 'anthropic_capabilities', title: 'AI Capabilities and Limitations', provider: 'anthropic', kind: 'course', status: 'completed' },
+  {
+    id: 'anthropic_claude_code', title: 'Claude Code 101', provider: 'anthropic',
+    kind: 'course', status: 'completed', issued: '2026-12-01',
+    url: claudeAcademy('d0b47e3b6d330db3a27855b7c688bc87'), asset: 'claude-academy-badge-claude-code-101.jpg',
+  },
+  {
+    id: 'anthropic_claude', title: 'Claude 101', provider: 'anthropic',
+    kind: 'course', status: 'completed', issued: '2026-12-01',
+    url: claudeAcademy('434378b4e291164ab6fc0b0bb6aaac67'), asset: 'claude-academy-badge-claude-101.jpg',
+  },
+  {
+    id: 'anthropic_api', title: 'Building with the Claude API', provider: 'anthropic',
+    kind: 'course', status: 'completed', issued: '2026-08-21',
+    url: claudeAcademy('a28c9517a84194e0490ea84d7dd61bc5'), asset: 'claude-academy-badge-building-with-the-claude-api.jpg',
+  },
+  {
+    id: 'anthropic_capabilities', title: 'AI capabilities and limitations', provider: 'anthropic',
+    kind: 'course', status: 'completed', issued: '2026-08-21',
+    url: claudeAcademy('f1ea2cfe67245febb9b9fcbd0be4c524'), asset: 'claude-academy-badge-ai-capabilities-and-limitations.jpg',
+  },
   { id: 'anthropic_builders', title: 'AI Fluency for Builders', provider: 'anthropic', kind: 'course', status: 'completed' },
   {
     id: 'google_serverless', title: 'Develop Serverless Applications on Cloud Run Skill Badge', provider: 'google',
