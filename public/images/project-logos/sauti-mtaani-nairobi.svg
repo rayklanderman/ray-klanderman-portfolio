@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Sauti Mtaani Nairobi">
+  <rect width="64" height="64" rx="12" fill="#0A2342" />
+  <!-- SM monogram: Sauti Mtaani initials in white with an ODM-orange rule -->
+  <text x="32" y="41" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="800" font-size="26" letter-spacing="1" fill="#FFFFFF">SM</text>
+  <rect x="18" y="46" width="28" height="4" rx="2" fill="#EA580C" />
+</svg>

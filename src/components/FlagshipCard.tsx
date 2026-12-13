@@ -7,9 +7,10 @@ import './FlagshipCard.scss';
 
 interface FlagshipCardProps {
   project: Project;
+  logo: string;
 }
 
-const FlagshipCard: FC<FlagshipCardProps> = ({ project }) => {
+const FlagshipCard: FC<FlagshipCardProps> = ({ project, logo }) => {
   const { t } = useTranslation();
   const repoUrl = publicRepoUrl(project);
   const isPrivate = project.repo.visibility === 'private';
@@ -17,9 +18,14 @@ const FlagshipCard: FC<FlagshipCardProps> = ({ project }) => {
   return (
     <article className="flagship-card" aria-labelledby={`flagship-${project.slug}-title`}>
       <div className="flagship-card__media">
-        <div className="flagship-card__media-placeholder" aria-hidden="true">
-          <span className="flagship-card__icon" data-project={project.slug} />
-        </div>
+        <img
+          className="flagship-card__logo"
+          data-project={project.slug}
+          src={logo}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
       </div>
       <div className="flagship-card__content">
         <div className="flagship-card__meta">

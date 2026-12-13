@@ -4,7 +4,6 @@ import FlagshipCard from './FlagshipCard';
 import ProjectCard from './ProjectCard';
 import {
   CATEGORY_LABELS,
-  Project,
   ProjectCategory,
   categoriesInUse,
   featuredProjects,
@@ -14,11 +13,11 @@ import './Projects.scss';
 
 type Filter = 'all' | ProjectCategory;
 
-const FLAGSHIP_SLUGS = [
-  'ai-health-chat',
-  'tutalearn',
-  'sauti-mtaani-nairobi',
-  'devray-datalab-mcp',
+const FLAGSHIP_PROJECTS = [
+  { slug: 'ai-health-chat', logo: '/images/project-logos/ai-health-chat.webp' },
+  { slug: 'tutalearn', logo: '/images/project-logos/tutalearn.webp' },
+  { slug: 'sauti-mtaani-nairobi', logo: '/images/project-logos/sauti-mtaani-nairobi.svg' },
+  { slug: 'devray-datalab-mcp', logo: '/images/project-logos/devray-datalab-mcp.webp' },
 ];
 
 const Projects: FC = () => {
@@ -33,10 +32,13 @@ const Projects: FC = () => {
     filter === 'all' || projectCategories.includes(filter);
   const visibleFeatured = featured.filter((p) => matches(p.categories));
   const visibleGallery = gallery.filter((p) => matches(p.categories));
-  const visibleFlagship = FLAGSHIP_SLUGS
-    .map((slug) => visibleFeatured.find((project) => project.slug === slug))
-    .filter((project): project is Project => project !== undefined);
-  const remainingFeatured = visibleFeatured.filter((project) => !FLAGSHIP_SLUGS.includes(project.slug));
+  const visibleFlagship = FLAGSHIP_PROJECTS.flatMap(({ slug, logo }) => {
+    const project = visibleFeatured.find((project) => project.slug === slug);
+    return project ? [{ project, logo }] : [];
+  });
+  const remainingFeatured = visibleFeatured.filter(
+    ({ slug }) => !visibleFlagship.some(({ project }) => project.slug === slug),
+  );
   const total = visibleFeatured.length + visibleGallery.length;
 
   const filters: { id: Filter; label: string }[] = [
@@ -73,9 +75,9 @@ const Projects: FC = () => {
 
         {visibleFlagship.length > 0 && (
           <ul className="projects__flagship" role="list">
-            {visibleFlagship.map((project) => (
+            {visibleFlagship.map(({ project, logo }) => (
               <li key={project.slug}>
-                <FlagshipCard project={project} />
+                <FlagshipCard project={project} logo={logo} />
               </li>
             ))}
           </ul>
