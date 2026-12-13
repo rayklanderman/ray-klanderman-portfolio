@@ -98,7 +98,9 @@ export const CREDENTIALS: readonly CredentialRecord[] = [
   },
   {
     id: 'alx_founder_academy', title: 'Founder Academy — Certificate of Completion', provider: 'alx',
-    kind: 'programme', status: 'completed',
+    kind: 'programme', status: 'completed', issued: '2026-11-21',
+    url: 'https://ehub.alxafrica.com/certificates/verify/f30a5653-6b20-45a8-9763-c8b2e18fc30c',
+    asset: 'alx-founder-academy-certificate.png',
   },
   { id: 'alx_data_engineering', title: 'ALX Data Engineering', provider: 'alx', kind: 'programme', status: 'completed' },
   {
