@@ -1,12 +1,16 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, within, fireEvent, waitFor } from '@testing-library/react';
+import { act, render, screen, within, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import '../i18n/config';
+import { setLanguage } from '../i18n/config';
 import ProjectPage from '../pages/ProjectPage';
 import Projects from '../components/Projects';
 import Contact from '../components/Contact';
 import CVRequestModal from '../components/CVRequestModal';
+import Badges from '../components/Badges';
+import Education from '../components/Education_new';
+import Experience from '../components/Experience';
+import { CREDENTIALS } from '../data/credentials';
 
 const renderAt = (path: string) =>
   render(
@@ -81,6 +85,59 @@ describe('Projects filter', () => {
 
     await user.click(all);
     expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(17);
+  });
+});
+
+describe('professional records', () => {
+  it('gives experience, formal education and each credential one primary location', async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <MemoryRouter><Experience /><Education /><Badges /></MemoryRouter>,
+    );
+    const experience = screen.getByRole('region', { name: 'Experience' });
+    const education = screen.getByRole('region', { name: 'Education' });
+    const credentials = screen.getByRole('region', { name: 'Certifications & Training' });
+    expect(experience.querySelectorAll('[data-experience-id]')).toHaveLength(4);
+    expect(education.querySelectorAll('[data-education-id]')).toHaveLength(2);
+    expect(experience).not.toHaveTextContent(/Stanford|ALX|Bachelor of Science/);
+    expect(education).not.toHaveTextContent(/Probability for AI|Cloud Architect|ALX/);
+    expect(container.querySelector('section#education-training')).toBeNull();
+
+    const cards = Array.from(credentials.querySelectorAll<HTMLElement>('[data-credential-id]'));
+    expect(cards).toHaveLength(CREDENTIALS.length);
+    expect(new Set(cards.map((item) => item.dataset.credentialId)).size).toBe(cards.length);
+    const stanford = credentials.querySelector<HTMLElement>('[data-credential-id="stanford_pai"]')!;
+    expect(within(stanford).getByRole('link', { name: /Verify Certificate/ })).toHaveAttribute('href', 'https://pai.stanford.edu/pai1/certificate/x90tlv');
+    expect(within(stanford).getByRole('link', { name: /Explore Project Portfolio/ })).toHaveAttribute('href', 'https://pai.stanford.edu/pai1/portfolio/vkT4Pq7wygeZK6dn3nSriEKgOXG3');
+    expect(stanford).toHaveTextContent('Non-credit Certificate of Completion');
+    const summary = within(credentials).getByText('ALX Africa', { selector: 'summary span' });
+    const details = summary.closest('details')!;
+    expect(details.open).toBe(false);
+    await user.click(summary);
+    expect(details.open).toBe(true);
+    expect(within(details).getByText('ALX Data Science')).toBeVisible();
+    expect(within(details).getByText('ALX Data Analytics')).toBeVisible();
+  });
+
+  it('keeps identical record IDs and localizes status and dates across languages', async () => {
+    const { container } = render(<MemoryRouter><Education /><Badges /></MemoryRouter>);
+    const recordIds = () => Array.from(container.querySelectorAll('[data-credential-id], [data-education-id]'))
+      .map((record) => record.getAttribute('data-credential-id') ?? record.getAttribute('data-education-id'));
+    const englishRecords = recordIds();
+    try {
+      await act(() => setLanguage('fr', false));
+      expect(recordIds()).toEqual(englishRecords);
+      const education = screen.getByRole('region', { name: 'Diplômes' });
+      expect(education).toHaveTextContent('En cours');
+      expect(education).toHaveTextContent('septembre 2026');
+      expect(screen.getByRole('region', { name: 'Certifications et formations' })).toHaveTextContent('Expire le 15 juillet 2028');
+      await act(() => setLanguage('nl', false));
+      expect(recordIds()).toEqual(englishRecords);
+      expect(screen.getByRole('region', { name: 'Opleiding' })).toHaveTextContent('In uitvoering');
+      expect(screen.getByRole('region', { name: 'Certificeringen en trainingen' })).toHaveTextContent('Geldig tot 15 juli 2028');
+    } finally {
+      await act(() => setLanguage('en', false));
+    }
   });
 });
 

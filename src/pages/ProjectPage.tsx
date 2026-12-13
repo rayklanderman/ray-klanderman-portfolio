@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { FaArrowLeft, FaArrowRight, FaTrophy, FaYoutube } from 'react-icons/fa';
 import { ProjectLinks } from '../components/ProjectCard';
 import NotFoundPage from './NotFoundPage';
+import { CREDENTIALS } from '../data/credentials';
 import {
   CATEGORY_LABELS,
   Project,
@@ -67,6 +68,7 @@ const ProjectPage: FC = () => {
   }
 
   const { caseStudy: cs } = project;
+  const programmePortfolio = CREDENTIALS.find((record) => record.id === cs.trainingCredential)?.portfolioUrl;
   const { prev, next } = adjacentProjects(project.slug);
 
   return (
@@ -230,6 +232,13 @@ const ProjectPage: FC = () => {
             {cs.limitations.map((item) => (
               <li key={item}>{item}</li>
             ))}
+            {programmePortfolio && (
+              <li>
+                <a className="text-link" href={programmePortfolio} target="_blank" rel="noopener noreferrer">
+                  {t('badges.portfolio')}
+                </a>
+              </li>
+            )}
           </ul>
         </section>
 

@@ -62,6 +62,7 @@ export interface CaseStudy {
   challenges?: Challenge[];
   quality?: string[];
   results?: ProjectResult[];
+  trainingCredential?: string;
   limitations: string[];
 }
 
@@ -133,7 +134,7 @@ export const PROJECTS: Project[] = [
       'uv',
     ],
     cardTags: ['MCP', 'FastMCP', 'AutoML', 'PyPI'],
-    proof: { value: '27 MCP tools', label: 'PyPI v0.3.4 · MCP Registry · 31 tests passing (README-reported)' },
+    proof: { value: '27 MCP tools', label: 'Documented in PyPI v0.3.4 · listed in the MCP Registry' },
     highlights: [
       'MCP and FastMCP architecture over stdio; works with Codex, Cursor, Claude Desktop, Cline, VS Code, Kilo Code',
       'Dataset inspection and data-quality analysis (types, missing, duplicates, constants, outliers, correlations)',
@@ -145,7 +146,7 @@ export const PROJECTS: Project[] = [
       'Reproducible machine-learning workflows with split manifests and dataset fingerprints',
       'Model prediction and export with metadata, schema, and library versions; ONNX export where supported',
       'Python package distribution through PyPI with console entry point',
-      'Automated testing (31 tests, incl. stdio e2e), linting, and formatting in CI',
+      'Automated tests, including stdio end-to-end tests, plus linting and formatting in CI',
       'MCP client compatibility verified across multiple clients',
     ],
     caseStudy: {
@@ -168,7 +169,7 @@ export const PROJECTS: Project[] = [
         'Model export with pipeline, metadata, schema, and library versions; prediction with unseen-category warnings',
         'Reproducible split manifests with dataset fingerprints: random, stratified, group, and time-ordered splits',
         'PyPI distribution (devray-datalab-mcp) with uvx installation; MCP Registry registration (io.github.rayklanderman/devray-datalab-mcp)',
-        'Comprehensive test suite (31 tests) covering stdio protocol, all 27 tools, delimiter handling, CV strategies, and cancellation',
+        'Test suite covering stdio protocol, formats, evaluation splits and asynchronous jobs',
         'Ruff linting/formatting; GitHub Actions CI with PyPI publishing on tag',
       ],
       architecture: [
@@ -207,7 +208,7 @@ export const PROJECTS: Project[] = [
         },
       ],
       quality: [
-        '31 automated tests (pytest) including stdio protocol e2e, all 27 tools, delimiter handling, CV strategies, and cancellation regression',
+        'The v0.3.4 source includes pytest coverage for stdio, file formats, model training, evaluation and job management.',
         'Ruff linting and formatting enforced in CI',
         'GitHub Actions CI with PyPI publishing on version tags',
         'MIT license; all processing local; no data leaves the machine; path traversal blocked; file sizes/extensions validated',
@@ -216,7 +217,6 @@ export const PROJECTS: Project[] = [
         { label: 'MCP tools', value: '27', source: 'Server spec (v0.3.4)' },
         { label: 'PyPI version', value: '0.3.4', source: 'pypi.org/project/devray-datalab-mcp/' },
         { label: 'MCP Registry', value: 'io.github.rayklanderman/devray-datalab-mcp', source: 'registry.modelcontextprotocol.io' },
-        { label: 'Automated tests', value: '31 passing', source: 'README-reported (GitHub Actions CI)' },
         { label: 'Supported algorithms', value: '9 base + 2 optional (XGBoost, LightGBM)', source: 'README' },
         { label: 'Optional extras', value: 'boosting, explain, parquet, excel', source: 'pyproject.toml' },
       ],
@@ -258,7 +258,7 @@ export const PROJECTS: Project[] = [
       'Meta WhatsApp integration',
     ],
     cardTags: ['React', 'TypeScript', 'Supabase', 'Multimodal AI'],
-    proof: { value: '5 languages', label: 'Web PWA and WhatsApp · 144 tests passing (README-reported)' },
+    proof: { value: '5 languages', label: 'Public language selector · web app and WhatsApp' },
     highlights: [
       'Five languages (English, Kiswahili, French, Spanish, Dutch) across a web PWA and WhatsApp',
       'Multi-turn case state, Medium/High detail modes and consistent safety escalation',
@@ -294,7 +294,7 @@ export const PROJECTS: Project[] = [
         {
           title: 'Applying the same safety rules in five languages',
           detail:
-            'Escalation guardrails and disclaimers apply regardless of language or detail mode, and the test suite includes checks across all five languages.',
+            'The application uses the same escalation guardrails and disclaimers across language and detail settings.',
         },
         {
           title: 'Reports a clinician can trust',
@@ -303,13 +303,11 @@ export const PROJECTS: Project[] = [
         },
       ],
       quality: [
-        'Automated test suite, which the project README reports as 144 passing tests, including five-language checks.',
         'Supabase Row Level Security, server-side API keys, webhook verification and rate limits.',
         'Opt-in consent, retention purging and a visible healthcare disclaimer.',
       ],
       results: [
         { label: 'Hackathon', value: '1st place, PLP Class of 2024 graduate hackathon', source: 'Owner-reported, Dec 2024' },
-        { label: 'Automated tests', value: '144 passing', source: 'README-reported' },
         { label: 'Languages', value: '5', source: 'Product feature' },
       ],
       limitations: [
@@ -333,7 +331,7 @@ export const PROJECTS: Project[] = [
     role: 'Full-stack & AI engineer',
     event: 'MUA Innovation Week 2026',
     years: '2026',
-    repo: { visibility: 'public', url: 'https://github.com/RealDevRay/eyesense' },
+    repo: { visibility: 'unknown' },
     techStack: [
       'Flutter',
       'Dart',
@@ -386,10 +384,8 @@ export const PROJECTS: Project[] = [
         },
       ],
       quality: [
-        'The README reports 24 Flutter tests and 10 Worker tests passing.',
         'Consent prompt before cloud processing; secure storage for user-supplied keys.',
       ],
-      results: [{ label: 'Automated tests', value: '24 Flutter · 10 Worker', source: 'README-reported' }],
       limitations: [
         'Prototype: on-device TalkBack testing and a formal contrast audit are still pending.',
         'The ReadingAgent summarisation step is a stub and has been deferred.',
@@ -637,8 +633,8 @@ export const PROJECTS: Project[] = [
         'No evaluation of downstream task performance, reasoning, or generation quality beyond the target fact.',
         'The edited model is not released; this is a research experiment, not a production tool.',
         'Stanford Probability for AI is a course/programme, not a Stanford degree. This work was coursework, not independent research publication.',
-        'Official Stanford project portfolio: https://pai.stanford.edu/pai1/portfolio/vkT4Pq7wygeZK6dn3nSriEKgOXG3',
       ],
+      trainingCredential: 'stanford_pai',
     },
   },
   {
@@ -729,23 +725,22 @@ export const PROJECTS: Project[] = [
         'Results are from a course final project; the dataset is a standard UCI benchmark, not a proprietary or production dataset.',
         'Individual contribution is distinguished from team results where possible, but some outputs are inherently collaborative.',
         'If research artifacts are inaccessible, this summary is appropriately qualified and identifies missing verification evidence.',
-        'Official Stanford project portfolio: https://pai.stanford.edu/pai1/portfolio/vkT4Pq7wygeZK6dn3nSriEKgOXG3',
       ],
+      trainingCredential: 'stanford_pai',
     },
   },
   {
     slug: 'sauti-mtaani-nairobi',
     name: 'Sauti Mtaani Nairobi',
-    tagline: 'Structured resident feedback for the Office of the Nairobi Woman Representative',
+    tagline: 'Privacy-conscious civic feedback and polling',
     summary:
-      'A bilingual (English and Kiswahili) resident-feedback platform built for the Office of the Nairobi Woman Representative, Hon. Esther Passaris. Residents give consent and answer short ward-level polls. Staff see only aggregate, privacy-protected results, and AI suggestions always need a person to approve them.',
+      'A bilingual (English and Kiswahili) civic feedback platform. The Nairobi implementation lets residents opt in to short ward-level polls and gives moderators aggregate, privacy-protected results. AI suggestions require human approval.',
     categories: ['civic', 'web', 'ai'],
     featured: true,
     order: 8,
     status: 'Live web app',
     projectType: 'Civic platform',
     role: 'Full-stack & AI engineer',
-    event: 'Built for the Office of the Nairobi Woman Representative',
     liveUrl: 'https://www.sautimtaani.site/',
     videoUrl: 'https://youtu.be/xKE3hNbTLGs',
     repo: { visibility: 'private' },
@@ -759,8 +754,8 @@ export const PROJECTS: Project[] = [
     ],
     caseStudy: {
       problem:
-        'Residents rarely have a structured, privacy-respecting way to tell their representative\'s office what matters in their ward. Staff need aggregate insight without handling individual personal data.',
-      users: 'Nairobi residents, in English or Kiswahili, and authorised staff in the representative\'s office.',
+        'Residents need a structured, privacy-respecting way to share what matters in their ward. Moderators need aggregate insight without handling individual personal data.',
+      users: 'Nairobi residents using English or Kiswahili and authorised platform moderators.',
       built: [
         'Consent and privacy notices, then a short registration (ward, age band, gender) and a 2–4 question poll.',
         'Privacy-safe live results for residents, and aggregate-only dashboards for staff.',
@@ -819,7 +814,7 @@ export const PROJECTS: Project[] = [
     repo: { visibility: 'private' },
     techStack: ['Next.js', 'React', 'TypeScript', 'Supabase (Auth, PostgreSQL, RLS)', 'OpenRouter'],
     cardTags: ['Next.js', 'TypeScript', 'Supabase', 'AI tutoring'],
-    proof: { value: 'Every CBC grade', label: 'Syllabus, quizzes and exams in place · grade-aware AI tutor' },
+    proof: { value: 'CBC lessons and assessments', label: 'Public learning catalogue · quizzes, term assessments and AI tutor' },
     highlights: [
       'Grade syllabus content, quizzes and exams in place, with progress tracking, report cards and parent views',
       'Grade- and subject-aware AI tutoring',
@@ -830,7 +825,7 @@ export const PROJECTS: Project[] = [
         "Learners and parents following Kenya's CBC need curriculum-aligned practice and clear progress reporting. Generic AI tutors do not know which grade, subject or strand a learner is working on.",
       users: 'CBC learners and their parents or guardians.',
       built: [
-        'Syllabus content for each CBC grade, with quizzes and exams (completed, owner-reported).',
+        'Grade-organised lessons, topic quizzes and term assessments in the public learning catalogue.',
         'Learner progress tracking, report cards and parent-facing views.',
         "AI tutoring that uses the learner's grade and subject as context.",
         'A curriculum operations pipeline: generated content is validated, held as a draft, then reviewed and published.',

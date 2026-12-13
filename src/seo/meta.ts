@@ -1,3 +1,5 @@
+import { CREDENTIALS, credentialIssuer } from '../data/credentials';
+import { EDUCATION } from '../data/education';
 import { PERSON, LINKS, SITE_URL } from '../data/site';
 import { PROJECTS, Project, getProjectBySlug, projectPath, CATEGORY_LABELS } from '../data/projects';
 
@@ -19,9 +21,9 @@ const OG_IMAGE_ALT = 'Raymond (DevRay) Klanderman, Software & AI Engineer, with 
 const INDEX = 'index, follow, max-image-preview:large, max-snippet:-1';
 const NOINDEX = 'noindex, follow';
 
-const HOME_TITLE = 'Raymond (DevRay) Klanderman | Software & AI Engineer';
+const HOME_TITLE = `${PERSON.displayName} | ${PERSON.headline}`;
 const HOME_DESCRIPTION =
-  'Software & AI engineer in Nairobi building applied AI end to end, full stack to models, for healthcare, education, accessibility and civic participation.';
+  'Software and AI engineer in Kenya building agentic AI and MCP infrastructure, applied machine learning, full-stack applications and cloud automation.';
 
 export const NOT_FOUND_PATH = '/404';
 
@@ -49,19 +51,18 @@ const PERSON_ID = `${SITE_URL}/#person`;
 const personSchema = (): Record<string, unknown> => ({
   '@type': 'Person',
   '@id': PERSON_ID,
-  name: PERSON.name,
+  name: PERSON.displayName,
   alternateName: ['DevRay', 'Ray Klanderman'],
   url: `${SITE_URL}/`,
   image: `${SITE_URL}/images/profile1.png`,
-  jobTitle: PERSON.title,
-  description:
-    'Software and AI engineer who builds applied AI products end to end, as both full-stack and AI engineer, for healthcare, education, accessibility and civic participation.',
-  address: { '@type': 'PostalAddress', addressLocality: 'Nairobi', addressCountry: 'KE' },
-  sameAs: [LINKS.github, LINKS.linkedin, LINKS.youtube, LINKS.x, LINKS.medium, LINKS.googleSkills],
-  alumniOf: [
-    { '@type': 'CollegeOrUniversity', name: 'Management University of Africa' },
-    { '@type': 'CollegeOrUniversity', name: 'University of the People' },
-  ],
+  jobTitle: PERSON.headline,
+  description: HOME_DESCRIPTION,
+  address: { '@type': 'PostalAddress', addressCountry: 'KE' },
+  sameAs: [LINKS.github, LINKS.linkedin, LINKS.youtube, LINKS.x, LINKS.medium, LINKS.gateway, LINKS.googleSkills],
+  alumniOf: EDUCATION.filter((record) => record.status === 'completed').map((record) => ({
+    '@type': 'CollegeOrUniversity',
+    name: record.institution,
+  })),
   knowsAbout: [
     'Applied artificial intelligence',
     'Machine learning',
@@ -80,43 +81,21 @@ const personSchema = (): Record<string, unknown> => ({
   ],
   award: ['1st place, Power Learn Project Class of 2024 graduate hackathon (2024)'],
   hasCredential: [
-    {
+    ...EDUCATION.filter((record) => record.status === 'completed').map((record) => ({
       '@type': 'EducationalOccupationalCredential',
-      name: 'Google Cloud Certified Professional Cloud Architect',
-      credentialCategory: 'Professional certification',
-      recognizedBy: { '@type': 'Organization', name: 'Google Cloud' },
-      url: 'https://www.credly.com/badges/1eb3782a-a4cf-42b9-859c-80ab36498448',
-    },
-    {
+      name: record.title,
+      credentialCategory: record.kind,
+      recognizedBy: { '@type': 'CollegeOrUniversity', name: record.institution },
+    })),
+    ...CREDENTIALS.filter((record) => record.kind === 'certification' || record.primary).map((record) => ({
       '@type': 'EducationalOccupationalCredential',
-      name: 'Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate',
-      credentialCategory: 'Professional certification',
-      recognizedBy: { '@type': 'Organization', name: 'Oracle' },
-      url: 'https://catalog-education.oracle.com/ords/certview/sharebadge?id=7418DAC9DB558E4572B75960D015FF4F8AC815414D000F75011C3391E0103A33',
-    },
-    {
-      '@type': 'EducationalOccupationalCredential',
-      name: 'Kubernetes and Cloud Native Associate (KCNA)',
-      credentialCategory: 'Professional certification',
-      recognizedBy: { '@type': 'Organization', name: 'The Linux Foundation' },
-      url: 'https://www.credly.com/badges/565da7e7-3a27-4327-a1d8-af11b3e62362',
-    },
-    {
-      '@type': 'EducationalOccupationalCredential',
-      name: 'BCS Foundation Certificate in Generative AI',
-      credentialCategory: 'Professional certification',
-      recognizedBy: { '@type': 'Organization', name: 'BCS, The Chartered Institute for IT' },
-      url: 'https://somas.ouk.ac.ke/mod/customcert/verify_certificate.php?code=ICaIFl00uF&qrcode=1&contextid=236583',
-    },
-    {
-      '@type': 'EducationalOccupationalCredential',
-      name: 'Stanford Probability for AI — Certificate of Completion',
-      credentialCategory: 'Programme certificate',
-      recognizedBy: { '@type': 'Organization', name: 'Stanford University, Stanford Engineering' },
-      url: 'https://pai.stanford.edu/pai1/certificate/x90tlv',
-      dateCompleted: '2026-11-23',
-      credentialId: 'x90tlv',
-    },
+      name: record.title,
+      credentialCategory:
+        record.kind === 'certification' ? 'Professional certification' : 'Programme completion certificate',
+      recognizedBy: { '@type': 'Organization', name: credentialIssuer(record) },
+      ...(record.url && { url: record.url }),
+      ...(record.credentialId && { identifier: record.credentialId }),
+    })),
   ],
 });
 

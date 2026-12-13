@@ -32,737 +32,46 @@
   },
   "education": {
     "title": "Opleiding",
-    "ongoing": "Bezig",
-    "completed": "Voltooid",
-    "items": {
-      "bachelor_cs": {
-        "name": "Bachelor of Science in Computer Science",
-        "type": "ongoing",
-        "institution": "University of the People (UoPeople)",
-        "period": "2025 – verwacht 2028",
-        "status": "Bezig",
-        "description": [
-          "Cumulatieve GPA 3,98; 57 van de 120 studiepunten behaald (stand september 2026)",
-          "Eervolle vermelding: President's List, term 6",
-          "Term november 2026: Software Engineering 1, Data Structures, Globalization en World Literature"
-        ],
-        "skills": []
-      },
-      "diploma_ict": {
-        "name": "Diploma in Informatie- en Communicatietechnologie",
-        "type": "completed",
-        "institution": "Management University of Africa (MUA)",
-        "period": "2021 – 2024",
-        "status": "Voltooid",
-        "description": [
-          "Afgestudeerd met Onderscheiding",
-          "Focus op moderne softwareontwikkeling en IT-infrastructuur"
-        ],
-        "skills": [
-          "Software Development",
-          "IT Infrastructure",
-          "Project Management"
-        ]
-      },
-      "stanford_pai": {
-        "name": "Stanford Probability for AI",
-        "type": "completed",
-        "institution": "Stanford University, Stanford Engineering",
-        "period": "12 okt – 23 nov 2026",
-        "status": "Voltooid",
-        "description": [
-          "Certificaat van voltooiing (niet-krediet programma)",
-          "Gebaseerd op materiaal van Stanford CS109: kansrekening, voorwaardelijke kans, onafhankelijkheid, willekeurige variabelen, probabilistische modellen, gradient ascent, maximum likelihood, logistische regressie, data splits, deep learning, AI alignment",
-          "Minstens 5 live sessies bijgewoond; alle lessen voltooid; eindproject geverifieerd door cursuspersoneel; Final Project badge behaald",
-          "Certificaat ID: x90tlv",
-          "Certificaat verifiëren: https://pai.stanford.edu/pai1/certificate/x90tlv",
-          "Projectportfolio verkennen: https://pai.stanford.edu/pai1/portfolio/vkT4Pq7wygeZK6dn3nSriEKgOXG3",
-          "Instructeur: Christopher James Piech; Adviseur: Mehran Sahami"
-        ],
-        "skills": [
-          "Probability for AI",
-          "Model Editing",
-          "Probability Calibration",
-          "Statistical Inference",
-          "Bootstrap Confidence Intervals",
-          "Maximum Likelihood Estimation",
-          "Logistic Regression",
-          "Deep Learning",
-          "AI Alignment"
-        ]
-      },
-      "tokyo_gci": {
-        "name": "GCI World 2026 (Matsuo-Iwasawa Lab)",
-        "type": "completed",
-        "institution": "Universiteit van Tokio",
-        "period": "2026",
-        "status": "Voltooid",
-        "description": [
-          "GCI World 2026 Winter eindopdracht",
-          "Profit-Targeted Churn Retention: ~100k telecom records, 113 features, LightGBM/XGBoost, ROC-AUC 0,698, gemodelleerd nettowinst ~$49,5k/maand per 100k klanten, ROI 74%, gevoeligheidsanalyse, voorgestelde gerandomiseerde pilot"
-        ],
-        "skills": [
-          "Applied Machine Learning",
-          "Decision Analytics",
-          "LightGBM",
-          "XGBoost",
-          "Cost-Sensitive Learning"
-        ]
-      },
-      "alx_ds": {
-        "name": "Data Science Program",
-        "type": "completed",
-        "institution": "ALX",
-        "period": "2025 – apr. 2026",
-        "status": "Voltooid",
-        "description": [
-          "Voortgekomen uit de voltooide Data Analytics Cohort 2025",
-          "Geavanceerde expertise in data-opschoning, visualisatie en interpretatie met SQL, Power BI en Tableau",
-          "Beheersing van geavanceerd Python, Machine Learning, AI en voorspellende modellering",
-          "Toepassen van Agile-methodologieën voor collaboratief, real-world probleemoplossing"
-        ],
-        "skills": [
-          "SQL",
-          "Power BI",
-          "Tableau",
-          "Advanced Python",
-          "Machine Learning",
-          "AI",
-          "Agile",
-          "Data Science"
-        ]
-      },
-      "plp_africa": {
-        "name": "Power Learn Project (PLP) Africa – Software Development Program",
-        "type": "completed",
-        "institution": "Power Learn Project (PLP) Africa",
-        "period": "Completed December 2024",
-        "status": "Voltooid",
-        "description": [
-          "Succesvol een 16-weeks intensief softwareontwikkelingsprogramma afgerond",
-          "Gespecialiseerd in webontwikkeling, Python-ontwikkeling en databaseontwikkeling",
-          "Beheersing van Python, webtechnologieën, databasebeheer, Dart met Flutter en soft skills"
-        ],
-        "skills": [
-          "Python",
-          "Web Development",
-          "Database Management",
-          "Dart",
-          "Flutter",
-          "Soft Skills"
-        ]
-      },
-      "worldquant_cv": {
-        "name": "Applied AI Lab: Deep Learning for Computer Vision",
-        "type": "ongoing",
-        "institution": "WorldQuant University",
-        "period": "2025 – Present",
-        "status": "Bezig",
-        "description": [
-          "Beheersen van deep learning-frameworks en computer vision-technieken",
-          "Bouwen en implementeren van real-world AI-toepassingen"
-        ],
-        "skills": [
-          "Deep Learning",
-          "Computer Vision",
-          "AI"
-        ]
-      },
-      "worldquant_ds": {
-        "name": "Applied Data Science Lab",
-        "type": "completed",
-        "institution": "WorldQuant University",
-        "period": "Jan 2026",
-        "status": "Voltooid",
-        "description": [
-          "Geavanceerde data-analyse en machine learning-technieken",
-          "Real-world data science-projectimplementatie"
-        ],
-        "skills": [
-          "Data Science",
-          "Machine Learning",
-          "Analytics"
-        ]
-      },
-      "code_in_place": {
-        "name": "Code in Place: Introduction to Programming with Python",
-        "type": "completed",
-        "institution": "Stanford University",
-        "period": "2024",
-        "status": "Voltooid",
-        "description": [
-          "Inleidende Python-programmeercursus van Stanford University",
-          "Diagnostische beoordeling en eindproject afgerond"
-        ],
-        "skills": [
-          "Python",
-          "Basisprincipes van programmeren"
-        ]
-      },
-      "google_certs": {
-        "name": "Google Cloud Certificeringen & Skill Badges",
-        "type": "completed",
-        "institution": "Google Cloud",
-        "period": "2023 – Present",
-        "status": "Voltooid",
-        "description": [
-          "Professional Cloud Architect (gecertificeerd, verloopt jul 2028)",
-          "27 skill badges (Silver League, 20.106 punten): Cloud Run, Cloud Build, Cloud Functions, Cloud Storage, Pub/Sub, IAM, Security, GKE, Vertex AI, Prompt Design, MLOps, Serverless, Load Balancing, App Dev Environment"
-        ],
-        "skills": [
-          "Google Cloud Architecture",
-          "Cloud Security",
-          "Serverless",
-          "Kubernetes (GKE)",
-          "Vertex AI",
-          "MLOps",
-          "Prompt Engineering"
-        ]
-      },
-      "oracle_ai": {
-        "name": "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate",
-        "type": "completed",
-        "institution": "Oracle",
-        "period": "2025",
-        "status": "Voltooid",
-        "description": [
-          "Fundamentele AI/ML-concepten en praktische toepassingen binnen OCI, inclusief generatieve AI, LLM's en OCI AI-services",
-          "Verloopt oktober 2027"
-        ],
-        "skills": [
-          "AI & ML Fundamentals",
-          "Deep Learning (CNNs, RNNs, LSTMs)",
-          "OCI AI Tools & Services",
-          "Generative AI & Large Language Models",
-          "Oracle 23ai & Select AI"
-        ]
-      },
-      "linux_kcna": {
-        "name": "Kubernetes and Cloud Native Associate (KCNA)",
-        "type": "completed",
-        "institution": "The Linux Foundation",
-        "period": "2025",
-        "status": "Voltooid",
-        "description": [
-          "Basiskennis aangetoond van Kubernetes en cloud-native technologieën, inclusief het implementeren van applicaties met kubectl-commando's, architectuur (containers, pods, nodes, clusters), service mesh en GitOps",
-          "LFS250: Kubernetes and Cloud Native Essentials voltooid"
-        ],
-        "skills": [
-          "Application Containers",
-          "Cloud Native",
-          "Clusters",
-          "GitOps",
-          "Kubernetes",
-          "Pods",
-          "Service Mesh"
-        ]
-      },
-      "ibm_skills": {
-        "name": "IBM SkillsBuild Certificeringen",
-        "type": "completed",
-        "institution": "IBM SkillsBuild",
-        "period": "2025",
-        "status": "Voltooid",
-        "description": [
-          "Data Fundamentals",
-          "Cybersecurity Fundamentals"
-        ],
-        "skills": [
-          "Data Analysis",
-          "Data Science",
-          "Data Visualization",
-          "Watson Studio",
-          "Data Cleaning",
-          "Cybersecurity",
-          "Cryptography",
-          "Social Engineering",
-          "Incident Response",
-          "Threat Analysis"
-        ]
-      },
-      "mckinsey_forward": {
-        "name": "McKinsey.org Forward Program",
-        "type": "completed",
-        "institution": "McKinsey.org",
-        "period": "2025",
-        "status": "Voltooid",
-        "description": [
-          "McKinsey.org Forward online leerprogramma voltooid: de McKinsey-aanpak voor probleemoplossing, effectieve communicatie, aanpasbare denkwijzen en gewoonten, en een digitale basistoolkit"
-        ],
-        "skills": [
-          "Probleemoplossing",
-          "Communicatie",
-          "Aanpassingsvermogen",
-          "Digitale Toolkit"
-        ]
-      },
-      "aws_educate": {
-        "name": "AWS Educate Training Badges",
-        "type": "completed",
-        "institution": "Amazon Web Services (AWS)",
-        "period": "2025",
-        "status": "Voltooid",
-        "description": [
-          "Introduction to Generative AI - Training Badge",
-          "Machine Learning Foundations - Training Badge"
-        ],
-        "skills": [
-          "Generatieve AI",
-          "Grote Taalmodellen",
-          "Prompt Engineering",
-          "Verantwoorde AI",
-          "Machine Learning",
-          "Modeltraining",
-          "AWS"
-        ]
-      },
-      "bcs_genai": {
-        "name": "BCS Foundation Certificate in Generative AI",
-        "type": "completed",
-        "institution": "BCS, The Chartered Institute for IT",
-        "period": "2025",
-        "status": "Voltooid",
-        "description": [
-          "Toont fundamentele kennis van Generative AI-principes, toepassingen en ethische overwegingen"
-        ],
-        "skills": [
-          "Generative AI",
-          "AI Ethics",
-          "AI Principles"
-        ]
-      },
-      "anthropic_fluency": {
-        "name": "Anthropic AI Fluency Framework & Foundations",
-        "type": "completed",
-        "institution": "Anthropic",
-        "period": "2025",
-        "status": "Voltooid",
-        "description": [
-          "AI Fluency Framework & Foundations-programma van Anthropic voltooid, met aantoonbaar helder begrip van fundamentele AI-concepten"
-        ],
-        "skills": [
-          "AI Foundations",
-          "AI Fluency",
-          "LLM Basics"
-        ]
-      },
-      "microsoft_ai": {
-        "name": "Microsoft Elevate AI Skills Badge 2025-26",
-        "type": "completed",
-        "institution": "Microsoft Elevate",
-        "period": "2025-26",
-        "status": "Voltooid",
-        "description": [
-          "Erkent de cumulatieve prestaties in diverse AI-leertrajecten met tools uit het Microsoft-ecosysteem, zoals Microsoft Copilot en Copilot Studio"
-        ],
-        "skills": [
-          "Generatieve AI",
-          "Prompting",
-          "Verantwoord AI-gebruik",
-          "Innovatie"
-        ]
-      },
-      "google_adk": {
-        "name": "Engineer AI Agents with Agent Development Kit (ADK)",
-        "type": "completed",
-        "institution": "Google Cloud",
-        "period": "2025",
-        "status": "Voltooid",
-        "description": [
-          "Google Cloud-vaardigheidsbadge voor het bouwen van AI-agents met de Agent Development Kit (ADK)"
-        ],
-        "skills": [
-          "Agent Development Kit",
-          "AI-agents"
-        ]
-      }
-    },
-    "degrees": "Diploma's",
-    "programmes": "Programma's en cursussen"
+    "inProgress": "In uitvoering",
+    "completed": "Afgerond",
+    "period": "{{start}} · Verwachte afronding {{expected}}",
+    "completedOn": "Afgerond in {{date}}",
+    "snapshot": "Studiegegevens per {{date}}. GPA {{gpa}}/{{scale}} en {{creditsEarned}} van de {{creditsRequired}} studiepunten behaald.",
+    "distinction": "Afgestudeerd met onderscheiding · gemiddeld {{average}}%"
   },
   "badges": {
-    "title": "Certificaten en leren",
-    "certified": "Gecertificeerd",
-    "issuedBy": "Uitgegeven door",
-    "expires": "Verloopt op",
-    "viewCertification": "Certificering bekijken",
-    "badgesEarned": "badges behaald",
-    "moreSkills": "meer",
-    "showMore": "Digitale badges tonen",
-    "showLess": "Digitale badges verbergen",
-    "platforms": {
-      "google_pca": {
-        "platform": "Google Cloud",
-        "certification": "Professional Cloud Architect",
-        "description": "Professional Cloud Architects helpen organisaties profiteren van Google Cloud-technologieën. Ze ontwerpen, ontwikkelen en beheren robuuste, veilige, schaalbare, zeer beschikbare en dynamische oplossingen die bedrijfsdoelen ondersteunen.",
-        "issued_by": "Google Cloud",
-        "expiration": "July 15, 2028",
-        "credential_url": "https://www.credly.com/badges/1eb3782a-a4cf-42b9-859c-80ab36498448",
-        "skills": [
-          "Cloud Architecture",
-          "Cloud Security",
-          "Google Cloud Platform (GCP)",
-          "GKE",
-          "Identity And Access Management (IAM)",
-          "Networking",
-          "Scalability",
-          "Workload Migration"
-        ]
-      },
-      "oracle_cloud": {
-        "platform": "Oracle Cloud Infrastructure",
-        "certification": "2025 Certified AI Foundations Associate",
-        "description": "Certificering die fundamentele AI/ML-concepten en praktische toepassingen binnen Oracle Cloud Infrastructure behandelt, inclusief generatieve AI, LLM's en OCI AI-services.",
-        "issued_by": "Oracle",
-        "expiration": "October 30, 2027",
-        "badge_url": "https://catalog-education.oracle.com/ords/certview/sharebadge?id=7418DAC9DB558E4572B75960D015FF4F8AC815414D000F75011C3391E0103A33",
-        "skills": [
-          "AI & ML Fundamentals",
-          "Deep Learning (CNNs, RNNs, LSTMs)",
-          "OCI AI Tools & Services",
-          "Generative AI & Large Language Models",
-          "Oracle 23ai & Select AI"
-        ]
-      },
-      "alx_data_analytics": {
-        "platform": "ALX Africa",
-        "certification": "Data Analytics Professional Certificate",
-        "description": "Een rigoureus programma afgerond in data-analyse, visualisatie en statistische grondslagen met Excel, SQL, Python (Pandas, Matplotlib, Seaborn) en Tableau/Power BI. Analytische technieken toegepast op real-world datasets met bruikbare bedrijfsinzichten.",
-        "issued_by": "ALX Africa",
-        "credential_url": "https://savanna.alxafrica.com/certificates/pFP5Lfm3xY",
-        "skills": [
-          "Data Analysis & Visualization",
-          "Statistical Foundations",
-          "Python (Pandas, Matplotlib, Seaborn)",
-          "SQL",
-          "Tableau/Power BI",
-          "Excel",
-          "Hypothesis Testing",
-          "Data Interpretation"
-        ]
-      },
-      "power_learn_csdp": {
-        "platform": "Power Learn Project Africa",
-        "certification": "Certified Software Development Professional (CSDP)",
-        "description": "Intensief softwareontwikkelingsprogramma met Python-programmering, webtechnologieën, databasebeheer met SQL en cross-platform mobiele ontwikkeling met Dart/Flutter. Gespecialiseerd in het bouwen van schaalbare real-world applicaties volgens industrienormen.",
-        "issued_by": "Power Learn Project Africa",
-        "credential_url": "https://academy.powerlearnprojectafrica.org/verify-cert/9eddc6f0-9948-4823-8be9-37f58b84615b",
-        "skills": [
-          "Python Programming",
-          "Web Technologies",
-          "Database Management",
-          "Dart with Flutter",
-          "OOP",
-          "SQL",
-          "Mobile App Development",
-          "Problem-solving"
-        ]
-      },
-      "worldquant_data_science": {
-        "platform": "WorldQuant University",
-        "certification": "Applied Data Science Lab",
-        "description": "Acht end-to-end data science-projecten die de volledige ML-pipeline dekken: data-verkenning, ETL-pipelines, supervised/unsupervised modellering en visualisatie. Projecten omvatten huisvesting, verkoop, luchtkwaliteit, rampenanalyse, faillissement, klantsegmentatie, A/B-testen en volatiliteitsvoorspelling.",
-        "issued_by": "WorldQuant University",
-        "credential_url": "https://www.credly.com/badges/cbb48521-41dd-48bc-aa53-78e0037762d2",
-        "skills": [
-          "API Design",
-          "Data Science",
-          "Data Visualization",
-          "Machine Learning",
-          "MongoDB",
-          "Python",
-          "SQL",
-          "Statistics"
-        ]
-      },
-      "alx_machine_learning": {
-        "platform": "ALX Africa",
-        "certification": "Machine Learning Certificate",
-        "description": "Beheersing van machine learning-algoritmen voor het bouwen van voorspellende modellen en datagestuurde oplossingen.",
-        "issued_by": "ALX Africa",
-        "credential_url": "https://savanna.alxafrica.com/certificates/6x9eYLcJSX",
-        "skills": [
-          "Machine Learning Algorithms",
-          "Predictive Modeling",
-          "Data-Driven Solutions",
-          "Python"
-        ]
-      },
-      "alx_data_science": {
-        "platform": "ALX Africa",
-        "certification": "Data Science Programme",
-        "description": "Volledige data science-opleiding met professionele fundamenten, data-analyse, Python en machine learning.",
-        "issued_by": "ALX Africa",
-        "credential_url": "https://savanna.alxafrica.com/certificates/SyMGmT28z7",
-        "skills": [
-          "Data Science",
-          "Machine Learning",
-          "Statistical Analysis",
-          "Data Visualization",
-          "Leadership",
-          "Python"
-        ]
-      },
-      "linux_kcna": {
-        "platform": "Linux Foundation",
-        "certification": "Kubernetes and Cloud Native Associate (KCNA)",
-        "description": "Basiskennis aangetoond van Kubernetes en cloud-native technologieën, inclusief het implementeren van applicaties met kubectl-commando's, architectuur (conteneurs, pods, nodes, clusters), service mesh en GitOps.",
-        "issued_by": "Linux Foundation",
-        "credential_url": "https://www.credly.com/badges/565da7e7-3a27-4327-a1d8-af11b3e62362",
-        "skills": [
-          "Application Containers",
-          "Cloud Native",
-          "Clusters",
-          "GitOps",
-          "Kubernetes",
-          "Pods",
-          "Service Mesh"
-        ]
-      },
-      "google_adk": {
-        "platform": "Google Cloud",
-        "certification": "Engineer AI Agents with Agent Development Kit (ADK)",
-        "description": "Google Cloud-vaardigheidsbadge voor het bouwen van AI-agents met de Agent Development Kit (ADK).",
-        "issued_by": "Google Cloud",
-        "credential_url": "https://www.credly.com/badges/3495f598-449d-47c6-9321-6378f27f86a6",
-        "skills": [
-          "Agent Development Kit",
-          "AI-agents"
-        ]
-      },
-      "google_security": {
-        "platform": "Google Cloud",
-        "certification": "Implement Cloud Security Fundamentals",
-        "description": "Rollen aangemaakt en toegewezen met IAM; serviceaccounts beheerd; privéconnectiviteit ingeschakeld en cloudbeveiligingspraktijken geïmplementeerd op Google Cloud.",
-        "issued_by": "Google Cloud",
-        "credential_url": "https://www.credly.com/badges/e1413ed3-f5e6-44c8-979e-426a1a0bc42f",
-        "skills": [
-          "App Deployment",
-          "Authentication",
-          "Cloud Key Management",
-          "GKE",
-          "IAM",
-          "Kubectl",
-          "Kubernetes",
-          "Security",
-          "VPC Peering"
-        ]
-      },
-      "google_load_balancing": {
-        "platform": "Google Cloud",
-        "certification": "Implement Load Balancing on Compute Engine",
-        "description": "Gcloud-commando's geschreven, VMs aangemaakt en geïmplementeerd, containerized applicaties op GKE uitgevoerd en netwerkload balancing geconfigureerd op Google Cloud.",
-        "issued_by": "Google Cloud",
-        "credential_url": "https://www.credly.com/badges/7457688a-1576-4065-9e49-e4506d94b40a",
-        "skills": [
-          "Cloud Computing",
-          "Compute Engine",
-          "GKE",
-          "Kubernetes",
-          "Networking"
-        ]
-      },
-      "google_serverless": {
-        "platform": "Google Cloud",
-        "certification": "Develop Serverless Applications on Cloud Run",
-        "description": "Cloud Run geïntegreerd met Cloud Storage, veerkrachtige asynchrone systemen ontworpen en REST API-gateways gebouwd met Cloud Run en Pub/Sub.",
-        "issued_by": "Google Cloud",
-        "credential_url": "https://www.credly.com/badges/73edee26-ef2f-43f0-af95-6dfdb2be093a",
-        "skills": [
-          "Cloud Build",
-          "Cloud Run",
-          "Cloud Storage",
-          "Containers",
-          "Docker",
-          "Firestore",
-          "Microservices",
-          "Pub/Sub",
-          "REST API",
-          "Serverless"
-        ]
-      },
-      "anthropic_fluency": {
-        "platform": "Anthropic",
-        "certification": "AI Fluency Framework & Foundations",
-        "description": "Het AI Fluency Framework & Foundations-programma van Anthropic voltooid, met aantoonbaar helder begrip van fundamentele AI-concepten.",
-        "issued_by": "Anthropic",
-        "credential_url": "https://verify.skilljar.com/c/3tkg8je2ykb9",
-        "skills": [
-          "AI Foundations",
-          "AI Fluency",
-          "LLM Basics"
-        ]
-      },
-      "bcs_generative_ai": {
-        "platform": "BCS",
-        "certification": "Foundation Certificate in Generative AI",
-        "description": "Toont fundamentele kennis van Generative AI-principes, toepassingen en ethische overwegingen.",
-        "issued_by": "BCS, The Chartered Institute for IT",
-        "credential_url": "https://somas.ouk.ac.ke/mod/customcert/verify_certificate.php?code=ICaIFl00uF&qrcode=1&contextid=236583",
-        "skills": [
-          "Generative AI",
-          "AI Ethics",
-          "AI Principles"
-        ]
-      },
-      "google_skills": {
-        "platform": "Google Skills",
-        "description": "Google Skills-profiel met voltooide cursussen en behaalde vaardigheidsbadges op het gebied van Google Cloud, AI/ML, beveiliging en serverless. Silver League-lid met 20.106 punten en 27 vaardigheidsbadges sinds 2023.",
-        "issued_by": "Google",
-        "profile_url": "https://www.skills.google/public_profiles/5d88baf2-c5cf-40af-bc9e-e995812ff504",
-        "badges_count": "27",
-        "skills": [
-          "Google Cloud",
-          "AI/ML",
-          "Cloud Beveiliging",
-          "Serverless",
-          "Prompt Design",
-          "MLOps"
-        ]
-      },
-      "google_prompt_design": {
-        "platform": "Google Cloud",
-        "certification": "Prompt Design in Vertex AI",
-        "description": "Praktische vaardigheden in het ontwerpen en optimaliseren van prompts voor grote taalmodellen met Vertex AI.",
-        "issued_by": "Google Cloud",
-        "credential_url": "https://www.credly.com/badges/c05f7979-d999-4b37-a1cd-9c566e2c0a40",
-        "skills": [
-          "Prompt Engineering",
-          "Large Language Models",
-          "Vertex AI",
-          "Generative AI"
-        ]
-      },
-      "aws_educate_genai": {
-        "platform": "AWS Educate",
-        "certification": "Introduction to Generative AI - Training Badge",
-        "description": "Fundamenteel begrip van generatieve AI-concepten, waaronder grote taalmodellen, prompt engineering en verantwoorde AI-principes voor cloudtoepassingen.",
-        "issued_by": "Amazon Web Services (AWS)",
-        "credential_url": "https://www.credly.com/badges/d6a0ac7a-2275-4b4b-b2b7-66b1e2b2ee73",
-        "skills": [
-          "Generatieve AI",
-          "Grote Taalmodellen",
-          "Prompt Engineering",
-          "Verantwoorde AI"
-        ]
-      },
-      "aws_educate_ml": {
-        "platform": "AWS Educate",
-        "certification": "Machine Learning Foundations - Training Badge",
-        "description": "Inleidende kennis van machine learning-concepten, waaronder supervised en unsupervised learning, modeltraining, evaluatie en implementatiestrategieën op AWS.",
-        "issued_by": "Amazon Web Services (AWS)",
-        "credential_url": "https://www.credly.com/badges/bcc32848-a45f-4aff-87f4-2aa53ace81e8",
-        "skills": [
-          "Machine Learning",
-          "Supervised Learning",
-          "Unsupervised Learning",
-          "Modeltraining",
-          "AWS"
-        ]
-      },
-      "ibm_granite": {
-        "platform": "IBM",
-        "certification": "Code Generation and Optimization Using IBM Granite",
-        "description": "Praktische training in codegeneratie, optimalisatie en AI-ondersteunde softwareontwikkeling met IBM Granite-modellen. Behandelt prompt-gebaseerde codesynthese en prestatieoptimalisatie.",
-        "issued_by": "IBM",
-        "credential_url": "https://www.credly.com/badges/c5dcd4da-3757-4893-945b-50ca7d025ec2",
-        "skills": [
-          "Codegeneratie",
-          "IBM Granite",
-          "AI-Ondersteunde Ontwikkeling",
-          "Prompt Engineering",
-          "Code Optimalisatie"
-        ]
-      },
-      "linux_lfs250": {
-        "platform": "The Linux Foundation",
-        "certification": "LFS250: Kubernetes and Cloud Native Essentials",
-        "description": "Begrip van cloud-native architectuur en containerorkestratie, de hoofdlijnen van de Kubernetes-architectuur, en cloud-native observability en applicatielevering met CI/CD- en GitOps-tools.",
-        "issued_by": "The Linux Foundation",
-        "credential_url": "https://www.credly.com/badges/e266ef63-cdbe-42c5-bdeb-aec0b47bb523",
-        "skills": [
-          "Kubernetes",
-          "Cloud-Native Architectuur",
-          "Containers",
-          "GitOps",
-          "CI/CD",
-          "Observability"
-        ]
-      },
-      "mckinsey_forward": {
-        "platform": "McKinsey.org",
-        "certification": "McKinsey.org Forward Program",
-        "description": "Het online leerprogramma McKinsey.org Forward voltooid: de McKinsey-aanpak voor probleemoplossing, effectieve communicatie, aanpasbare denkwijzen en gewoonten, en een digitale basistoolkit.",
-        "issued_by": "McKinsey.org",
-        "credential_url": "https://www.credly.com/badges/446ab0ba-2de5-49c4-9434-3930ab276aaf",
-        "skills": [
-          "Probleemoplossing",
-          "Communicatie",
-          "Aanpassingsvermogen",
-          "Digitale Toolkit"
-        ]
-      },
-      "google_app_dev_env": {
-        "platform": "Google Cloud",
-        "certification": "Set Up an App Dev Environment on Google Cloud",
-        "description": "Skill badge voor het bouwen en verbinden van opslaggerichte cloudinfrastructuur met Cloud Storage, Identity and Access Management, Cloud Functions en Pub/Sub.",
-        "issued_by": "Google Cloud",
-        "credential_url": "https://www.credly.com/badges/80fb5417-b117-4789-878f-c154e6685892",
-        "skills": [
-          "Cloud Storage",
-          "IAM",
-          "Cloud Functions",
-          "Pub/Sub",
-          "Monitoring"
-        ]
-      },
-      "microsoft_ai_skills": {
-        "platform": "Microsoft Elevate",
-        "certification": "AI Skills Badge 2025-26",
-        "description": "Erkent de cumulatieve prestaties in diverse AI-leertrajecten met tools uit het Microsoft-ecosysteem, zoals Microsoft Copilot en Copilot Studio.",
-        "issued_by": "Microsoft Elevate",
-        "credential_url": "https://www.credly.com/badges/26b4ec5b-a305-4ab4-ba6b-8be05e7d1856",
-        "skills": [
-          "Generatieve AI",
-          "Prompting",
-          "Verantwoord AI-gebruik",
-          "Innovatie"
-        ]
-      },
-      "ibm_data_fundamentals": {
-        "platform": "IBM SkillsBuild",
-        "certification": "Data Fundamentals",
-        "description": "Kennis van dataanalyseconcepten, data science-methodologie en de tools in het data-ecosysteem, met een conceptueel begrip van het opschonen, verfijnen en visualiseren van data met IBM Watson Studio.",
-        "issued_by": "IBM SkillsBuild",
-        "credential_url": "https://www.credly.com/badges/9951d70b-194f-44b8-91af-ee174cc73483",
-        "skills": [
-          "Data-analyse",
-          "Data Science",
-          "Datavisualisatie",
-          "Watson Studio",
-          "Data opschonen"
-        ]
-      },
-      "ibm_cybersecurity_fundamentals": {
-        "platform": "IBM SkillsBuild",
-        "certification": "Cybersecurity Fundamentals",
-        "description": "Basisbegrip van cybersecurityconcepten en -praktijken, waaronder dreigingsgroepen, aanvalstypen, social engineering, cryptografie, en hoe organisaties cyberaanvallen voorkomen, detecteren en erop reageren.",
-        "issued_by": "IBM SkillsBuild",
-        "credential_url": "https://www.credly.com/badges/1b491137-814a-4f22-b67e-c4ea05586626",
-        "skills": [
-          "Cybersecurity",
-          "Cryptografie",
-          "Social Engineering",
-          "Incidentrespons",
-          "Dreigingsanalyse"
-        ]
-      }
-    },
-    "subtitle": "Professionele certificeringen, programmacertificaten en digitale badges staan apart vermeld.",
+    "title": "Certificeringen en trainingen",
     "professional": "Professionele certificeringen",
-    "programmes": "Programmacertificaten",
-    "digital": "Digitale badges en cursussen",
-    "skills": "Vaardigheden"
+    "programmes": "Afgeronde programma’s",
+    "additional": "Overige programma’s, cursussen en badges",
+    "count_one": "{{count}} vermelding",
+    "count_other": "{{count}} vermeldingen",
+    "verify": "Certificaat verifiëren",
+    "portfolio": "Projectportfolio bekijken",
+    "relatedProject": "Bijbehorende casestudy bekijken",
+    "issuedOn": "Uitgegeven op {{date}}",
+    "expiresOn": "Geldig tot {{date}}",
+    "credentialId": "Certificaat-ID {{id}}",
+    "projectBadge": "{{badge}}-badge",
+    "status": {
+      "certified": "Gecertificeerd",
+      "completed": "Afgerond",
+      "earned": "Behaald",
+      "projectDocumented": "Eindproject gedocumenteerd, certificaat onbevestigd"
+    },
+    "kind": {
+      "certification": "Professionele certificering",
+      "programme": "Programma",
+      "course": "Cursuscertificaat",
+      "badge": "Technische vaardigheidsbadge"
+    },
+    "notes": {
+      "stanford_pai": "Voltooiingscertificaat op basis van CS109, zonder studiepunten. Alle lessen afgerond, minstens vijf livesessies bijgewoond en een door het opleidingsteam geverifieerd eindproject ingediend.",
+      "worldquant_data_science": "Toegepaste datawetenschap, datavoorbereiding, machine learning en modelevaluatie.",
+      "mckinsey_forward": "Professionele ontwikkeling in gestructureerd probleemoplossen, communicatie en aanpassingsvermogen.",
+      "code_in_place": "Grondbeginselen van Python op basis van Stanford CS106A.",
+      "power_learn_software": "16-weekse training in webontwikkeling, Python, databases en Flutter."
+    }
   },
   "showcase": {
     "title": "Demovideo's",
@@ -879,7 +188,7 @@
     "experience": "Ervaring",
     "expertise": "Vaardigheden",
     "education": "Opleiding",
-    "credentials": "Certificaten",
+    "credentials": "Certificeringen",
     "writing": "Artikelen",
     "contact": "Contact",
     "chat": "AI-chat",
@@ -889,55 +198,19 @@
     "closeMenu": "Menu sluiten",
     "darkMode": "Donkere modus",
     "language": "Taal",
-    "skipToContent": "Naar de hoofdinhoud"
+    "skipToContent": "Naar de hoofdinhoud",
+    "gateway": "Professioneel profiel"
   },
   "hero": {
-    "location": "Nairobi, Kenia",
-    "title": "Software- en AI-engineer",
-    "headline": "Ik bouw AI-systemen die echte problemen oplossen.",
-    "supporting": "Agentische AI & MCP · Toegepaste ML · Cloud en full-stack",
-    "intro": "Ik ontwerp, bouw, evalueer, beveilig, test en deploy compleet software- en AI-systemen — van data en modellen tot interface en infrastructuur.",
     "portraitAlt": "Portret van Raymond Klanderman",
     "ctaProjects": "Bekijk projecten",
     "ctaGithub": "Bekijk GitHub",
     "ctaDownloadCv": "CV downloaden",
-    "ctaContact": "Neem contact op",
-    "liveWork": "Nu live",
-    "evidenceLabel": "Engineering-bewijzen"
+    "ctaContact": "Neem contact op"
   },
   "about": {
     "title": "Over mij",
-    "summary": "Ik ben software- en AI-engineer en bouw praktische systemen voor de zorg, het onderwijs, toegankelijkheid en publieke participatie. Bij mijn projecten werk ik van begin tot eind als full-stack engineer én als AI-engineer: datamodellen, API's, interfaces, tests en uitrol, maar ook modelkeuze, prompt- en agentontwerp, evaluatie en veiligheidsmaatregelen. Mijn werk combineert LLM-toepassingen, machine learning, agentische workflows, web- en mobiele ontwikkeling en cloudinfrastructuur, met veel aandacht voor gegevensbescherming en betrouwbare uitrol. Mijn doel is nieuwe technologie nuttig te maken voor mensen en gemeenschappen.",
-    "openTo": "Open voor functies in software-engineering, AI/ML en data, en voor samenwerkingen rond mensgerichte AI.",
-    "backgroundTitle": "Achtergrond",
-    "background": "Naast engineering heb ik een achtergrond in digitale media: Digital Media Specialist bij het kantoor van de Nairobi Woman Representative (2017–2024) en Media Specialist op contractbasis bij het Pan-Afrikaans Parlement (2025). Ik volgde opleidingen bij Power Learn Project (2024) en het ALX Data Science-programma (2025–2026), en ik studeer voor een BSc Computer Science aan de University of the People.",
-    "highlightsTitle": "In het kort",
-    "highlights": [
-      {
-        "title": "Full-stack + AI, van begin tot eind",
-        "text": "Ik bouw het hele product: database, API's, interface en uitrol, plus modelkeuze, prompts, agents, evaluatie en veiligheidsmaatregelen. AI Health Chat, TutaLearn, Sauti Mtaani Nairobi en Luminae staan live."
-      },
-      {
-        "title": "Veiligheid en privacy",
-        "text": "Row Level Security, toestemmingsflows, verwijdering van persoonsgegevens, budgetlimieten en menselijke goedkeuring van AI-suggesties."
-      },
-      {
-        "title": "Meetbare ML-resultaten",
-        "text": "Hybride SVD + LightGBM-aanbevelingsmodel op ~10 mln. beoordelingen: publieke-leaderboard-RMSE van 1,21 naar 0,82. Winst-gerichte churn-retentie: ~100k records, ROC-AUC 0,698, gemodelleerd €49,5k/maand nettowinst per 100k klanten (ROI 74%)."
-      },
-      {
-        "title": "Toegankelijk en meertalig",
-        "text": "EyeSense voor blinde en slechtziende gebruikers; producten in het Engels en Kiswahili, en AI Health Chat in vijf talen."
-      },
-      {
-        "title": "Cloud en agents",
-        "text": "Google Cloud Professional Cloud Architect; DevRay DataLab MCP (27 tools, PyPI, MCP Registry); Luminae met vijf agents en AutoResearcher met zeven agents in Vertex AI ADK."
-      },
-      {
-        "title": "Erkenning",
-        "text": "1e plaats bij de afstudeerhackathon van Power Learn Project, lichting 2024; President's List en een cumulatieve GPA van 3,98 aan de University of the People."
-      }
-    ]
+    "summary": "Ik ontwerp, bouw en implementeer intelligente software, van agentische AI en Model Context Protocol-infrastructuur tot toegepaste machine learning, full-stackapplicaties en clouddiensten. Mijn projecten bestrijken zorg, onderwijs, toegankelijkheid, burgerparticipatie en ontwikkelaarstools. Ik besteed daarbij aandacht aan modelevaluatie, gegevensbeveiliging, geautomatiseerde tests en implementatie."
   },
   "caseStudy": {
     "breadcrumb": "Kruimelpad",
@@ -970,17 +243,70 @@
     "highlights": "Technische hoogtepunten"
   },
   "experience": {
-    "title": "Ervaring",
-    "subtitle": "Professionele functies en de opleidingen achter mijn engineeringwerk.",
-    "roles": "Professionele functies",
-    "rolesSubtitle": "Full-time, contract en freelance engineering-functies.",
-    "training": "Opleidingen en leertrajecten",
-    "trainingSubtitle": "Formele diploma's, gestructureerde programma's en geaccordeerde cursussen.",
-    "related": "Gerelateerde projecten"
+    "title": "Werkervaring",
+    "related": "Gerelateerde projecten",
+    "approximate": "Ca. {{period}}",
+    "engagements": {
+      "independent": "Zelfstandige engineering en freelanceontwikkeling",
+      "contract": "Contract",
+      "media": "Mediaopdracht",
+      "project": "Projectmatige ondersteuning"
+    },
+    "titles": {
+      "devray": "Zelfstandig software- en AI-engineer",
+      "chai": "Ondersteuning digitale content",
+      "pap": "Mediaspecialist",
+      "nwr": "Mediastrateeg / digitale media"
+    },
+    "highlights": {
+      "devray": [
+        "Full-stack web- en mobiele applicaties, API’s en back-enddiensten ontworpen en geïmplementeerd.",
+        "Multimodale AI-workflows en toegepaste machine-learningsystemen gebouwd en een MCP-pakket gepubliceerd.",
+        "Toegangscontroles, geautomatiseerde tests, cloudimplementatie en terugval tussen modelproviders ingericht.",
+        "Zakelijke livestreams technisch ondersteund, onder meer met de configuratie van Zoom en de uitvoering van evenementen."
+      ],
+      "chai": [
+        "Digitale flyers ontworpen voor voorlichtingscampagnes.",
+        "Korte video’s gemaakt en content aangepast voor sociale media.",
+        "Met het team samengewerkt aan revisies en de definitieve oplevering."
+      ],
+      "pap": [
+        "Digitale communicatie, contentproductie en samenwerking met belanghebbenden ondersteund tijdens de vijfde gewone zitting van de zesde legislatuur.",
+        "Technische ondersteuning geboden bij parlementaire livestreams en evenementen.",
+        "Een Flutter-prototype ontwikkeld voor parlementaire informatie en livestreams op Android en iOS."
+      ],
+      "nwr": [
+        "Digitale mediastrategie ontwikkeld en publieksgerichte content geproduceerd.",
+        "Evenementen gefilmd, gemonteerd en live uitgezonden.",
+        "Communicatie met belanghebbenden en digitale mediaoperaties ondersteund."
+      ]
+    }
   },
   "expertise": {
     "title": "Technische expertise",
-    "subtitle": "Gegroepeerd per vakgebied, en beperkt tot tools die ik heb gebruikt in de projecten en opleidingen op deze site."
+    "evidence": "Bijbehorende projecten",
+    "groups": {
+      "engineering": {
+        "title": "Software- en full-stackengineering",
+        "description": "Responsieve web- en mobiele applicaties, client-serverarchitectuur en REST-API’s."
+      },
+      "ai": {
+        "title": "AI-engineering, agents en automatisering",
+        "description": "Multimodale modellen, toolaanroepen, promptontwerp, agentorkestratie, gestructureerde uitvoer en terugval tussen modelproviders. Zoeken op het web met bronverwijzingen in AutoResearcher."
+      },
+      "ml": {
+        "title": "Toegepaste machine learning en datawetenschap",
+        "description": "Datavoorbereiding, aanbevelingssystemen, AutoML, validatie zonder datalekken, kalibratie en beslisanalyses. Power BI via ALX-training, Excel-gegevensuitwisseling in DevRay DataLab en een academische basis in kansrekening en maximale aannemelijkheid."
+      },
+      "cloud": {
+        "title": "Cloud, infrastructuur en ontwikkelaarstools",
+        "description": "Serverloze implementatie, asynchrone modeltaken, pakketdistributie en modelexport. Certificeringen en trainingen onderbouwen kennis van Google Cloud-architectuur, Cloud Run, load balancing en Kubernetes."
+      },
+      "quality": {
+        "title": "Softwarekwaliteit, beveiliging en toegankelijkheid",
+        "description": "Regressie-, browser- en API-tests, authenticatie en autorisatie, databasebeperkingen en beveiliging op rijniveau, toestemming, invoervalidatie, snelheidslimieten en toegankelijke interfaces."
+      }
+    }
   },
   "cvModal": {
     "title": "Mijn cv aanvragen",

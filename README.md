@@ -2,7 +2,9 @@
 
 [![CI](https://github.com/rayklanderman/ray-klanderman-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/rayklanderman/ray-klanderman-portfolio/actions/workflows/ci.yml)
 
-Source for **https://rayklanderman.is-a.dev/**, the portfolio of Raymond (DevRay) Klanderman, **Software & AI Engineer** (Applied AI · Machine Learning · Agentic Systems · Cloud & Full-Stack Engineering).
+Source for **https://rayklanderman.is-a.dev/**, the portfolio of Raymond (DevRay) Klanderman.
+
+**Software & AI Engineer | Agentic AI & MCP | Applied Machine Learning | Cloud & Automation**
 
 The site presents featured AI and engineering projects with detailed case-study pages, professional experience, education, credentials, technical writing, an AI assistant that answers questions about my work, and a contact form.
 
@@ -13,15 +15,15 @@ The site presents featured AI and engineering projects with detailed case-study 
 
 | Project | Type | Status | Key result |
 |---------|------|--------|------------|
-| **DevRay DataLab MCP** | Open-source developer infrastructure | Published package (v0.3.4) | 27 MCP tools, PyPI, MCP Registry, 31 tests |
-| **AI Health Chat** | Independent product | Public beta | 5 languages (web PWA + WhatsApp), 144 tests |
+| **DevRay DataLab MCP** | Open-source developer infrastructure | Published package (v0.3.4) | 27 MCP tools, PyPI, MCP Registry |
+| **AI Health Chat** | Independent product | Public beta | 5 languages (web app and WhatsApp) |
 | **EyeSense** | Innovation showcase | Mobile prototype | Offline OCR, TalkBack-first, consent-gated cloud |
 | **Movie Recommendation** | ML competition entry | Competition entry | ~10M ratings, RMSE 1.21 → 0.82 (public LB) |
 | **Profit-Targeted Churn Retention** | Academic capstone (GCI World 2026) | Course final assignment | ~100k records, ROC-AUC 0.698, modelled $49.5k/mo profit per 100k (ROI 74%) |
 | **Rewriting GPT-2** | Research experiment (Stanford PAI) | Coursework | 1,536/124.4M params edited, 99% target prob, 4/4 held-out |
 | **Bank Marketing Calibration** | Course project (Stanford PAI) | Course final project | 41,188 records, calibration gap 23.27 → 18.26 pp |
 | **Sauti Mtaani Nairobi** | Civic platform | Live web app | Human-reviewed AI, PII scrubbing, staff approval |
-| **TutaLearn** | Independent product | Live + active dev | Every CBC grade, quizzes, exams, grade-aware AI tutor |
+| **TutaLearn** | Independent product | Live + active dev | CBC lessons, quizzes, term assessments and AI tutor |
 | **Luminae** | Hackathon entry | Live web app | 5 agents (Mistral OCR), budget middleware, Redis |
 | **AutoResearcher** | Course capstone (Google ADK) | Course capstone | 7 agents (Vertex AI ADK), Tavily, Pandoc/LaTeX PDF |
 
@@ -65,9 +67,11 @@ Edit content in these files rather than in components:
 | --- | --- |
 | Name, links, Formspree endpoint, CV setting | `src/data/site.ts` |
 | Projects and case studies | `src/data/projects.ts` |
-| Professional roles and training | `src/data/experience.ts` |
+| Professional engagements | `src/data/experience.ts` |
+| Degrees and diplomas | `src/data/education.ts` |
+| Certifications, programmes, courses and badges | `src/data/credentials.ts` |
 | Technical expertise groups | `src/data/expertise.ts` |
-| UI text, education, credentials, writing | `src/i18n/en.json` (plus `fr.json`, `nl.json`) |
+| Localized labels, descriptions and writing | `src/i18n/en.json` (plus `fr.json`, `nl.json`) |
 | Page titles, descriptions, JSON-LD | `src/seo/meta.ts` |
 | AI assistant facts and rules | `SYSTEM_PROMPT` in `api/chat.ts` |
 
@@ -132,16 +136,8 @@ src/test/                SEO, prerender, chat API and component tests
 public/                  Static assets (images, badges, icons, robots.txt, manifest)
 ```
 
-## Recent modernization (2026)
+## Updating profile facts
 
-This portfolio was comprehensively updated in December 2026 to reflect current engineering capabilities:
+Give each role, qualification and credential a stable ID. Enter dates only to the precision available in the source. When a record already exists, update it in its typed registry. Add localized labels and descriptions to English, French and Dutch as needed.
 
-- **DevRay DataLab MCP** added as flagship project (27 MCP tools, PyPI v0.3.4, MCP Registry)
-- **Profit-Targeted Churn Retention** added (GCI World 2026, ROC-AUC 0.698, decision analytics)
-- **Stanford Probability for AI** projects added: GPT-2 targeted parameter editing and Bank Marketing calibration
-- **Professional positioning** updated to "Software & AI Engineer | Applied AI · Machine Learning · Agentic Systems · Cloud & Full-Stack Engineering"
-- **Expertise registry** expanded with Developer Infrastructure & Tooling category (MCP, PyPI, model export)
-- **Experience** updated with BSc Computer Science (UoPeople, in progress), Stanford PAI, GCI World 2026, and extensive certifications
-- **AI assistant knowledge** fully synchronized with updated portfolio
-- **All three languages** (English, French, Dutch) updated with new content
-- **SEO/JSON-LD** updated with new projects, credentials, and structured data
+The homepage, prerendered metadata and server-side assistant read the typed registries. Education contains formal degrees and diplomas. Certifications & Training is the primary location for professional certifications, programme records and learning badges. Keep private evidence and reconciliation reports under the ignored `private/` directory.

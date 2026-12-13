@@ -32,735 +32,46 @@
   },
   "education": {
     "title": "Education",
-    "ongoing": "Ongoing",
+    "inProgress": "In progress",
     "completed": "Completed",
-    "items": {
-      "bachelor_cs": {
-        "name": "Bachelor of Science in Computer Science",
-        "type": "ongoing",
-        "institution": "University of the People (UoPeople)",
-        "period": "2025 – expected 2028",
-        "status": "In progress",
-        "description": [
-          "Cumulative GPA 3.98; 57 of 120 credits earned (as of September 2026)",
-          "Honours: President's List, Term 6",
-          "November 2026 term: Software Engineering 1, Data Structures, Globalization and World Literature"
-        ],
-        "skills": []
-      },
-      "diploma_ict": {
-        "name": "Diploma in Information and Communication Technology",
-        "type": "completed",
-        "institution": "Management University of Africa (MUA)",
-        "period": "2021 – 2024",
-        "status": "Completed",
-        "description": [
-          "Graduated with Distinction",
-          "Focus on software development and IT infrastructure"
-        ],
-        "skills": [
-          "Software Development",
-          "IT Infrastructure",
-          "Project Management"
-        ]
-      },
-      "stanford_pai": {
-        "name": "Stanford Probability for AI",
-        "type": "completed",
-        "institution": "Stanford University, Stanford Engineering",
-        "period": "Oct 12 – Nov 23, 2026",
-        "status": "Completed",
-        "description": [
-          "Certificate of Completion (non-credit programme)",
-          "Based on material from Stanford CS109: probability, conditional probabilities, independence, random variables, probabilistic models, gradient ascent, maximum likelihood, logistic regression, data splits, deep learning, AI alignment",
-          "Attended 5+ live sections; completed all lessons; final project verified by course staff; earned Final Project badge",
-          "Credential ID: x90tlv",
-          "Verify Certificate: https://pai.stanford.edu/pai1/certificate/x90tlv",
-          "Explore Project Portfolio: https://pai.stanford.edu/pai1/portfolio/vkT4Pq7wygeZK6dn3nSriEKgOXG3",
-          "Instructor: Christopher James Piech; Advisor: Mehran Sahami"
-        ],
-        "skills": [
-          "Probability for AI",
-          "Model Editing",
-          "Probability Calibration",
-          "Statistical Inference",
-          "Bootstrap Confidence Intervals",
-          "Maximum Likelihood Estimation",
-          "Logistic Regression",
-          "Deep Learning",
-          "AI Alignment"
-        ]
-      },
-      "tokyo_gci": {
-        "name": "GCI World 2026 (Matsuo-Iwasawa Lab)",
-        "type": "completed",
-        "institution": "University of Tokyo",
-        "period": "2026",
-        "status": "Completed",
-        "description": [
-          "GCI World 2026 Winter final assignment",
-          "Profit-Targeted Churn Retention: ~100k telecom records, 113 features, LightGBM/XGBoost, ROC-AUC 0.698, modelled net profit ~$49.5k/month per 100k customers, ROI 74%, sensitivity analysis, proposed randomised pilot"
-        ],
-        "skills": [
-          "Applied Machine Learning",
-          "Decision Analytics",
-          "LightGBM",
-          "XGBoost",
-          "Cost-Sensitive Learning"
-        ]
-      },
-      "alx_ds": {
-        "name": "Data Science Programme (apprenticeship)",
-        "type": "completed",
-        "institution": "ALX",
-        "period": "2025 – Apr 2026",
-        "status": "Completed",
-        "description": [
-          "Follows the completed ALX Data Analytics programme (2025)",
-          "Python, SQL, Power BI and Tableau for analysis and visualisation",
-          "Machine learning, predictive modelling and model evaluation",
-          "Programme highlight: built a hybrid recommender (LightGBM on SVD matrix factorisation, 10M ratings) reaching a public-leaderboard RMSE of 0.82 in a community prediction competition"
-        ],
-        "skills": [
-          "Python",
-          "SQL",
-          "Machine Learning",
-          "Model Evaluation",
-          "Power BI",
-          "Tableau"
-        ]
-      },
-      "plp_africa": {
-        "name": "Software Development Programme",
-        "type": "completed",
-        "institution": "Power Learn Project (PLP) Africa",
-        "period": "Completed December 2024",
-        "status": "Completed",
-        "description": [
-          "16-week software development programme",
-          "Python, web development, databases and Dart with Flutter",
-          "1st place at the Class of 2024 graduate hackathon"
-        ],
-        "skills": [
-          "Python",
-          "Web Development",
-          "Database Management",
-          "Dart",
-          "Flutter",
-          "Soft Skills"
-        ]
-      },
-      "worldquant_cv": {
-        "name": "Applied AI Lab: Deep Learning for Computer Vision",
-        "type": "ongoing",
-        "institution": "WorldQuant University",
-        "period": "2025 – Present",
-        "status": "In Progress",
-        "description": [
-          "Deep learning and computer vision techniques",
-          "Applied computer-vision projects"
-        ],
-        "skills": [
-          "Deep Learning",
-          "Computer Vision",
-          "AI"
-        ]
-      },
-      "worldquant_ds": {
-        "name": "Applied Data Science Lab",
-        "type": "completed",
-        "institution": "WorldQuant University",
-        "period": "Jan 2026",
-        "status": "Completed",
-        "description": [
-          "Advanced data analysis and machine learning techniques",
-          "Real-world data science project implementation"
-        ],
-        "skills": [
-          "Data Science",
-          "Machine Learning",
-          "Analytics"
-        ]
-      },
-      "code_in_place": {
-        "name": "Code in Place: Introduction to Programming with Python",
-        "type": "completed",
-        "institution": "Stanford University",
-        "period": "2024",
-        "status": "Completed",
-        "description": [
-          "Introductory Python programming course from Stanford University",
-          "Completed the diagnostic assessment and final project"
-        ],
-        "skills": [
-          "Python",
-          "Programming Fundamentals"
-        ]
-      },
-      "google_certs": {
-        "name": "Google Cloud Certifications & Skill Badges",
-        "type": "completed",
-        "institution": "Google Cloud",
-        "period": "2023 – Present",
-        "status": "Completed",
-        "description": [
-          "Professional Cloud Architect (certified, expires Jul 2028)",
-          "27 skill badges (Silver League, 20,106 points): Cloud Run, Cloud Build, Cloud Functions, Cloud Storage, Pub/Sub, IAM, Security, GKE, Vertex AI, Prompt Design, MLOps, Serverless, Load Balancing, App Dev Environment"
-        ],
-        "skills": [
-          "Google Cloud Architecture",
-          "Cloud Security",
-          "Serverless",
-          "Kubernetes (GKE)",
-          "Vertex AI",
-          "MLOps",
-          "Prompt Engineering"
-        ]
-      },
-      "oracle_ai": {
-        "name": "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate",
-        "type": "completed",
-        "institution": "Oracle",
-        "period": "2025",
-        "status": "Completed",
-        "description": [
-          "Foundational AI/ML concepts and practical applications within OCI, including generative AI, LLMs, and OCI AI services",
-          "Expires October 2027"
-        ],
-        "skills": [
-          "AI & ML Fundamentals",
-          "Deep Learning (CNNs, RNNs, LSTMs)",
-          "OCI AI Tools & Services",
-          "Generative AI & Large Language Models",
-          "Oracle 23ai & Select AI"
-        ]
-      },
-      "linux_kcna": {
-        "name": "Kubernetes and Cloud Native Associate (KCNA)",
-        "type": "completed",
-        "institution": "The Linux Foundation",
-        "period": "2025",
-        "status": "Completed",
-        "description": [
-          "Demonstrated basic knowledge of Kubernetes and cloud-native technologies, including deploying applications using kubectl commands, architecture (containers, pods, nodes, clusters), service mesh, and GitOps",
-          "LFS250: Kubernetes and Cloud Native Essentials completed"
-        ],
-        "skills": [
-          "Application Containers",
-          "Cloud Native",
-          "Clusters",
-          "GitOps",
-          "Kubernetes",
-          "Pods",
-          "Service Mesh"
-        ]
-      },
-      "ibm_skills": {
-        "name": "IBM SkillsBuild Certifications",
-        "type": "completed",
-        "institution": "IBM SkillsBuild",
-        "period": "2025",
-        "status": "Completed",
-        "description": [
-          "Data Fundamentals",
-          "Cybersecurity Fundamentals"
-        ],
-        "skills": [
-          "Data Analysis",
-          "Data Science",
-          "Data Visualization",
-          "Watson Studio",
-          "Data Cleaning",
-          "Cybersecurity",
-          "Cryptography",
-          "Social Engineering",
-          "Incident Response",
-          "Threat Analysis"
-        ]
-      },
-      "mckinsey_forward": {
-        "name": "McKinsey.org Forward Program",
-        "type": "completed",
-        "institution": "McKinsey.org",
-        "period": "2025",
-        "status": "Completed",
-        "description": [
-          "Completed the McKinsey.org Forward online learning program: the McKinsey approach to problem-solving, effective communication, adaptable mindsets and habits, and a foundational digital toolkit"
-        ],
-        "skills": [
-          "Problem Solving",
-          "Communication",
-          "Adaptability",
-          "Digital Toolkit"
-        ]
-      },
-      "aws_educate": {
-        "name": "AWS Educate Training Badges",
-        "type": "completed",
-        "institution": "Amazon Web Services (AWS)",
-        "period": "2025",
-        "status": "Completed",
-        "description": [
-          "Introduction to Generative AI - Training Badge",
-          "Machine Learning Foundations - Training Badge"
-        ],
-        "skills": [
-          "Generative AI",
-          "Large Language Models",
-          "Prompt Engineering",
-          "Responsible AI",
-          "Machine Learning",
-          "Model Training",
-          "AWS"
-        ]
-      },
-      "bcs_genai": {
-        "name": "BCS Foundation Certificate in Generative AI",
-        "type": "completed",
-        "institution": "BCS, The Chartered Institute for IT",
-        "period": "2025",
-        "status": "Completed",
-        "description": [
-          "Demonstrates foundational knowledge of Generative AI principles, applications, and ethical considerations"
-        ],
-        "skills": [
-          "Generative AI",
-          "AI Ethics",
-          "AI Principles"
-        ]
-      },
-      "anthropic_fluency": {
-        "name": "Anthropic AI Fluency Framework & Foundations",
-        "type": "completed",
-        "institution": "Anthropic",
-        "period": "2025",
-        "status": "Completed",
-        "description": [
-          "Completed the AI Fluency Framework & Foundations program from Anthropic, demonstrating a clear understanding of fundamental AI concepts"
-        ],
-        "skills": [
-          "AI Foundations",
-          "AI Fluency",
-          "LLM Basics"
-        ]
-      },
-      "microsoft_ai": {
-        "name": "Microsoft Elevate AI Skills Badge 2025-26",
-        "type": "completed",
-        "institution": "Microsoft Elevate",
-        "period": "2025-26",
-        "status": "Completed",
-        "description": [
-          "Recognises cumulative achievement across AI learning experiences using tools in the Microsoft ecosystem, such as Microsoft Copilot and Copilot Studio"
-        ],
-        "skills": [
-          "Generative AI",
-          "Prompting",
-          "Responsible Use of AI",
-          "Innovation"
-        ]
-      },
-      "google_adk": {
-        "name": "Engineer AI Agents with Agent Development Kit (ADK)",
-        "type": "completed",
-        "institution": "Google Cloud",
-        "period": "2025",
-        "status": "Completed",
-        "description": [
-          "Google Cloud skill badge for building AI agents with the Agent Development Kit (ADK)"
-        ],
-        "skills": [
-          "Agent Development Kit",
-          "AI Agents"
-        ]
-      }
-    },
-    "degrees": "Degrees & diplomas",
-    "programmes": "Programmes & courses"
+    "period": "{{start}} · Expected {{expected}}",
+    "completedOn": "Completed {{date}}",
+    "snapshot": "Academic snapshot, {{date}}. GPA {{gpa}}/{{scale}} with {{creditsEarned}} of {{creditsRequired}} credits earned.",
+    "distinction": "Distinction · {{average}}% average"
   },
   "badges": {
-    "title": "Certifications & learning",
-    "certified": "Certified",
-    "issuedBy": "Issued by",
-    "expires": "Expires",
-    "viewCertification": "View Certification",
-    "badgesEarned": "badges earned",
-    "moreSkills": "more",
-    "showMore": "Show digital badges",
-    "showLess": "Hide digital badges",
-    "platforms": {
-      "google_pca": {
-        "platform": "Google Cloud",
-        "certification": "Professional Cloud Architect",
-        "description": "Professional Cloud Architects enable organizations to leverage Google Cloud technologies. They design, develop, and manage robust, secure, scalable, highly available, and dynamic solutions to drive business objectives.",
-        "issued_by": "Google Cloud",
-        "expiration": "July 15, 2028",
-        "credential_url": "https://www.credly.com/badges/1eb3782a-a4cf-42b9-859c-80ab36498448",
-        "skills": [
-          "Cloud Architecture",
-          "Cloud Security",
-          "Google Cloud Platform (GCP)",
-          "GKE",
-          "Identity And Access Management (IAM)",
-          "Networking",
-          "Scalability",
-          "Workload Migration"
-        ]
-      },
-      "oracle_cloud": {
-        "platform": "Oracle Cloud Infrastructure",
-        "certification": "2025 Certified AI Foundations Associate",
-        "description": "Certification introducing foundational AI/ML concepts and practical applications within Oracle Cloud Infrastructure, including generative AI, LLMs, and OCI AI services.",
-        "issued_by": "Oracle",
-        "expiration": "October 30, 2027",
-        "badge_url": "https://catalog-education.oracle.com/ords/certview/sharebadge?id=7418DAC9DB558E4572B75960D015FF4F8AC815414D000F75011C3391E0103A33",
-        "skills": [
-          "AI & ML Fundamentals",
-          "Deep Learning (CNNs, RNNs, LSTMs)",
-          "OCI AI Tools & Services",
-          "Generative AI & Large Language Models",
-          "Oracle 23ai & Select AI"
-        ]
-      },
-      "alx_data_analytics": {
-        "platform": "ALX Africa",
-        "certification": "Data Analytics Professional Certificate",
-        "description": "Completed a rigorous program in data analysis, visualization, and statistical foundations using Excel, SQL, Python (Pandas, Matplotlib, Seaborn), and Tableau/Power BI. Applied analytical techniques to real-world datasets delivering actionable business insights.",
-        "issued_by": "ALX Africa",
-        "credential_url": "https://savanna.alxafrica.com/certificates/pFP5Lfm3xY",
-        "skills": [
-          "Data Analysis & Visualization",
-          "Statistical Foundations",
-          "Python (Pandas, Matplotlib, Seaborn)",
-          "SQL",
-          "Tableau/Power BI",
-          "Excel",
-          "Hypothesis Testing",
-          "Data Interpretation"
-        ]
-      },
-      "power_learn_csdp": {
-        "platform": "Power Learn Project Africa",
-        "certification": "Certified Software Development Professional (CSDP)",
-        "description": "Intensive software development program covering Python programming, web technologies, database management with SQL, and cross-platform mobile development with Dart/Flutter. Specialized in building scalable, real-world applications using industry best practices.",
-        "issued_by": "Power Learn Project Africa",
-        "credential_url": "https://academy.powerlearnprojectafrica.org/verify-cert/9eddc6f0-9948-4823-8be9-37f58b84615b",
-        "skills": [
-          "Python Programming",
-          "Web Technologies",
-          "Database Management",
-          "Dart with Flutter",
-          "OOP",
-          "SQL",
-          "Mobile App Development",
-          "Problem-solving"
-        ]
-      },
-      "worldquant_data_science": {
-        "platform": "WorldQuant University",
-        "certification": "Applied Data Science Lab",
-        "description": "Eight end-to-end data science projects covering the full ML pipeline: data exploration, ETL pipelines, supervised/unsupervised modeling, and visualization. Projects spanned housing, sales, air quality, disaster analysis, bankruptcy, customer segmentation, A/B testing, and volatility forecasting.",
-        "issued_by": "WorldQuant University",
-        "credential_url": "https://www.credly.com/badges/cbb48521-41dd-48bc-aa53-78e0037762d2",
-        "skills": [
-          "API Design",
-          "Data Science",
-          "Data Visualization",
-          "Machine Learning",
-          "MongoDB",
-          "Python",
-          "SQL",
-          "Statistics"
-        ]
-      },
-      "alx_machine_learning": {
-        "platform": "ALX Africa",
-        "certification": "Machine Learning Certificate",
-        "description": "Completed the Machine Learning track, demonstrating understanding of machine learning algorithms and techniques to build predictive models and data-driven solutions.",
-        "issued_by": "ALX Africa",
-        "credential_url": "https://savanna.alxafrica.com/certificates/6x9eYLcJSX",
-        "skills": [
-          "Machine Learning Algorithms",
-          "Predictive Modeling",
-          "Data-Driven Solutions",
-          "Python"
-        ]
-      },
-      "alx_data_science": {
-        "platform": "ALX Africa",
-        "certification": "Data Science Programme",
-        "description": "Completed the full Data Science programme consisting of Professional Foundations, Data Analytics, Python, and Machine Learning. Learned essential skills in machine learning, statistical analysis, and data visualization while working on real-world projects.",
-        "issued_by": "ALX Africa",
-        "credential_url": "https://savanna.alxafrica.com/certificates/SyMGmT28z7",
-        "skills": [
-          "Data Science",
-          "Machine Learning",
-          "Statistical Analysis",
-          "Data Visualization",
-          "Leadership",
-          "Python"
-        ]
-      },
-      "linux_kcna": {
-        "platform": "Linux Foundation",
-        "certification": "Kubernetes and Cloud Native Associate (KCNA)",
-        "description": "Demonstrated basic knowledge of Kubernetes and cloud-native technologies, including deploying applications using kubectl commands, architecture (containers, pods, nodes, clusters), service mesh, and GitOps.",
-        "issued_by": "Linux Foundation",
-        "credential_url": "https://www.credly.com/badges/565da7e7-3a27-4327-a1d8-af11b3e62362",
-        "skills": [
-          "Application Containers",
-          "Cloud Native",
-          "Clusters",
-          "GitOps",
-          "Kubernetes",
-          "Pods",
-          "Service Mesh"
-        ]
-      },
-      "google_adk": {
-        "platform": "Google Cloud",
-        "certification": "Engineer AI Agents with Agent Development Kit (ADK)",
-        "description": "Google Cloud skill badge for building AI agents with the Agent Development Kit (ADK).",
-        "issued_by": "Google Cloud",
-        "credential_url": "https://www.credly.com/badges/3495f598-449d-47c6-9321-6378f27f86a6",
-        "skills": [
-          "Agent Development Kit",
-          "AI Agents"
-        ]
-      },
-      "google_security": {
-        "platform": "Google Cloud",
-        "certification": "Implement Cloud Security Fundamentals",
-        "description": "Created and assigned roles with IAM; managed service accounts; enabled private connectivity and implemented cloud security best practices on Google Cloud.",
-        "issued_by": "Google Cloud",
-        "credential_url": "https://www.credly.com/badges/e1413ed3-f5e6-44c8-979e-426a1a0bc42f",
-        "skills": [
-          "App Deployment",
-          "Authentication",
-          "Cloud Key Management",
-          "GKE",
-          "IAM",
-          "Kubectl",
-          "Kubernetes",
-          "Security",
-          "VPC Peering"
-        ]
-      },
-      "google_load_balancing": {
-        "platform": "Google Cloud",
-        "certification": "Implement Load Balancing on Compute Engine",
-        "description": "Wrote gcloud commands, created and deployed VMs, ran containerized applications on GKE, and configured network load balancing on Google Cloud.",
-        "issued_by": "Google Cloud",
-        "credential_url": "https://www.credly.com/badges/7457688a-1576-4065-9e49-e4506d94b40a",
-        "skills": [
-          "Cloud Computing",
-          "Compute Engine",
-          "GKE",
-          "Kubernetes",
-          "Networking"
-        ]
-      },
-      "google_serverless": {
-        "platform": "Google Cloud",
-        "certification": "Develop Serverless Applications on Cloud Run",
-        "description": "Integrated Cloud Run with Cloud Storage, architected resilient asynchronous systems, and constructed REST API gateways using Cloud Run and Pub/Sub.",
-        "issued_by": "Google Cloud",
-        "credential_url": "https://www.credly.com/badges/73edee26-ef2f-43f0-af95-6dfdb2be093a",
-        "skills": [
-          "Cloud Build",
-          "Cloud Run",
-          "Cloud Storage",
-          "Containers",
-          "Docker",
-          "Firestore",
-          "Microservices",
-          "Pub/Sub",
-          "REST API",
-          "Serverless"
-        ]
-      },
-      "anthropic_fluency": {
-        "platform": "Anthropic",
-        "certification": "AI Fluency Framework & Foundations",
-        "description": "Completed the AI Fluency Framework & Foundations program from Anthropic, demonstrating a clear understanding of fundamental AI concepts.",
-        "issued_by": "Anthropic",
-        "credential_url": "https://verify.skilljar.com/c/3tkg8je2ykb9",
-        "skills": [
-          "AI Foundations",
-          "AI Fluency",
-          "LLM Basics"
-        ]
-      },
-      "bcs_generative_ai": {
-        "platform": "BCS",
-        "certification": "Foundation Certificate in Generative AI",
-        "description": "Demonstrates foundational knowledge of Generative AI principles, applications, and ethical considerations.",
-        "issued_by": "BCS, The Chartered Institute for IT",
-        "credential_url": "https://somas.ouk.ac.ke/mod/customcert/verify_certificate.php?code=ICaIFl00uF&qrcode=1&contextid=236583",
-        "skills": [
-          "Generative AI",
-          "AI Ethics",
-          "AI Principles"
-        ]
-      },
-      "google_skills": {
-        "platform": "Google Skills",
-        "description": "Google Skills platform profile showcasing completed courses and earned skill badges across Google Cloud, AI/ML, security, and serverless domains. Silver League member with 20,106 points and 27 skill badges since 2023.",
-        "issued_by": "Google",
-        "profile_url": "https://www.skills.google/public_profiles/5d88baf2-c5cf-40af-bc9e-e995812ff504",
-        "badges_count": "27",
-        "skills": [
-          "Google Cloud",
-          "AI/ML",
-          "Cloud Security",
-          "Serverless",
-          "Prompt Design",
-          "MLOps"
-        ]
-      },
-      "google_prompt_design": {
-        "platform": "Google Cloud",
-        "certification": "Prompt Design in Vertex AI",
-        "description": "Practical skills in designing and optimizing prompts for Large Language Models using Vertex AI.",
-        "issued_by": "Google Cloud",
-        "credential_url": "https://www.credly.com/badges/c05f7979-d999-4b37-a1cd-9c566e2c0a40",
-        "skills": [
-          "Prompt Engineering",
-          "Large Language Models",
-          "Vertex AI",
-          "Generative AI"
-        ]
-      },
-      "aws_educate_genai": {
-        "platform": "AWS Educate",
-        "certification": "Introduction to Generative AI - Training Badge",
-        "description": "Foundational understanding of generative AI concepts, including large language models, prompt engineering, and responsible AI principles for real-world cloud applications.",
-        "issued_by": "Amazon Web Services (AWS)",
-        "credential_url": "https://www.credly.com/badges/d6a0ac7a-2275-4b4b-b2b7-66b1e2b2ee73",
-        "skills": [
-          "Generative AI",
-          "Large Language Models",
-          "Prompt Engineering",
-          "Responsible AI"
-        ]
-      },
-      "aws_educate_ml": {
-        "platform": "AWS Educate",
-        "certification": "Machine Learning Foundations - Training Badge",
-        "description": "Introductory knowledge of machine learning concepts, including supervised and unsupervised learning, model training, evaluation, and deployment strategies on AWS.",
-        "issued_by": "Amazon Web Services (AWS)",
-        "credential_url": "https://www.credly.com/badges/bcc32848-a45f-4aff-87f4-2aa53ace81e8",
-        "skills": [
-          "Machine Learning",
-          "Supervised Learning",
-          "Unsupervised Learning",
-          "Model Training",
-          "AWS"
-        ]
-      },
-      "ibm_granite": {
-        "platform": "IBM",
-        "certification": "Code Generation and Optimization Using IBM Granite",
-        "description": "Hands-on training in code generation, optimization, and AI-assisted software development using IBM Granite models. Covers prompt-based code synthesis and performance tuning.",
-        "issued_by": "IBM",
-        "credential_url": "https://www.credly.com/badges/c5dcd4da-3757-4893-945b-50ca7d025ec2",
-        "skills": [
-          "Code Generation",
-          "IBM Granite",
-          "AI-Assisted Development",
-          "Prompt Engineering",
-          "Code Optimization"
-        ]
-      },
-      "linux_lfs250": {
-        "platform": "The Linux Foundation",
-        "certification": "LFS250: Kubernetes and Cloud Native Essentials",
-        "description": "Understanding of cloud native architecture and container orchestration, the high-level architecture of Kubernetes, and cloud native observability and application delivery with CI/CD and GitOps tools.",
-        "issued_by": "The Linux Foundation",
-        "credential_url": "https://www.credly.com/badges/e266ef63-cdbe-42c5-bdeb-aec0b47bb523",
-        "skills": [
-          "Kubernetes",
-          "Cloud Native Architecture",
-          "Containers",
-          "GitOps",
-          "CI/CD",
-          "Observability"
-        ]
-      },
-      "mckinsey_forward": {
-        "platform": "McKinsey.org",
-        "certification": "McKinsey.org Forward Program",
-        "description": "Completed the McKinsey.org Forward online learning program: the McKinsey approach to problem-solving, effective communication, adaptable mindsets and habits, and a foundational digital toolkit.",
-        "issued_by": "McKinsey.org",
-        "credential_url": "https://www.credly.com/badges/446ab0ba-2de5-49c4-9434-3930ab276aaf",
-        "skills": [
-          "Problem Solving",
-          "Communication",
-          "Adaptability",
-          "Digital Toolkit"
-        ]
-      },
-      "google_app_dev_env": {
-        "platform": "Google Cloud",
-        "certification": "Set Up an App Dev Environment on Google Cloud",
-        "description": "Skill badge for building and connecting storage-centric cloud infrastructure with Cloud Storage, Identity and Access Management, Cloud Functions, and Pub/Sub.",
-        "issued_by": "Google Cloud",
-        "credential_url": "https://www.credly.com/badges/80fb5417-b117-4789-878f-c154e6685892",
-        "skills": [
-          "Cloud Storage",
-          "IAM",
-          "Cloud Functions",
-          "Pub/Sub",
-          "Monitoring"
-        ]
-      },
-      "microsoft_ai_skills": {
-        "platform": "Microsoft Elevate",
-        "certification": "AI Skills Badge 2025-26",
-        "description": "Recognises cumulative achievement across AI learning experiences using tools in the Microsoft ecosystem, such as Microsoft Copilot and Copilot Studio.",
-        "issued_by": "Microsoft Elevate",
-        "credential_url": "https://www.credly.com/badges/26b4ec5b-a305-4ab4-ba6b-8be05e7d1856",
-        "skills": [
-          "Generative AI",
-          "Prompting",
-          "Responsible Use of AI",
-          "Innovation"
-        ]
-      },
-      "ibm_data_fundamentals": {
-        "platform": "IBM SkillsBuild",
-        "certification": "Data Fundamentals",
-        "description": "Knowledge of data analytics concepts, data science methodology, and the tools used in the data ecosystem, including a conceptual understanding of cleaning, refining, and visualizing data with IBM Watson Studio.",
-        "issued_by": "IBM SkillsBuild",
-        "credential_url": "https://www.credly.com/badges/9951d70b-194f-44b8-91af-ee174cc73483",
-        "skills": [
-          "Data Analysis",
-          "Data Science",
-          "Data Visualization",
-          "Watson Studio",
-          "Data Cleaning"
-        ]
-      },
-      "ibm_cybersecurity_fundamentals": {
-        "platform": "IBM SkillsBuild",
-        "certification": "Cybersecurity Fundamentals",
-        "description": "Foundational understanding of cybersecurity concepts and practices, including threat groups, attack types, social engineering, cryptography, and how organizations prevent, detect, and respond to cyber attacks.",
-        "issued_by": "IBM SkillsBuild",
-        "credential_url": "https://www.credly.com/badges/1b491137-814a-4f22-b67e-c4ea05586626",
-        "skills": [
-          "Cybersecurity",
-          "Cryptography",
-          "Social Engineering",
-          "Incident Response",
-          "Threat Analysis"
-        ]
-      }
-    },
-    "subtitle": "Professional certifications, programme certificates and digital learning badges are listed separately.",
+    "title": "Certifications & Training",
     "professional": "Professional certifications",
-    "programmes": "Programme certificates",
-    "digital": "Digital badges & course completions",
-    "skills": "Skills"
+    "programmes": "Completed programmes",
+    "additional": "More programmes, courses & badges",
+    "count_one": "{{count}} record",
+    "count_other": "{{count}} records",
+    "verify": "Verify Certificate",
+    "portfolio": "Explore Project Portfolio",
+    "relatedProject": "View related case study",
+    "issuedOn": "Issued {{date}}",
+    "expiresOn": "Expires {{date}}",
+    "credentialId": "Credential ID {{id}}",
+    "projectBadge": "{{badge}} badge",
+    "status": {
+      "certified": "Certified",
+      "completed": "Completed",
+      "earned": "Earned",
+      "projectDocumented": "Final project documented, certificate unconfirmed"
+    },
+    "kind": {
+      "certification": "Professional certification",
+      "programme": "Programme",
+      "course": "Course completion",
+      "badge": "Technical skill badge"
+    },
+    "notes": {
+      "stanford_pai": "Non-credit Certificate of Completion based on CS109. Completed all lessons, attended at least five live sections and submitted a staff-verified final project.",
+      "worldquant_data_science": "Applied data science, data preparation, machine learning and model evaluation.",
+      "mckinsey_forward": "Professional development in structured problem-solving, communication and adaptability.",
+      "code_in_place": "Foundational Python programming based on Stanford CS106A.",
+      "power_learn_software": "16-week training in web development, Python, databases and Flutter."
+    }
   },
   "showcase": {
     "title": "Demo videos",
@@ -887,55 +198,19 @@
     "closeMenu": "Close menu",
     "darkMode": "Dark mode",
     "language": "Language",
-    "skipToContent": "Skip to main content"
+    "skipToContent": "Skip to main content",
+    "gateway": "Professional gateway"
   },
   "hero": {
-    "location": "Nairobi, Kenya",
-    "title": "Software & AI Engineer",
-    "headline": "Building AI systems that solve real-world problems.",
-    "supporting": "Agentic AI & MCP · Applied Machine Learning · Cloud & Full-Stack Engineering",
-    "intro": "I architect, build, evaluate, secure, test and deploy complete software and AI systems — from data and models to interface and infrastructure.",
     "portraitAlt": "Portrait of Raymond Klanderman",
     "ctaProjects": "Explore projects",
     "ctaGithub": "View GitHub",
     "ctaDownloadCv": "Download CV",
-    "ctaContact": "Contact me",
-    "liveWork": "Live now",
-    "evidenceLabel": "Engineering evidence"
+    "ctaContact": "Contact me"
   },
   "about": {
     "title": "About",
-    "summary": "I'm a software and AI engineer building practical systems for healthcare, education, accessibility and public participation. On my projects I work end to end as both the full-stack engineer and the AI engineer: data models, APIs, interfaces, testing and deployment, as well as model selection, prompt and agent design, evaluation and guardrails. My work combines LLM applications, machine learning, agentic workflows, web and mobile engineering, and cloud infrastructure, with close attention to data privacy and reliable deployment. I aim to make emerging technology useful to people and communities.",
-    "openTo": "Open to software engineering, AI/ML and data roles, and to collaborations on human-centred AI.",
-    "backgroundTitle": "Background",
-    "background": "Alongside engineering, I have a background in digital media: I was Digital Media Specialist at the Office of the Nairobi Woman Representative (2017–2024) and Media Specialist on contract with the Pan-African Parliament (2025). I trained through Power Learn Project (2024) and the ALX Data Science programme (2025–2026), and I am studying for a BSc in Computer Science at the University of the People.",
-    "highlightsTitle": "At a glance",
-    "highlights": [
-      {
-        "title": "Full-stack + AI, end to end",
-        "text": "I build the whole product: database, APIs, interface and deployment, plus model choice, prompts, agents, evaluation and guardrails. AI Health Chat, TutaLearn, Sauti Mtaani Nairobi and Luminae are live."
-      },
-      {
-        "title": "Safety and privacy controls",
-        "text": "Row Level Security, consent flows, PII scrubbing, budget caps and staff approval of AI suggestions."
-      },
-      {
-        "title": "Measured ML results",
-        "text": "Hybrid SVD + LightGBM recommender on ~10M ratings: public-leaderboard RMSE 1.21 → 0.82. Profit-targeted churn retention: ~100k records, ROC-AUC 0.698, modelled $49.5k/month net profit per 100k customers (ROI 74%)."
-      },
-      {
-        "title": "Accessible and multilingual",
-        "text": "EyeSense for blind and low-vision users; products in English and Kiswahili, and AI Health Chat in five languages."
-      },
-      {
-        "title": "Cloud and agents",
-        "text": "Google Cloud Professional Cloud Architect; DevRay DataLab MCP (27 tools, PyPI, MCP Registry); five-agent Luminae and seven-agent Vertex AI ADK AutoResearcher."
-      },
-      {
-        "title": "Recognition",
-        "text": "1st place at the Power Learn Project Class of 2024 graduate hackathon; President's List and a 3.98 cumulative GPA at University of the People."
-      }
-    ]
+    "summary": "I design, build and deploy intelligent software, from agentic AI and Model Context Protocol infrastructure to applied machine learning, full-stack applications and cloud services. My work spans healthcare, education, accessibility, civic engagement and developer tools, with particular attention to model evaluation, data security, automated testing and deployment."
   },
   "caseStudy": {
     "breadcrumb": "Breadcrumb",
@@ -969,16 +244,63 @@
   },
   "experience": {
     "title": "Experience",
-    "subtitle": "Professional roles, and the training programmes behind my engineering work.",
-    "roles": "Professional roles",
-    "rolesSubtitle": "Full-time, contract and freelance engineering positions.",
-    "training": "Training & apprenticeships",
-    "trainingSubtitle": "Formal degrees, structured programmes and accredited coursework.",
-    "related": "Related projects"
+    "related": "Related projects",
+    "approximate": "Approx. {{period}}",
+    "engagements": {
+      "independent": "Independent engineering & freelance development",
+      "contract": "Contract",
+      "media": "Media engagement",
+      "project": "Project-based support"
+    },
+    "highlights": {
+      "devray": [
+        "Designed and deployed full-stack web and mobile applications, APIs and backend services.",
+        "Built multimodal AI workflows, applied machine-learning systems and a published MCP package.",
+        "Implemented access controls, automated tests, cloud deployment and model-provider fallback.",
+        "Supported corporate livestreams through Zoom configuration and technical event operations."
+      ],
+      "chai": [
+        "Designed digital flyers for advocacy campaigns.",
+        "Produced short videos and adapted content for social channels.",
+        "Worked with the team on revisions and final deliverables."
+      ],
+      "pap": [
+        "Supported digital communications, content production and stakeholder collaboration during the Fifth Ordinary Session of the Sixth Legislature.",
+        "Helped run parliamentary livestreams and event technology.",
+        "Built a Flutter prototype for Android and iOS access to parliamentary information and livestreams."
+      ],
+      "nwr": [
+        "Developed digital media strategy and produced public-facing content.",
+        "Filmed, edited and livestreamed events.",
+        "Supported stakeholder communications and technology-assisted media operations."
+      ]
+    }
   },
   "expertise": {
-    "title": "Technical expertise",
-    "subtitle": "Grouped by discipline, and limited to tools used in the projects and training shown on this site."
+    "title": "Technical Expertise",
+    "evidence": "Supporting projects",
+    "groups": {
+      "engineering": {
+        "title": "Software & Full-Stack Engineering",
+        "description": "Responsive web and mobile applications, client–server architecture and REST APIs."
+      },
+      "ai": {
+        "title": "AI Engineering, Agents & Automation",
+        "description": "Multimodal models, tool calling, prompt design, agent orchestration, structured outputs and provider routing with fallback. Web retrieval with citations in AutoResearcher."
+      },
+      "ml": {
+        "title": "Applied Machine Learning & Data Science",
+        "description": "Data preparation, recommenders, AutoML, leakage-aware validation, calibration and decision analytics. Power BI through ALX training, Excel data exchange in DevRay DataLab, and academic foundations in probability and maximum likelihood."
+      },
+      "cloud": {
+        "title": "Cloud, Infrastructure & Developer Tooling",
+        "description": "Serverless deployment, asynchronous model jobs, packaging and model export. Google Cloud architecture, Cloud Run, load balancing and Kubernetes are supported by certifications and training."
+      },
+      "quality": {
+        "title": "Software Quality, Security & Accessibility",
+        "description": "Regression, browser and API testing, authentication and authorization, database constraints and row-level security, consent, input validation, rate limits and accessible interfaces."
+      }
+    }
   },
   "cvModal": {
     "title": "Request my CV",

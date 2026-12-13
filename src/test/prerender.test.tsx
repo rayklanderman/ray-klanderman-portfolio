@@ -30,11 +30,11 @@ describe('prerendered HTML', () => {
     }
   });
 
-  it('shows the current University of the People record on the home page', () => {
+  it('shows the dated University of the People snapshot on the home page', () => {
     const html = render('/');
-    expect(html).toContain('Cumulative GPA 3.98; 57 of 120 credits earned (as of September 2026)');
-    // The Education section with President's List is in the About section, which is loaded dynamically
-    // The test renderer may not include it, so we only check what's in the hero
+    expect(html).toContain('Academic snapshot, September 2026. GPA 3.98/4.00 with 57 of 120 credits earned.');
+    expect(html).toContain('September 2025 · Expected October 2028');
+    expect(html).toContain('Distinction · 73.36% average');
   });
 
   it('opens external links safely', () => {
@@ -46,11 +46,24 @@ describe('prerendered HTML', () => {
 
   it('puts the headline and key results in the crawlable HTML', () => {
     const home = render('/');
-    expect(home).toContain('Building AI systems that solve real-world problems.');
+    expect(home).toContain('Software &amp; AI Engineer | Agentic AI &amp; MCP | Applied Machine Learning | Cloud &amp; Automation');
     expect(home).toContain('RMSE 0.82');
     expect(home).toContain('Human-reviewed AI');
     const caseStudy = render('/projects/eyesense');
     expect(caseStudy).toContain('Offline OCR');
     expect(caseStudy).toContain('Engineering highlights');
+  });
+
+  it('keeps all seventeen case studies and prerenders both Stanford portfolio cross-references', () => {
+    expect(PRERENDER_ROUTES.filter((route) => route.startsWith('/projects/')).map((route) => route.split('/').pop()).sort()).toEqual([
+      'devray-datalab-mcp', 'ai-health-chat', 'eyesense', 'movie-recommendation', 'profit-targeted-churn-retention',
+      'gpt2-rewriting', 'bank-marketing-calibration', 'sauti-mtaani-nairobi', 'tutalearn', 'luminae', 'autoresearcher',
+      'postshifterpro', 'live-interviewer', 'serenity-ai', 'codebase-genius', 'kazi-connect', 'urbanspark-ai',
+    ].sort());
+    expect(PRERENDER_ROUTES).toContain('/chat');
+    expect(render('/chat')).toContain('<main id="main" class="chat-page">');
+    for (const slug of ['gpt2-rewriting', 'bank-marketing-calibration']) {
+      expect(render(`/projects/${slug}`)).toContain('href="https://pai.stanford.edu/pai1/portfolio/vkT4Pq7wygeZK6dn3nSriEKgOXG3"');
+    }
   });
 });

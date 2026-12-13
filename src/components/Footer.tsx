@@ -42,6 +42,10 @@ const Footer: FC = () => {
             {t('menu.chat')}
           </Link>{' '}
           ·{' '}
+          <a href={LINKS.gateway} className="text-link" target="_blank" rel="noopener noreferrer">
+            {t('menu.gateway')}
+          </a>{' '}
+          ·{' '}
           <a href={LINKS.services} className="text-link" target="_blank" rel="noopener noreferrer">
             DevRay {t('menu.services')}
             <span className="visually-hidden"> ({t('common.newTab')})</span>

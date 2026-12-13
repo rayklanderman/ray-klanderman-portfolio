@@ -59,7 +59,7 @@ const ChatPage = () => {
   };
 
   return (
-    <div className="chat-page">
+    <main id="main" className="chat-page">
       <h1 className="visually-hidden">{t('chat.pageTitle')}</h1>
       <div className="chat-sidebar">
         <div className="sidebar-header">
@@ -166,7 +166,7 @@ const ChatPage = () => {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 

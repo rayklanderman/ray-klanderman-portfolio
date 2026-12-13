@@ -1,92 +1,56 @@
 import { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ExperienceEntry, ROLES, TRAINING } from '../data/experience';
+import { ROLES } from '../data/experience';
+import { formatProfileDate, formatProfileRange } from '../data/profileDates';
 import { getProjectBySlug, projectPath } from '../data/projects';
 import './Experience.scss';
 
-const Entry: FC<{ entry: ExperienceEntry }> = ({ entry }) => {
-  const { t } = useTranslation();
-  const related = (entry.relatedProjects ?? [])
-    .map((slug) => getProjectBySlug(slug))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p));
-  const meta = [entry.organisation, entry.engagement, entry.location].filter(Boolean).join(' · ');
-
-  return (
-    <li className="timeline__item">
-      <article>
-        <p className="timeline__period mono">{entry.period}</p>
-        <h4 className="timeline__title">{entry.title}</h4>
-        <p className="timeline__meta">{meta}</p>
-        {entry.summary && <p className="timeline__summary">{entry.summary}</p>}
-        {entry.highlights && entry.highlights.length > 0 && (
-          <ul className="timeline__highlights">
-            {entry.highlights.map((h) => (
-              <li key={h}>{h}</li>
-            ))}
-          </ul>
-        )}
-        {related.length > 0 && (
-          <p className="timeline__related">
-            <span>{t('experience.related')}: </span>
-            {related.map((p, i) => (
-              <span key={p.slug}>
-                {i > 0 && ', '}
-                <Link to={projectPath(p.slug)} className="text-link">
-                  {p.name}
-                </Link>
-              </span>
-            ))}
-          </p>
-        )}
-      </article>
-    </li>
-  );
-};
-
-const ProfessionalExperience: FC = () => {
-  const { t } = useTranslation();
+const Experience: FC = () => {
+  const { t, i18n } = useTranslation();
   return (
     <section id="experience" className="section section--alt" aria-labelledby="experience-title">
       <div className="container">
-        <h2 id="experience-title" className="section-title">
-          {t('experience.title')}
-        </h2>
-        <p className="section-subtitle">{t('experience.rolesSubtitle')}</p>
+        <h2 id="experience-title" className="section-title">{t('experience.title')}</h2>
         <ol className="timeline" role="list">
-          {ROLES.map((entry) => (
-            <Entry key={entry.id} entry={entry} />
-          ))}
+          {ROLES.map((entry) => {
+            const { id, start, end, approximate } = entry;
+            const period = start && (end
+              ? formatProfileRange(start, end, i18n.language)
+              : formatProfileDate(start, i18n.language));
+            const highlights = t(`experience.highlights.${id}`, { returnObjects: true }) as string[];
+            return (
+              <li key={id} className="timeline__item" data-experience-id={id}>
+                <article>
+                  <p className="timeline__period mono">
+                    {t(`experience.engagements.${entry.engagement}`)}
+                    {period && <> · {approximate ? t('experience.approximate', { period }) : period}</>}
+                  </p>
+                  <h3 className="timeline__title">{i18n.language === 'en' ? entry.title : t(`experience.titles.${id}`)}</h3>
+                  <p className="timeline__meta">
+                    {entry.organisation}
+                    {entry.location && <> · {entry.location}</>}
+                  </p>
+                  <ul className="timeline__highlights">
+                    {highlights.map((text) => <li key={text}>{text}</li>)}
+                  </ul>
+                  {entry.relatedProjects && (
+                    <ul className="timeline__related" role="list" aria-label={t('experience.related')}>
+                      {entry.relatedProjects.map((slug) => (
+                        <li key={slug}>
+                          <Link className="text-link" to={projectPath(slug)}>{getProjectBySlug(slug)?.name}</Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </article>
+              </li>
+            );
+          })}
         </ol>
       </div>
     </section>
   );
 };
-
-const EducationTraining: FC = () => {
-  const { t } = useTranslation();
-  return (
-    <section id="education-training" className="section" aria-labelledby="education-training-title">
-      <div className="container">
-        <h2 id="education-training-title" className="section-title">
-          {t('education.title')}
-        </h2>
-        <p className="section-subtitle">{t('experience.trainingSubtitle')}</p>
-        <ol className="timeline" role="list">
-          {TRAINING.map((entry) => (
-            <Entry key={entry.id} entry={entry} />
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-};
-
-const Experience: FC = () => (
-  <>
-    <ProfessionalExperience />
-    <EducationTraining />
-  </>
-);
 
 export default Experience;

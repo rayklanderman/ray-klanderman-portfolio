@@ -1,7 +1,9 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { GROQ_MODELS, LIMITS, SYSTEM_PROMPT, groqRequestBody, modelOrder, sanitizeMessages } from '../../api/chat';
-import en from '../i18n/en.json';
+import { CREDENTIALS } from '../data/credentials';
+import { PROJECTS } from '../data/projects';
+import { PERSON } from '../data/site';
 
 describe('chat API message sanitising', () => {
   it('rejects non-arrays and empty conversations', () => {
@@ -61,43 +63,53 @@ describe('chat API message sanitising', () => {
 });
 
 describe('chat system prompt', () => {
-  it('contains only current academic figures and no contact details', () => {
-    expect(SYSTEM_PROMPT).toContain('Cumulative GPA 3.98 with 57 of 120 credits');
+  it('dates the academic figures and keeps contact information off the assistant', () => {
+    expect(SYSTEM_PROMPT).toContain('academic snapshot as of September 2026: GPA 3.98/4.00, 57 of 120 credits');
     expect(SYSTEM_PROMPT).not.toMatch(/3\.95|\b(21|45)\s*(\/|of)\s*120/);
     expect(SYSTEM_PROMPT).not.toMatch(/[\w.+-]+@[\w-]+\.[\w.]+/);
-    expect(SYSTEM_PROMPT).not.toMatch(/\+?\d[\d\s-]{8,}\d/);
+    const prose = SYSTEM_PROMPT.replace(/https:\/\/[^\s]+/g, '');
+    expect(prose).not.toMatch(/\+?\d[\d\s-]{8,}\d/);
   });
 
-  it('uses the correct LinkedIn handle and current experience', () => {
+  it('does not expose phone links, email links or contact fields', () => {
+    expect(SYSTEM_PROMPT).not.toMatch(/(?:mailto:|tel:|phone number:|email address:)/i);
+  });
+
+  it('uses the approved headline, LinkedIn handle and corrected engagements', () => {
+    expect(SYSTEM_PROMPT).toContain(PERSON.headline);
     expect(SYSTEM_PROMPT).toContain('linkedin.com/in/rayklanderman');
-    expect(SYSTEM_PROMPT).not.toContain('linkedin.com/in/raymondklanderman');
-    expect(SYSTEM_PROMPT).not.toMatch(/two years building digital systems/i);
-    expect(SYSTEM_PROMPT).toContain('2017 – 2024');
+    expect(SYSTEM_PROMPT).not.toMatch(/linkedin\.com\/in\/raymondklanderman|2017 – 2024|DevRay \/ AIHealth Labs/);
+    expect(SYSTEM_PROMPT).toContain('approximately 2019 – 2026');
+    expect(SYSTEM_PROMPT).toContain('July 2025 – August 2025');
+    expect(SYSTEM_PROMPT).toContain('Project-based support');
   });
 
-  it('speaks about Raymond in the third person and limits award claims', () => {
-    expect(SYSTEM_PROMPT).toContain('talk about him in the third person');
-    expect(SYSTEM_PROMPT).not.toMatch(/answer[^.]*in the first person/i);
-    expect(SYSTEM_PROMPT).toContain("Raymond's only competition award is 1st place");
-  });
-
-  it('gives every project its own role and forbids blanket summaries', () => {
-    for (const name of ['DevRay DataLab MCP', 'AI Health Chat', 'EyeSense', 'Movie Recommendation Project', 'Sauti Mtaani Nairobi', 'TutaLearn', 'Luminae', 'AutoResearcher', 'Profit-Targeted Churn Retention', 'Rewriting GPT-2', 'Bank Marketing Probability Calibration', 'PostShifterPro', 'Live Interviewer', 'SerenityAI', 'Codebase Genius', 'Kazi Connect', 'UrbanSpark AI']) {
-      expect(SYSTEM_PROMPT).toMatch(new RegExp(`\\d+\\. ${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[^\\n]*Role:`));
+  it('speaks in third person and keeps distinct roles and awards attached to the correct projects', () => {
+    expect(SYSTEM_PROMPT).toContain('third person');
+    expect(SYSTEM_PROMPT).toContain('Only mention awards recorded for the individual project');
+    const lines = SYSTEM_PROMPT.split('\n');
+    for (const project of PROJECTS) {
+      const line = lines.find((entry) => entry.startsWith(`- ${project.name} · ${project.projectType} ·`));
+      expect(line, project.name).toContain(`Role: ${project.role}.`);
+      for (const technology of project.techStack) expect(line, project.name).toContain(technology);
     }
-    expect(SYSTEM_PROMPT).toMatch(/Movie Recommendation Project[^\n]*Role: sole ML engineer/);
-    expect(SYSTEM_PROMPT).toContain('Never collapse several projects into one generic phrase');
+    expect(SYSTEM_PROMPT).toMatch(/AI Health Chat[^\n]*Award: 1st place/);
+    expect(SYSTEM_PROMPT).toMatch(/Movie Recommendation Project[^\n]*Role: sole ML engineer/i);
   });
 
-  it('knows every tool in the project stacks and every credential on the site', () => {
-    // Check a representative subset of tools from project stacks (NumPy, pandas are in expertise but not in SYSTEM_PROMPT)
-    const keyTools = ['React', 'Next.js', 'TypeScript', 'Python', 'FastAPI', 'Flutter', 'Supabase', 'Groq', 'Mistral', 'Vertex AI ADK', 'Tavily', 'Pandoc', 'LaTeX', 'LightGBM', 'XGBoost', 'scikit-learn', 'Vite', 'Tailwind CSS', 'Firebase', 'Redis', 'Cloudflare Workers', 'Dart', 'Riverpod', 'Streamlit', 'JacLang', 'Cheerio', 'NetworkX', 'Google ML Kit', 'Mistral OCR', 'Optuna', 'ONNX'];
-    for (const tool of keyTools) expect(SYSTEM_PROMPT, tool).toContain(tool);
-    const platforms = en.badges.platforms as Record<string, { certification?: string }>;
-    for (const { certification } of Object.values(platforms)) {
-      if (certification) expect(SYSTEM_PROMPT, certification).toContain(certification);
+  it('uses the same credentials and evidence as the public portfolio', () => {
+    const lines = SYSTEM_PROMPT.split('\n');
+    for (const record of CREDENTIALS) {
+      const line = lines.find((entry) => entry.startsWith(`- ${record.title} ·`));
+      expect(line, record.id).toBeDefined();
+      if (record.url) expect(line).toContain(record.url);
+      if (record.portfolioUrl) expect(line).toContain(record.portfolioUrl);
     }
-    expect(SYSTEM_PROMPT).not.toContain('use only the ones named above');
+    expect(SYSTEM_PROMPT).not.toMatch(/Silver League|BCS Foundation Certificate|Applied AI Lab|President's List/);
+    expect(SYSTEM_PROMPT).toMatch(/GCI World 2026[^\n]*certificate unconfirmed/);
+    expect(SYSTEM_PROMPT).toMatch(/Probability for AI[^\n]*non-credit/i);
+    expect(SYSTEM_PROMPT).toMatch(/McKinsey\.org Forward Program[^\n]*June 23, 2026/);
+    expect(SYSTEM_PROMPT).toMatch(/Applied Data Science Lab[^\n]*January 25, 2026/);
   });
 });
 

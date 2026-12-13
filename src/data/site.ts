@@ -9,8 +9,8 @@ export const PERSON = {
   displayName: 'Raymond (DevRay) Klanderman',
   alias: 'DevRay',
   title: 'Software & AI Engineer',
-  supportingLine: 'Agentic AI & MCP · Applied Machine Learning · Cloud & Full-Stack Engineering',
-  location: 'Nairobi, Kenya',
+  headline: 'Software & AI Engineer | Agentic AI & MCP | Applied Machine Learning | Cloud & Automation',
+  location: 'Kenya',
   portrait: '/images/profile1.webp',
   portraitFallback: '/images/profile1.png',
 } as const;
@@ -18,6 +18,7 @@ export const PERSON = {
 export const LINKS = {
   github: 'https://github.com/rayklanderman',
   linkedin: 'https://www.linkedin.com/in/rayklanderman/',
+  gateway: 'https://rayklanderman.github.io/',
   youtube: 'https://www.youtube.com/@RealDevRay',
   x: 'https://x.com/rayklanderman',
   medium: 'https://medium.com/@raymondklanderman',

@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { PRERENDER_ROUTES, SITEMAP_ROUTES, getRouteMeta, renderHeadTags, renderSitemap, serializeJsonLd, truncate } from '../seo/meta';
+import { PERSON } from '../data/site';
 
 describe('route metadata', () => {
   it('gives every prerendered route a unique title and canonical URL', () => {
@@ -26,12 +27,26 @@ describe('route metadata', () => {
 
   it('describes the person truthfully in JSON-LD', () => {
     const person = getRouteMeta('/').jsonLd.find((n) => n['@type'] === 'Person')!;
-    expect(person.jobTitle).toBe('Software & AI Engineer');
+    expect(person.jobTitle).toBe(PERSON.headline);
     expect(JSON.stringify(person)).toContain('linkedin.com/in/rayklanderman');
     // Stanford should not appear in alumniOf (not a graduate) but may appear in hasCredential
     const alumniOf = (person.alumniOf as Array<{ name: string }> | undefined) ?? [];
     expect(alumniOf.map((a) => a.name).join(' ')).not.toContain('Stanford');
+    expect(alumniOf.map((a) => a.name)).toEqual(['Management University of Africa']);
     expect(JSON.stringify(person)).not.toMatch(/email|telephone/i);
+  });
+
+  it('uses supported credential properties and makes no claims for unconfirmed awards', () => {
+    const person = getRouteMeta('/').jsonLd.find((n) => n['@type'] === 'Person')!;
+    const records = person.hasCredential as Record<string, unknown>[];
+    expect(records.find((record) => record.name === 'Probability for AI')).toMatchObject({
+      '@type': 'EducationalOccupationalCredential', identifier: 'x90tlv', credentialCategory: 'Programme completion certificate',
+    });
+    expect(records.filter((record) => record.credentialCategory === 'Professional certification')).toHaveLength(3);
+    for (const record of records) {
+      expect(Object.keys(record).every((key) => ['@type', 'name', 'credentialCategory', 'recognizedBy', 'url', 'identifier'].includes(key))).toBe(true);
+    }
+    expect(JSON.stringify(records)).not.toMatch(/GCI World|BCS Foundation|credentialId|dateCompleted/);
   });
 
   it('adds breadcrumbs for project pages', () => {
