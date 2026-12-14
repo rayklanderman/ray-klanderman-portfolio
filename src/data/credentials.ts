@@ -38,6 +38,7 @@ export interface CredentialRecord {
   portfolioUrl?: string;
   relatedProject?: string;
   asset?: string;
+  thumbnail?: 'kcna' | 'oracle' | 'stanford' | 'google-skill' | 'claude-academy';
   primary?: boolean;
 }
 
@@ -54,18 +55,21 @@ export const CREDENTIALS: readonly CredentialRecord[] = [
     id: 'linux_kcna', title: 'KCNA: Kubernetes and Cloud Native Associate', provider: 'linux',
     kind: 'certification', status: 'certified', issued: '2026-04-25', expires: '2028-04-25',
     url: credly('565da7e7-3a27-4327-a1d8-af11b3e62362'), asset: 'KCNA-Kubernetes and Cloud Native Associate.png',
+    thumbnail: 'kcna',
   },
   {
     id: 'oracle_cloud', title: 'Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate', provider: 'oracle',
     kind: 'certification', status: 'certified', issued: '2025-10-30', expires: '2027-10-30',
     url: 'https://catalog-education.oracle.com/ords/certview/sharebadge?id=7418DAC9DB558E4572B75960D015FF4F8AC815414D000F75011C3391E0103A33',
     asset: 'Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate.png',
+    thumbnail: 'oracle',
   },
   {
     id: 'stanford_pai', title: 'Probability for AI', provider: 'stanford', issuer: 'Stanford University, Stanford Engineering',
     kind: 'programme', status: 'completed', primary: true, started: '2026-10-12', completed: '2026-11-23',
     credentialId: 'x90tlv', badge: 'Final Project', url: 'https://pai.stanford.edu/pai1/certificate/x90tlv',
     portfolioUrl: 'https://pai.stanford.edu/pai1/portfolio/vkT4Pq7wygeZK6dn3nSriEKgOXG3',
+    asset: 'stanford-engineering.png', thumbnail: 'stanford',
   },
   {
     id: 'worldquant_data_science', title: 'Applied Data Science Lab', provider: 'worldquant', kind: 'programme',
@@ -133,56 +137,67 @@ export const CREDENTIALS: readonly CredentialRecord[] = [
     id: 'anthropic_fluency', title: 'AI Fluency: Framework and foundations', provider: 'anthropic',
     kind: 'course', status: 'completed', issued: '2026-12-01',
     url: claudeAcademy('c7fd3f1a872accf867ea78e5191e7e20'), asset: 'claude-academy-badge-ai-fluency-framework-foundations.jpg',
+    thumbnail: 'claude-academy',
   },
   {
     id: 'anthropic_claude_code', title: 'Claude Code 101', provider: 'anthropic',
     kind: 'course', status: 'completed', issued: '2026-12-01',
     url: claudeAcademy('d0b47e3b6d330db3a27855b7c688bc87'), asset: 'claude-academy-badge-claude-code-101.jpg',
+    thumbnail: 'claude-academy',
   },
   {
     id: 'anthropic_claude', title: 'Claude 101', provider: 'anthropic',
     kind: 'course', status: 'completed', issued: '2026-12-01',
     url: claudeAcademy('434378b4e291164ab6fc0b0bb6aaac67'), asset: 'claude-academy-badge-claude-101.jpg',
+    thumbnail: 'claude-academy',
   },
   {
     id: 'anthropic_api', title: 'Building with the Claude API', provider: 'anthropic',
     kind: 'course', status: 'completed', issued: '2026-08-21',
     url: claudeAcademy('a28c9517a84194e0490ea84d7dd61bc5'), asset: 'claude-academy-badge-building-with-the-claude-api.jpg',
+    thumbnail: 'claude-academy',
   },
   {
     id: 'anthropic_capabilities', title: 'AI capabilities and limitations', provider: 'anthropic',
     kind: 'course', status: 'completed', issued: '2026-08-21',
     url: claudeAcademy('f1ea2cfe67245febb9b9fcbd0be4c524'), asset: 'claude-academy-badge-ai-capabilities-and-limitations.jpg',
+    thumbnail: 'claude-academy',
   },
   { id: 'anthropic_builders', title: 'AI Fluency for Builders', provider: 'anthropic', kind: 'course', status: 'completed' },
   {
     id: 'google_serverless', title: 'Develop Serverless Applications on Cloud Run Skill Badge', provider: 'google',
     kind: 'badge', status: 'earned', issued: '2026-05-10', url: credly('73edee26-ef2f-43f0-af95-6dfdb2be093a'),
     asset: 'Develop Serverless Applications on Cloud Run Skill Badge.png',
+    thumbnail: 'google-skill',
   },
   {
     id: 'google_load_balancing', title: 'Implement Load Balancing on Compute Engine Skill Badge', provider: 'google',
     kind: 'badge', status: 'earned', issued: '2026-05-10', url: credly('7457688a-1576-4065-9e49-e4506d94b40a'),
     asset: 'Implement Load Balancing on Compute Engine Skill Badge.png',
+    thumbnail: 'google-skill',
   },
   {
     id: 'google_adk', title: 'Engineer AI Agents with Agent Development Kit (ADK)', provider: 'google', kind: 'badge',
     status: 'earned', issued: '2026-05-07', url: credly('3495f598-449d-47c6-9321-6378f27f86a6'),
     asset: 'Engineer AI Agents with Agent Development Kit (ADK).png',
+    thumbnail: 'google-skill',
   },
   {
     id: 'google_security', title: 'Implement Cloud Security Fundamentals on Google Cloud Skill Badge', provider: 'google',
     kind: 'badge', status: 'earned', issued: '2026-05-07', url: credly('e1413ed3-f5e6-44c8-979e-426a1a0bc42f'),
     asset: 'Implement Cloud Security Fundamentals on Google Cloud Skill Badge.png',
+    thumbnail: 'google-skill',
   },
   {
     id: 'google_app_dev_env', title: 'Set Up an App Dev Environment on Google Cloud Skill Badge', provider: 'google',
     kind: 'badge', status: 'earned', issued: '2026-05-07', url: credly('80fb5417-b117-4789-878f-c154e6685892'),
     asset: 'Set Up an App Dev Environment on Google Cloud Skill Badge.png',
+    thumbnail: 'google-skill',
   },
   {
     id: 'google_prompt_design', title: 'Prompt Design in Vertex AI Skill Badge', provider: 'google', kind: 'badge',
     status: 'earned', issued: '2024-11-01', url: credly('c05f7979-d999-4b37-a1cd-9c566e2c0a40'), asset: 'Prompt Design in Vertex AI Skill Badge.png',
+    thumbnail: 'google-skill',
   },
   {
     id: 'linux_lfs250', title: 'LFS250: Kubernetes and Cloud Native Essentials', provider: 'linux', kind: 'course',

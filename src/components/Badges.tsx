@@ -19,7 +19,9 @@ for (const record of CREDENTIALS) {
 }
 
 const CredentialLogo: FC<{ record: CredentialRecord }> = ({ record }) => record.asset ? (
-  <img className="credential-logo" src={`/badges/${record.asset}`} alt="" loading="lazy" decoding="async" width={48} height={48} />
+  <span className="credential-logo" data-thumbnail={record.thumbnail}>
+    <img src={`/badges/${record.asset}`} alt="" loading="lazy" decoding="async" />
+  </span>
 ) : null;
 
 const ExternalAction: FC<{ url: string; label: string; title: string }> = ({ url, label, title }) => {
