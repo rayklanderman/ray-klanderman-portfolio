@@ -163,7 +163,12 @@ export const CREDENTIALS: readonly CredentialRecord[] = [
     url: claudeAcademy('f1ea2cfe67245febb9b9fcbd0be4c524'), asset: 'claude-academy-badge-ai-capabilities-and-limitations.jpg',
     thumbnail: 'claude-academy',
   },
-  { id: 'anthropic_builders', title: 'AI Fluency for Builders', provider: 'anthropic', kind: 'course', status: 'completed' },
+  {
+    id: 'anthropic_builders', title: 'AI Fluency for builders', provider: 'anthropic',
+    kind: 'course', status: 'completed', issued: '2026-08-21',
+    url: claudeAcademy('e94c64dd6d0063eaf67c7226ffbbcf94'), asset: 'claude-academy-badge-ai-fluency-for-builders.jpg',
+    thumbnail: 'claude-academy',
+  },
   {
     id: 'google_serverless', title: 'Develop Serverless Applications on Cloud Run Skill Badge', provider: 'google',
     kind: 'badge', status: 'earned', issued: '2026-05-10', url: credly('73edee26-ef2f-43f0-af95-6dfdb2be093a'),
