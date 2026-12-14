@@ -102,7 +102,12 @@ export const CREDENTIALS: readonly CredentialRecord[] = [
     url: 'https://ehub.alxafrica.com/certificates/verify/f30a5653-6b20-45a8-9763-c8b2e18fc30c',
     asset: 'alx-founder-academy-certificate.png',
   },
-  { id: 'alx_data_engineering', title: 'ALX Data Engineering', provider: 'alx', kind: 'programme', status: 'completed' },
+  {
+    id: 'alx_data_engineering', title: 'ALX Data Engineering', provider: 'alx',
+    kind: 'programme', status: 'completed', issued: '2026-08-14',
+    url: 'https://ehub.alxafrica.com/certificates/verify/34e6b258-2539-4e83-9fa5-2895df268dd9',
+    asset: 'alx-data-engineering-certificate.png',
+  },
   {
     id: 'alx_machine_learning', title: 'ALX Machine Learning', provider: 'alx', kind: 'programme', status: 'completed',
     completed: '2026-04-17', issued: '2026-04-24', url: 'https://savanna.alxafrica.com/certificates/6x9eYLcJSX',
@@ -118,7 +123,12 @@ export const CREDENTIALS: readonly CredentialRecord[] = [
     completed: '2025-09-22', issued: '2025-09-26', url: 'https://savanna.alxafrica.com/certificates/pFP5Lfm3xY',
     asset: 'Data-analytics-certificate-raymond-klanderman(ALX).png',
   },
-  { id: 'alx_professional_development', title: 'ALX Professional Development Skills', provider: 'alx', kind: 'course', status: 'completed' },
+  {
+    id: 'alx_professional_development', title: 'ALX Professional Foundations', provider: 'alx',
+    kind: 'course', status: 'completed', issued: '2025-06-03',
+    url: 'https://savanna.alxafrica.com/certificates/BpHFxLJh3Y',
+    asset: 'alx-professional-foundations-certificate.png',
+  },
   {
     id: 'anthropic_fluency', title: 'AI Fluency: Framework and foundations', provider: 'anthropic',
     kind: 'course', status: 'completed', issued: '2026-12-01',
