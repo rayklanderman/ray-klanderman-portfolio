@@ -28,7 +28,1153 @@
     "sourcePublic": "Publieke repository",
     "sourceNotListed": "Niet vermeld",
     "techLabel": "Technologieën",
-    "keyResult": "Belangrijkste resultaat"
+    "keyResult": "Belangrijkste resultaat",
+    "categories": {
+      "ai": "Toegepaste AI & Agents",
+      "ml": "Machine Learning & Data",
+      "web": "Web & SaaS",
+      "mobile": "Mobiel & Toegankelijkheid",
+      "civic": "Maatschappelijke Impact"
+    },
+    "items": {
+      "devray-datalab-mcp": {
+        "tagline": "Local-first MCP-server voor datasetanalyse, voorverwerking en het trainen van ML-modellen",
+        "summary": "Een gepubliceerde, local-first Model Context Protocol (MCP)-server waarmee MCP-compatibele AI-assistenten gestructureerde data-analyse en machine-learningworkflows volledig op de machine van de gebruiker kunnen uitvoeren. Verspreid als Python-pakket op PyPI en geregistreerd in het MCP Registry. Ondersteunt 27 MCP-tools voor datasetinspectie, datakwaliteitsanalyse, voorverwerking, asynchrone modeltraining, AutoML met hyperparameter-tuning, lekvrije kruisvalidatie, beschermde holdout-evaluatie, modelvergelijking, ONNX-export en voorspellingen.",
+        "status": "Gepubliceerd pakket (v0.3.4)",
+        "projectType": "Open-source ontwikkelaarsinfrastructuur",
+        "role": "Enige auteur & beheerder",
+        "proofLabel": "Gedocumenteerd in PyPI v0.3.4 · vermeld in het MCP Registry",
+        "highlights": [
+          "MCP- en FastMCP-architectuur via stdio; werkt met Codex, Cursor, Claude Desktop, Cline, VS Code en Kilo Code",
+          "Datasetinspectie en datakwaliteitsanalyse (typen, ontbrekende waarden, duplicaten, constanten, uitschieters, correlaties)",
+          "Datavoorbereiding en feature engineering met voorverwerking uitsluitend op trainingsdata om datalekken te voorkomen",
+          "Ondersteuning voor CSV, Excel (.xlsx/.xls) en Parquet via optionele afhankelijkheden",
+          "Asynchrone modeltrainingstaken met levenscyclusbeheer (start/status/annuleren/lijst)",
+          "AutoML en hyperparameter-tuning met Optuna; modelvergelijking met kruisvalidatie",
+          "Lekvrije kruisvalidatie (StratifiedKFold, GroupKFold, TimeSeriesSplit) en beschermde holdout-evaluatie",
+          "Reproduceerbare machine-learningworkflows met split-manifesten en dataset-fingerprints",
+          "Modelvoorspelling en export met metadata, schema en bibliotheekversies; ONNX-export waar ondersteund",
+          "Python-pakketdistributie via PyPI met console-invoerpunt",
+          "Geautomatiseerde tests, inclusief stdio end-to-end tests, plus linting en formattering in CI",
+          "Compatibiliteit met meerdere MCP-clients geverifieerd"
+        ],
+        "caseStudy": {
+          "problem": "AI-assistenten kunnen code schrijven, maar kunnen niet rechtstreeks datasets laden, kruisvalidatie uitvoeren, hyperparameters tunen of getrainde modellen exporteren. Data scientists hebben een gestandaardiseerde, local-first interface nodig waarmee elke MCP-compatibele assistent echte data science en ML kan uitvoeren zonder data naar de cloud te sturen.",
+          "users": "Data scientists, ML-engineers, onderzoekers en ontwikkelaars die AI-codeerassistenten gebruiken (Codex, Cursor, Claude Desktop, Cline, VS Code, Kilo Code) en data-analyse, voorverwerking, training en modelexport lokaal willen uitvoeren.",
+          "built": [
+            "MCP-server met FastMCP en 27 tools voor datasets, analyse, voorverwerking, training, AutoML, experimenten, modellen, datasplits en systeembeheer",
+            "Lazy tool loading voor snelle opstart; alle zware ML-imports worden uitgesteld tot de eerste aanroep",
+            "Datasetlader met automatische detectie van CSV-scheidingstekens (komma, puntkomma, tab, pipe) en optionele Parquet/Excel-ondersteuning",
+            "Datakwaliteitsanalyse: ontbrekende waarden, duplicaten, constante kolommen, uitschieters, correlatieanalyse, lekdetectie en feature drift",
+            "Voorverwerkingspijplijn uitsluitend gefit op trainingsdata: imputatie, codering, schaling en featureselectie met configureerbare uitsluitingen",
+            "Trainingsalgoritmen: Logistic/Linear Regression, Decision Trees, Random Forest, Extra Trees, HistGradientBoosting, SVM, KNN; optioneel XGBoost/LightGBM via extras",
+            "Niet-blokkerende trainingstaken met coöperatieve annulering, statuspolling en takenoverzicht",
+            "AutoML-engine: kandidaattraining met kruisvalidatie, rangschikking op doelstelling, optionele Optuna-tuning en leaderboard",
+            "Lekvrije kruisvalidatie: voorverwerking opnieuw gefit binnen elke fold; ondersteuning voor chronologische en gegroepeerde splits",
+            "Beschermde holdout-isolatie: testset wordt nooit gebruikt tijdens training of modelselectie",
+            "Experimentregistratie in SQLite: dataset-fingerprint, feature-schema, algoritme, hyperparameters, bibliotheekversies, statistieken en artefacten",
+            "Modelexport met pijplijn, metadata, schema en bibliotheekversies; voorspelling met waarschuwingen voor ongeziene categorieën",
+            "Reproduceerbare split-manifesten met dataset-fingerprints: random, gestratificeerd, groep en tijdgeordend",
+            "PyPI-distributie (devray-datalab-mcp) met uvx-installatie; registratie in MCP Registry (io.github.rayklanderman/devray-datalab-mcp)",
+            "Testsuite voor stdio-protocol, bestandsformaten, evaluatiesplits en asynchrone taken",
+            "Ruff-linting/formattering; GitHub Actions CI met PyPI-publicatie bij tags"
+          ],
+          "architecture": [
+            {
+              "step": "Transport",
+              "detail": "stdio MCP-transport; server draait als lokaal subproces van de AI-client"
+            },
+            {
+              "step": "Tool loading",
+              "detail": "Lazy imports: toolmodules laden bij eerste aanroep; geen zware ML-imports bij opstarten"
+            },
+            {
+              "step": "Datalaag",
+              "detail": "CSV/Parquet/Excel-lader met scheidingstekendetectie; werkmap/artefactmappen configureerbaar via omgevingsvariabelen"
+            },
+            {
+              "step": "Voorverwerking",
+              "detail": "Alleen op trainingsdata gefit met ColumnTransformer; exclude_columns gerespecteerd bij prepare/train/compare/export/jobs/automl"
+            },
+            {
+              "step": "Training",
+              "detail": "scikit-learn-schatters met early stopping; optioneel XGBoost/LightGBM; kruisvalidatie met lekvrije strategieën"
+            },
+            {
+              "step": "AutoML",
+              "detail": "Kandidaatselectie → CV-scoring → optionele Optuna-tuning → leaderboard; budgetten voor trials en tijd afgedwongen"
+            },
+            {
+              "step": "Taken",
+              "detail": "ThreadPoolExecutor met coöperatieve annulering; taakstatus opgeslagen; resultaten beschikbaar na voltooiing"
+            },
+            {
+              "step": "Experimenten",
+              "detail": "SQLite-opslag: dataset-fingerprint, feature-schema, algoritme, hyperparameters, bibliotheekversies, statistieken en artefacten"
+            },
+            {
+              "step": "Splits",
+              "detail": "Manifesten met dataset-fingerprints; validatie tegen huidige data; test-holdout beschermd"
+            },
+            {
+              "step": "Export/Voorspelling",
+              "detail": "Pijplijn + metadata + schema opgeslagen; voorspelling valideert features en waarschuwt bij ongeziene categorieën"
+            },
+            {
+              "step": "Distributie",
+              "detail": "PyPI-pakket met console-invoerpunt; uvx-installatie; MCP Registry server.json-metadata"
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Snelle MCP-opstart met zware ML-afhankelijkheden",
+              "detail": "Opgelost door lazy tool loading: toolmodules importeren scikit-learn, pandas, XGBoost, Optuna enz. pas bij de eerste aanroep, zodat de stdio-handshake snel blijft."
+            },
+            {
+              "title": "Datalekken voorkomen in de hele pijplijn",
+              "detail": "Voorverwerking wordt alleen op trainingsdata gefit; exclude_columns wordt doorgegeven aan prepare/train/compare/export/jobs/automl; CV-strategieën (TimeSeriesSplit, GroupKFold) isoleren de test-holdout; split-manifesten slaan dataset-fingerprints op voor validatie."
+            },
+            {
+              "title": "Betrouwbare niet-blokkerende training met annulering",
+              "detail": "ThreadPoolExecutor met coöperatieve annuleringsvlaggen; taakstatus op schijf opgeslagen; trial- en tijdsbudgetten afgedwongen in AutoML; regressietests verifiëren annuleringsgedrag."
+            },
+            {
+              "title": "Compatibiliteit tussen verschillende MCP-clients",
+              "detail": "Getest met Codex CLI/VS Code, Cursor, Claude Desktop, Cline, VS Code Copilot en Kilo Code. Configuratie per client gedocumenteerd met ondersteuning voor omgevingsvariabelen."
+            }
+          ],
+          "quality": [
+            "De v0.3.4-broncode bevat pytest-dekking voor stdio, bestandsformaten, modeltraining, evaluatie en taakbeheer.",
+            "Ruff-linting en -formattering afgedwongen in CI",
+            "GitHub Actions CI met PyPI-publicatie op versietags",
+            "MIT-licentie; alle verwerking lokaal; geen data verlaat de machine; path traversal geblokkeerd; bestandsgroottes en -extensies gevalideerd"
+          ],
+          "results": [
+            {
+              "label": "MCP-tools",
+              "value": "27",
+              "source": "Serverspecificatie (v0.3.4)"
+            },
+            {
+              "label": "PyPI-versie",
+              "value": "0.3.4",
+              "source": "pypi.org/project/devray-datalab-mcp/"
+            },
+            {
+              "label": "MCP Registry",
+              "value": "io.github.rayklanderman/devray-datalab-mcp",
+              "source": "registry.modelcontextprotocol.io"
+            },
+            {
+              "label": "Ondersteunde algoritmen",
+              "value": "9 basis + 2 optioneel (XGBoost, LightGBM)",
+              "source": "README"
+            },
+            {
+              "label": "Optionele extras",
+              "value": "boosting, explain, parquet, excel",
+              "source": "pyproject.toml"
+            }
+          ],
+          "limitations": [
+            "Alleen local-first: geen cloudhosting, geen beheerde infrastructuur, geen ingebouwde model-serving",
+            "Optionele afhankelijkheden (XGBoost, LightGBM, Optuna, SHAP, pyarrow, openpyxl) moeten apart worden geïnstalleerd via extras",
+            "ONNX-export hangt af van skl2onnx en modelcompatibiliteit; niet alle scikit-learn-schatters worden ondersteund",
+            "AutoML-tuning vereist dat Optuna in de serveromgeving is geïnstalleerd",
+            "Eén beheerder; functieverzoeken en bugfixes zijn afhankelijk van beschikbare capaciteit"
+          ]
+        }
+      },
+      "ai-health-chat": {
+        "tagline": "Meertalige assistent voor gezondheidsinformatie en triage-ondersteuning op web en WhatsApp",
+        "summary": "Een publieke-bèta-assistent die educatieve gezondheidsvoorlichting geeft in vijf talen, via een installeerbare webapp en WhatsApp. De assistent houdt een lopende casus over meerdere beurten bij, escaleert consequent wanneer klachten professionele zorg vereisen en kan een SOAP-samenvatting genereren die de gebruiker desgewenst met een arts kan delen.",
+        "status": "Publieke bèta",
+        "projectType": "Zelfstandig product",
+        "role": "Oprichter · full-stack & AI-engineer",
+        "award": "1e plaats, Power Learn Project Class of 2024 afstudeerhackathon (december 2024)",
+        "proofLabel": "Publieke taalselector · webapp en WhatsApp",
+        "highlights": [
+          "Vijf talen (Engels, Kiswahili, Frans, Spaans, Nederlands) via een web-PWA en WhatsApp",
+          "Casusstatus over meerdere beurten, detailmodi Gemiddeld/Hoog en consistente veiligheidsescalatie",
+          "Supabase Row Level Security, server-side providersleutels, toestemming en bewaarbeleid"
+        ],
+        "caseStudy": {
+          "problem": "Veel mensen zoeken gezondheidsklachten eerst op via hun telefoon, vaak in een andere taal dan Engels, en willen weten wanneer een symptoom professionele zorg vereist. Algemene chatbots houden zelden een consistent beeld van de casus bij of passen niet in elke taal dezelfde veiligheidsregels toe.",
+          "users": "Mensen die algemene gezondheidsinformatie zoeken in het Engels, Kiswahili, Frans, Spaans of Nederlands, en de artsen die zij later bezoeken en met wie zij een gestructureerde samenvatting kunnen delen.",
+          "built": [
+            "Web-PWA en Meta WhatsApp-integratie aangedreven door dezelfde assistentlogica.",
+            "Antwoordmodi Gemiddeld en Hoog met consistente veiligheidsescalatie en een medische disclaimer.",
+            "Gesprekscontinuïteit en triagerouting met een multi-turn casusstatus zodat vervolgvragen naar de juiste casus verwijzen.",
+            "Beeldanalyse met Mistral/Pixtral, bewust conservatief en beperkt tot eerstehulpniveau.",
+            "Biometrische tracking: handmatige invoer plus opt-in extractie uit de chat, met validatie en trendgrafieken.",
+            "Consultatierapporten in SOAP-stijl, uitsluitend gebaseerd op gemeten of gelogde waarden met herkomstvermelding en privacyvriendelijke deellinks.",
+            "Provider-fallback via Groq, OpenRouter en Mistral zodat een storing bij één provider de assistent niet platlegt."
+          ],
+          "architecture": [
+            {
+              "step": "Kanalen",
+              "detail": "Installeerbare webapp (PWA) en een Meta WhatsApp-webhook met verzoekverificatie."
+            },
+            {
+              "step": "Orchestratie",
+              "detail": "Server-side routing, casusstatus en detailmodi; API-sleutels bereiken nooit de browser."
+            },
+            {
+              "step": "Modellen",
+              "detail": "Groq- en OpenRouter-tekstmodellen met fallback; Mistral/Pixtral voor afbeeldingen."
+            },
+            {
+              "step": "Data",
+              "detail": "Supabase PostgreSQL met Row Level Security, opt-in toestemming en automatische opschoning."
+            },
+            {
+              "step": "Uitvoer",
+              "detail": "Advies met disclaimers en escalatie; SOAP-rapporten met herkomst van vitale functies; deellinks."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Een lang gesprek coherent houden",
+              "detail": "Een gestructureerde casusstatus bewaart symptomen en context tussen beurten, zodat een vervolgvraag als \"het is vandaag erger\" aan de juiste casus wordt gekoppeld."
+            },
+            {
+              "title": "Dezelfde veiligheidsregels in vijf talen toepassen",
+              "detail": "De applicatie hanteert dezelfde escalatierichtlijnen en disclaimers ongeacht de gekozen taal of detailmodus."
+            },
+            {
+              "title": "Rapporten die een arts kan vertrouwen",
+              "detail": "SOAP-samenvattingen gebruiken alleen gemeten of gelogde waarden met herkomst, in plaats van het model getallen te laten raden."
+            }
+          ],
+          "quality": [
+            "Supabase Row Level Security, server-side API-sleutels, webhookverificatie en rate limits.",
+            "Opt-in toestemming, bewaarbeleid en een duidelijke medische disclaimer."
+          ],
+          "results": [
+            {
+              "label": "Hackathon",
+              "value": "1e plaats, PLP Class of 2024 afstudeerhackathon",
+              "source": "Eigenaar-gerapporteerd, dec 2024"
+            },
+            {
+              "label": "Talen",
+              "value": "5",
+              "source": "Productfunctie"
+            }
+          ],
+          "limitations": [
+            "Biedt educatieve voorlichting en triage-ondersteuning. Het is geen diagnostisch hulpmiddel, is niet klinisch gevalideerd en vervangt geen arts.",
+            "Beeldanalyse is bewust conservatief en beperkt.",
+            "Publieke bèta: functies en gedrag zijn nog in ontwikkeling."
+          ]
+        }
+      },
+      "eyesense": {
+        "tagline": "AI-visuele ondersteuning voor blinde en slechtziende Android-gebruikers",
+        "summary": "Een Android-first Flutter-app die scènes beschrijft, gedrukte tekst volledig offline voorleest en gesproken vragen over een gemaakte foto beantwoordt. Gebouwd rondom TalkBack, expliciete toestemming voordat een afbeelding de telefoon verlaat en duidelijke grenzen aan wat de AI mag zeggen.",
+        "status": "Mobiel prototype",
+        "projectType": "Innovatieshowcase-project",
+        "role": "Full-stack & AI-engineer",
+        "event": "MUA Innovatieweek 2026",
+        "proofLabel": "TalkBack-first Android-ontwerp · toestemming voordat een beeld de telefoon verlaat",
+        "highlights": [
+          "Offline OCR met Google ML Kit; scènebeschrijving en beeld-Q&A via een Groq-visiemodel",
+          "TalkBack-semantiek, onderbreekbare spraaksynthese, spraakcommando's, hoog contrast en 200% tekstschaal",
+          "Cloudflare Worker met autorisatie, rate limits, gelijktijdigheids- en budgetlimieten; toestemming vóór cloudverwerking"
+        ],
+        "caseStudy": {
+          "problem": "Blinde en slechtziende gebruikers hebben snelle, gesproken beschrijvingen van gedrukte tekst en hun omgeving nodig, via bediening die samenwerkt met een schermlezer. Zij hebben ook eerlijkheid nodig over wat een AI-systeem niet veilig kan vertellen.",
+          "users": "Blinde en slechtziende Android-gebruikers. De interface is beschikbaar in het Engels en Kiswahili.",
+          "built": [
+            "Flows voor Scène beschrijven, Tekst voorlezen en Vraag stellen, overal met Stop- en Herhaal-knoppen.",
+            "Tekst voorlezen werkt volledig offline met Google ML Kit, zodat gedrukte tekst zonder verbinding werkt.",
+            "TalkBack-semantiek, onderbreekbare spraaksynthese, spraakcommando's, maximaal contrastthema, Atkinson Hyperlegible-lettertype en ondersteuning voor 200% tekstschaal.",
+            "Een Cloudflare Worker die de gedeelde providersleutel beheert en autorisatie, rate limits, gelijktijdigheids- en budgetlimieten afdwingt.",
+            "Optionele eigen Groq-sleutel, veilig opgeslagen op het apparaat.",
+            "Expliciete toestemming voordat een foto naar de cloud wordt gestuurd, en een veiligheidsfilter op de gesproken uitvoer."
+          ],
+          "architecture": [
+            {
+              "step": "Vastleggen",
+              "detail": "Camerafoto op het apparaat; niets wordt geüpload zonder toestemming."
+            },
+            {
+              "step": "Op apparaat",
+              "detail": "Google ML Kit OCR voor Tekst voorlezen, volledig offline."
+            },
+            {
+              "step": "Cloud (opt-in)",
+              "detail": "Cloudflare Worker → Groq-visiemodel voor scènebeschrijving en vervolgvragen."
+            },
+            {
+              "step": "Veiligheid",
+              "detail": "Uitvoerbeleidsfilter verwijdert onveilig advies, zoals navigatie- of oversteekinstructies."
+            },
+            {
+              "step": "Spraak",
+              "detail": "Onderbreekbare tekst-naar-spraak ontworpen om samen te werken met TalkBack."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Niet te veel beloven",
+              "detail": "De app weigert navigatie- en oversteekadvies. Een visiemodel kan verkeer of afstand daarvoor niet betrouwbaar genoeg inschatten."
+            },
+            {
+              "title": "Een gedeelde API-sleutel in een mobiele app beschermen",
+              "detail": "De providersleutel staat in de Worker, niet in de APK. De Worker voegt autorisatie, rate limits en een uitgavenlimiet toe, en gebruikers kunnen ook hun eigen sleutel gebruiken."
+            },
+            {
+              "title": "Werken zonder internetverbinding",
+              "detail": "Tekstlezen gebruikt ML Kit op het apparaat, zodat de meest voorkomende taak offline blijft werken."
+            }
+          ],
+          "quality": [
+            "Toestemmingsvraag vóór cloudverwerking; veilige opslag voor eigen sleutels van gebruikers."
+          ],
+          "limitations": [
+            "Prototype: TalkBack-tests op fysieke apparaten en een formele contrastaudit staan nog open.",
+            "De ReadingAgent-samenvattingsstap is een stub en is uitgesteld.",
+            "Er is geen publieke APK uitgebracht; deze pagina beschrijft de engineering, geen store-vermelding.",
+            "Geen navigatiehulpmiddel."
+          ]
+        }
+      },
+      "movie-recommendation": {
+        "tagline": "Ongeziene filmbeoordelingen voorspellen op basis van circa 10 miljoen gebruikersbeoordelingen",
+        "summary": "Een hybride aanbevelingssysteem gebouwd voor een ExploreAI Academy-communitycompetitie op Kaggle, als optioneel eindproject van het ALX Data Science-programma. Het combineert 50-factor SVD met LightGBM op de volledige dataset en verbeterde de publieke leaderboard-RMSE van 1,21 naar 0,82 over acht inzendingen.",
+        "status": "Competitie-inzending",
+        "projectType": "Eindproject van programma (optioneel)",
+        "role": "Enige ML-engineer: data, features, modeltraining & evaluatie",
+        "event": "ALX Data Science · ExploreAI Academy-communitycompetitie op Kaggle",
+        "proofLabel": "Gedaald vanaf 1,21 · Kaggle publiek leaderboard, 8 inzendingen, ~10M beoordelingen",
+        "highlights": [
+          "Hybride model: 50-factor SVD collaborative filtering als invoer voor een LightGBM-regressor",
+          "Getraind op circa 10 miljoen beoordelingen zonder sampling; 156 gerapporteerde features",
+          "Publieke leaderboard-RMSE 1,21 → 0,82 over acht inzendingen"
+        ],
+        "caseStudy": {
+          "problem": "Voorspel de beoordeling die een gebruiker zou geven aan een film die hij nog niet heeft beoordeeld, op basis van zijn beoordelingsgeschiedenis en filmgegevens.",
+          "users": "Een cursuscompetitie beoordeeld op RMSE. Dezelfde aanpak is toepasbaar op aanbevelingssystemen in streaming- en e-commercecatalogi.",
+          "built": [
+            "Een 50-factor SVD-model dat latente gebruikers- en filmfactoren uit de beoordelingsmatrix haalt.",
+            "Een LightGBM-model dat SVD-uitvoer combineert met zelfontworpen features als hybride van collaboratieve en inhoudelijke signalen.",
+            "Een featureset van 156 features met collaboratieve signalen, inhoudelijke coderingen en temporele patronen.",
+            "Training op de volledige dataset van circa 10 miljoen beoordelingen zonder sampling.",
+            "Acht leaderboard-inzendingen, telkens getoetst tegen het vorige beste resultaat."
+          ],
+          "architecture": [
+            {
+              "step": "Data",
+              "detail": "Circa 10 miljoen gebruiker–filmbeoordelingen plus filmmetadata."
+            },
+            {
+              "step": "Collaborative filtering",
+              "detail": "50-factor SVD op de beoordelingsmatrix."
+            },
+            {
+              "step": "Features",
+              "detail": "SVD-uitvoer gecombineerd met collaboratieve, inhoudelijke en temporele features."
+            },
+            {
+              "step": "Model",
+              "detail": "LightGBM gradient-boosted regressor die de beoordeling voorspelt."
+            },
+            {
+              "step": "Evaluatie",
+              "detail": "RMSE, gecontroleerd via publieke leaderboard-inzendingen."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Werken op volledige schaal",
+              "detail": "De modellen zijn getraind op alle circa 10 miljoen beoordelingen in plaats van een steekproef."
+            },
+            {
+              "title": "Twee modelfamilies combineren",
+              "detail": "SVD-factoren dienen als invoer voor een gradient-boosted model, zodat het leert van zowel collaboratieve als inhoudelijke signalen."
+            }
+          ],
+          "results": [
+            {
+              "label": "RMSE (basislijn)",
+              "value": "1.21",
+              "source": "Kaggle publiek leaderboard"
+            },
+            {
+              "label": "RMSE (beste)",
+              "value": "0.82",
+              "source": "Kaggle publiek leaderboard, 8 inzendingen"
+            }
+          ],
+          "limitations": [
+            "De 0,82-score is een publieke leaderboard-score, geen definitief privé-resultaat of productiemetriek.",
+            "De bijdrage per featuregroep aan de eindscore is hier niet apart uitgesplitst."
+          ]
+        }
+      },
+      "profit-targeted-churn-retention": {
+        "tagline": "Churnvoorspelling met verwachte-winsttargeting voor een Amerikaanse telecomprovider (ROC-AUC 0,698, ~$49,5k/maand nettowinst per 100k klanten)",
+        "summary": "Een end-to-end toegepast ML-project voor een Amerikaanse mobiele provider: verkennende analyse, een getuned gradient-boosting churnmodel (LightGBM, XGBoost) en een kosten-batenlaag die bepaalt wie benaderd wordt. Gebouwd voor de eindopdracht van GCI World 2026 Winter (Matsuo-Iwasawa Lab, Universiteit van Tokio).",
+        "status": "Cursuseindopdracht (GCI World 2026)",
+        "projectType": "Academisch eindproject · toegepaste ML met beslissingsanalyse",
+        "role": "Enige ML-engineer: EDA, feature engineering, modellering, kalibratie, winstmodellering, gevoeligheidsanalyse",
+        "event": "Universiteit van Tokio Matsuo Lab · GCI World 2026",
+        "proofLabel": "vs basislijn 0,678 · 95% bootstrap-BI [0,691, 0,705] · ~100k records · 113 features",
+        "highlights": [
+          "~100.000 telecomklantrecords; 98 ruwe kolommen omgezet in 113 features",
+          "LightGBM en XGBoost (gelijkspel); 80/20 gestratificeerde hold-out + 5-fold CV met early-stopped tuning",
+          "ROC-AUC 0,698 (95% bootstrap-BI 0,691–0,705) vs basislijn 0,678; top 10% risicoscores bevat 1,6× meer churners",
+          "Levenscyclusbevinding: churnpieken rond het eerste jaar (63% churn, 12k klanten) en toestelleeftijd 300–420 dagen",
+          "Waarschijnlijkheidskalibratie (Platt scaling) + Bayes-herweging voor 2% werkelijke churn vs 50% trainingssteekproef",
+          "Kosten-batenkader (Verbraken et al. 2013): verwachte-winstregel per klant; winstgestuurde targeting",
+          "Gemodelleerd basisscenario: 16.639 contacten, nettowinst ~$49.526/maand per 100k klanten, ROI 74%",
+          "Gevoeligheidsanalyse over aanbodlekkage, acceptatiegraad, werkelijke churn en klantwaardehorizon",
+          "Pessimistisch scenario ~break-even; alternatieven: alleen risico ($27.256), levenscyclusregel (-$18.506), iedereen benaderen (-$153.622)",
+          "Voorgestelde gerandomiseerde pilot van 8 weken (50% aanbod / 50% controlegroep)",
+          "Uitgevoerde notebook + script + 15-dia's presentatie (PDF) met alle grafieken; reproduceerbaar via `analysis.py`"
+        ],
+        "caseStudy": {
+          "problem": "Een mobiele provider moet weten welke klanten dreigen te vertrekken, wanneer het risico het hoogst is en hoe een beperkt retentiebudget winstgevend kan worden ingezet. Alleen op churnkans selecteren benadert veel klanten die toch blijven of bij wie de aanbodkosten niet opwegen tegen de opbrengst.",
+          "users": "Retentiemarketing- en analyseteams bij telecomoperators; toepasbaar op elke abonnementsdienst met churn- en klantwaardedata.",
+          "built": [
+            "EDA: twee levenscycluskliffen (contractduur ~12 maanden, toestelleeftijd 300–420 dagen), heatmap en signaalscreening.",
+            "Feature engineering: 98 ruwe kolommen → 113 features voor verbruikstrends, storingspercentages, toestelleeftijd en ontbrekende demografie.",
+            "Modellen: logistische regressie, random forest, XGBoost, LightGBM en een blend met 80/20 hold-out en 5-fold CV.",
+            "Kalibratie: Platt scaling op hold-outkansen en Bayes-herweging naar 2% populatiechurn.",
+            "Winstlaag: verwachte winst per klant = P(churn|x) × reddingskans × klantwaarde − aanbodkosten × (1 − P(churn|x)) × lekkage.",
+            "Gevoeligheidsscenario's: pessimistisch, basis en optimistisch.",
+            "Reproduceerbare pijplijn: `analysis.py`, `make_nb.py` en `build_deck.py`."
+          ],
+          "architecture": [
+            {
+              "step": "EDA",
+              "detail": "Levenscycluskliffen, heatmaps en signaalscreening op ~100k records."
+            },
+            {
+              "step": "Features",
+              "detail": "113 ontworpen features uit 98 ruwe kolommen."
+            },
+            {
+              "step": "Modellering",
+              "detail": "Logistisch, RF, XGBoost, LightGBM, blend; 80/20 hold-out + 5-fold CV."
+            },
+            {
+              "step": "Kalibratie",
+              "detail": "Platt scaling op hold-out; Bayes-herweging naar 2% populatieprevalentie."
+            },
+            {
+              "step": "Winsttargeting",
+              "detail": "Verwachte-winstregel van Verbraken et al. (2013); drempel op verwachte winst > 0."
+            },
+            {
+              "step": "Gevoeligheid",
+              "detail": "Scenario's voor lekkage, acceptatie, churn en horizon."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Matige AUC (~0,70) typerend voor telecomgedragsdata",
+              "detail": "Het voorstel vertrouwt niet op een perfect model, maar benadert alleen klanten bij wie de verwachte winst duidelijk positief is."
+            },
+            {
+              "title": "Eerlijke omgang met overgesampelde trainingsdata",
+              "detail": "Trainingssteekproef had ~50% churners tegenover ~2% maandelijks in werkelijkheid. Kansen zijn gekalibreerd en via Bayes herwogen vóór elke financiële berekening."
+            },
+            {
+              "title": "Winst hangt af van aannames in het aanbod",
+              "detail": "Aanbodlekkage en reddingskans zijn aannames. Gevoeligheidsanalyse toont welke aannames het zwaarst wegen; een pilot meet ze in de praktijk."
+            }
+          ],
+          "quality": [
+            "Uitgevoerde Jupyter-notebook met alle uitvoer en grafieken bewaard.",
+            "Reproduceerbaar script (`analysis.py`) en notebookbouwer (`make_nb.py`).",
+            "95% bootstrap-betrouwbaarheidsinterval op hold-out AUC (0,691–0,705) en winstintervallen.",
+            "Presentatie (15 dia's, PDF) automatisch gegenereerd via `build_deck.py`."
+          ],
+          "results": [
+            {
+              "label": "Model",
+              "value": "LightGBM (getuned), gelijk met getuned XGBoost",
+              "source": "Hold-out evaluatie"
+            },
+            {
+              "label": "ROC-AUC",
+              "value": "0.698",
+              "source": "20k-klanten hold-out, 95% bootstrap-BI [0,691, 0,705]"
+            },
+            {
+              "label": "Basislijn",
+              "value": "0.678",
+              "source": "Standaard XGBoost op ruwe kolommen"
+            },
+            {
+              "label": "Lift (top 10%)",
+              "value": "1.6×",
+              "source": "Risicoscore-decielanalyse"
+            },
+            {
+              "label": "Churnklif (maand 12)",
+              "value": "63% (12.032 klanten)",
+              "source": "Analyse contractduur × toestelleeftijd"
+            },
+            {
+              "label": "Nettowinst (basisscenario)",
+              "value": "~$49.526/maand per 100k",
+              "source": "Gemodelleerde projectie onder gestelde aannames"
+            },
+            {
+              "label": "ROI (basisscenario)",
+              "value": "74%",
+              "source": "Gemodelleerde projectie onder gestelde aannames"
+            }
+          ],
+          "limitations": [
+            "De AUC van 0,698 is matig, typerend voor telecomgedragsdata. Winstgestuurde targeting benadert alleen klanten met duidelijk positieve verwachte winst.",
+            "Winstcijfers zijn gemodelleerde projecties onder gestelde aannames, geen gerealiseerde commerciële opbrengsten.",
+            "Patronen bij 10–12 maanden en 300 dagen kunnen contracteffecten weerspiegelen; correlatie is geen causaliteit.",
+            "Het 90%-winstinterval weerspiegelt alleen steekproefruis op de hold-out, niet onzekerheid in zakelijke aannames.",
+            "Volgende stap: gerandomiseerde pilot van 8 weken en daarna uplift-modellering.",
+            "Brondata (`Client.csv`, `Record.csv`) is eigendom van de cursus en niet opgenomen in de repository."
+          ]
+        }
+      },
+      "gpt2-rewriting": {
+        "tagline": "Experimenteel onderzoek naar feitenkennis in GPT-2 124M via gerichte bewerking van 1.536 parameters",
+        "summary": "Een onderzoeksproject uit het Stanford Probability for AI-programma over hoe taalmodellen feitenkennis opslaan en hoe gerichte aanpassingen aan interne parameters voorspellingen beïnvloeden. De koppeling van het Louvre van Parijs naar Rome gewijzigd door 1.536 van 124,4M parameters aan te passen in 120 stappen, met 99% doelwaarschijnlijkheid en 4/4 geslaagde hold-out tests.",
+        "status": "Onderzoeksexperiment (Stanford Probability for AI)",
+        "projectType": "Academisch onderzoeksexperiment",
+        "role": "Enige onderzoeker: opzet, implementatie en evaluatie",
+        "event": "Stanford Probability for AI (najaar 2026)",
+        "proofLabel": "99% doelwaarschijnlijkheid · 4/4 hold-out tests · 120 stappen (Stanford PAI-cursuswerk)",
+        "highlights": [
+          "GPT-2 124M (124,4 miljoen parameters) uit Hugging Face Transformers",
+          "Gerichte bewerking van 1.536 parameters (0,0012% van model) om feit te wijzigen: Louvre van Parijs → Rome",
+          "Gecontroleerde feitenexperimenten met hold-out evaluatie",
+          "Kleine trainingsstappen (120) om parameterefficiëntie te meten",
+          "Activatieanalyse om kennisrepresentatie en -wijziging te begrijpen",
+          "Ablatie-experimenten voor noodzaak en toereikendheid van bewerkte parameters",
+          "99% waarschijnlijkheid op nieuwe doelvoorspelling behaald; 4/4 hold-out tests geslaagd",
+          "Experimentele methodologie gedocumenteerd met oog op reproduceerbaarheid"
+        ],
+        "caseStudy": {
+          "problem": "Grote taalmodellen slaan enorme hoeveelheden feitenkennis op in hun parameters, maar het is onduidelijk hoe gelokaliseerd of verspreid die representaties zijn. Kan één specifiek feit worden aangepast door een minuscule fractie van de parameters te bewerken zonder algemene vaardigheden te verstoren?",
+          "users": "Onderzoekers in LLM-interpretabiliteit en modelbewerking; engineers die modelkennis efficiënt willen bijwerken.",
+          "built": [
+            "GPT-2 124M geladen en parameters gelokaliseerd die samenhangen met het doelfeit (locatie van het Louvre).",
+            "Gerichte bewerkingsprocedure ontworpen die 1.536 parameters aanpast over 120 gradiëntstappen.",
+            "Geëvalueerd op het doelfeit (Louvre → Rome) en hold-out feiten voor specificiteit en neveneffecten.",
+            "Activatieverschuivingen gemeten om representatieveranderingen te begrijpen.",
+            "Ablatie-experimenten uitgevoerd om noodzaak en toereikendheid te testen."
+          ],
+          "architecture": [
+            {
+              "step": "Model",
+              "detail": "GPT-2 124M (12 lagen, 768 hidden, 12 heads) uit Hugging Face Transformers."
+            },
+            {
+              "step": "Feitlokalisatie",
+              "detail": "Parametersubset geïdentificeerd via causal tracing en activatieanalyse."
+            },
+            {
+              "step": "Bewerking",
+              "detail": "Gradiëntoptimalisatie op 1.536 parameters gedurende 120 stappen met doeltoken \"Rome\"."
+            },
+            {
+              "step": "Evaluatie",
+              "detail": "Doelwaarschijnlijkheid, behoud van hold-out feiten, activatiedrift en ablatie."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Feitenkennis lokaliseren in een verspreide representatie",
+              "detail": "Feiten zitten niet in één neuron. Causal tracing en activation patching zijn gebruikt om een kandidaatsubset te vinden."
+            },
+            {
+              "title": "Catastrofaal vergeten voorkomen",
+              "detail": "De bewerking moet het doelfeit wijzigen met behoud van andere kennis. Hold-out tests en activatieanalyse maten nevenschade."
+            },
+            {
+              "title": "Onderscheid tussen memorisatie en generalisatie",
+              "detail": "Het experiment test parameterefficiëntie voor één specifiek feit, geen algemene schaalbare bewerkingsmethode."
+            }
+          ],
+          "quality": [
+            "Gecontroleerde experimentopzet met hold-out evaluatie (4/4 tests geslaagd).",
+            "Activatieanalyse biedt mechanistisch inzicht naast gedragsstatistieken.",
+            "Ablatie-experimenten testen noodzaak en toereikendheid van de bewerkte parameters."
+          ],
+          "results": [
+            {
+              "label": "Bewerkte parameters",
+              "value": "1.536 / 124,4M (0,0012%)",
+              "source": "Experimentlogboek"
+            },
+            {
+              "label": "Trainingsstappen",
+              "value": "120",
+              "source": "Experimentlogboek"
+            },
+            {
+              "label": "Doelwaarschijnlijkheid",
+              "value": "99% (Rome)",
+              "source": "Hold-out evaluatie"
+            },
+            {
+              "label": "Hold-out tests",
+              "value": "4/4 geslaagd",
+              "source": "Experimentlogboek"
+            }
+          ],
+          "limitations": [
+            "Experiment op één feit en één model (GPT-2 124M); resultaten generaliseren niet automatisch naar andere feiten of grotere modellen.",
+            "Geen algemene methode voor modelbewerking; specifiek voor deze opzet.",
+            "De 99% doelwaarschijnlijkheid meet de voorspelde kans van het token \"Rome\" op geteste prompts, geen algemene modelnauwkeurigheid.",
+            "Geen evaluatie van redeneren of tekstgeneratie buiten het doelfeit.",
+            "Het bewerkte model is niet gepubliceerd; dit is een onderzoeksexperiment, geen productietool.",
+            "Stanford Probability for AI is een programma, geen Stanford-graad. Dit was cursuswerk."
+          ]
+        }
+      },
+      "bank-marketing-calibration": {
+        "tagline": "Waarschijnlijkheidskalibratie op de UCI Bank Marketing-dataset (41.188 records) — kalibratiekloof verlaagd van 23,27 naar 18,26 procentpunt",
+        "summary": "Eindproject voor Stanford Probability for AI met de UCI Bank Marketing-dataset. Toegepast: logistische regressie, Naive Bayes en Bayesiaanse methoden met waarschijnlijkheidskalibratie, bootstrap-betrouwbaarheidsintervallen, vergrendelde testset-evaluatie en herkalibratie-experimenten.",
+        "status": "Cursuseindproject (Stanford Probability for AI)",
+        "projectType": "Academisch cursusproject (teamverband)",
+        "role": "Teamlid: modellering, kalibratie, evaluatie en statistische inferentie",
+        "event": "Stanford Probability for AI (okt–nov 2026)",
+        "proofLabel": "UCI Bank Marketing (41.188 records) · vergrendelde testset · bootstrap-BI (Stanford PAI-cursuswerk)",
+        "highlights": [
+          "UCI Bank Marketing-dataset: 41.188 records, 20 invoerfeatures, binaire classificatie (termijndeposito)",
+          "Logistische regressie als hoofdmodel; Naive Bayes en Bayesiaanse benaderingen ter vergelijking",
+          "Waarschijnlijkheidskalibratie: Platt scaling en isotone regressie",
+          "Statistische inferentie met bootstrap-betrouwbaarheidsintervallen op kalibratiestatistieken",
+          "Evaluatie op vergrendelde testset om datalekken te voorkomen",
+          "Herkalibratie-experimenten die prestaties vóór en na kalibratie vergelijken",
+          "Oorspronkelijke kalibratiekloof: 23,27 procentpunt",
+          "Herkalibreerde kloof: 18,26 procentpunt onder dezelfde metriek en evaluatiecontext",
+          "Eigen bijdrage onderscheiden van gezamenlijke teamresultaten"
+        ],
+        "caseStudy": {
+          "problem": "Voorspellende modellen voor marketingcampagnes leveren vaak slecht gekalibreerde kansen op: een voorspelde kans van 80% komt mogelijk niet overeen met 80% in de praktijk, wat kostengevoelige beslissingen ondermijnt.",
+          "users": "Marketinganalyseteams, data scientists die scoremodellen bouwen en onderzoekers in waarschijnlijkheidskalibratie.",
+          "built": [
+            "Datavoorbereiding en verkennende analyse van de UCI Bank Marketing-dataset (41.188 records, 20 features).",
+            "Basislijn met logistische regressie, feature engineering en regularisatie.",
+            "Naive Bayes en Bayesiaanse logistische regressie ter vergelijking.",
+            "Kalibratie met Platt scaling en isotone regressie op een aparte validatieset.",
+            "Kalibratie-evaluatie met betrouwbaarheidsdiagrammen, ECE, MCE en de projectspecifieke kalibratiekloof.",
+            "Bootstrap-betrouwbaarheidsintervallen voor kalibratiestatistieken.",
+            "Vergrendelde testset: testset is slechts éénmaal gebruikt voor de eindevaluatie."
+          ],
+          "architecture": [
+            {
+              "step": "Data",
+              "detail": "UCI Bank Marketing-dataset; train/validatie/test-splits met vergrendelde testset."
+            },
+            {
+              "step": "Modellen",
+              "detail": "Logistische regressie (primair), Naive Bayes en Bayesiaanse logistische regressie."
+            },
+            {
+              "step": "Kalibratie",
+              "detail": "Platt scaling (sigmoïde) en isotone regressie gefit op validatieset."
+            },
+            {
+              "step": "Evaluatie",
+              "detail": "Betrouwbaarheidsdiagrammen, ECE, MCE, kalibratiekloof; bootstrap-BI's."
+            },
+            {
+              "step": "Herkalibratie",
+              "detail": "Iteratieve vergelijking van kalibratiemethoden; eindmodel geëvalueerd op vergrendelde testset."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Discipline rond vergrendelde testset",
+              "detail": "De testset is alleen geraadpleegd voor de definitieve evaluatie; alle modelselectie en kalibratiekeuzes vonden plaats op de validatieset."
+            },
+            {
+              "title": "Eigen bijdrage onderscheiden in een teamproject",
+              "detail": "Mijn individuele werk richtte zich op modellering, kalibratie-implementatie, bootstrap-BI's en evaluatiemethodologie."
+            },
+            {
+              "title": "Definitie en context van de metriek",
+              "detail": "De \"kalibratiekloof\"-metriek (23,27 pp → 18,26 pp) is projectspecifiek en vastgelegd in de projectartefacten."
+            }
+          ],
+          "quality": [
+            "Evaluatie op vergrendelde testset voorkomt optimistische vertekening.",
+            "Bootstrap-betrouwbaarheidsintervallen kwantificeren de onzekerheid.",
+            "Meerdere kalibratiemethoden vergeleken onder identiek protocol.",
+            "Teambijdragen en individueel werk duidelijk gedocumenteerd."
+          ],
+          "results": [
+            {
+              "label": "Dataset",
+              "value": "41.188 records, 20 features",
+              "source": "UCI Bank Marketing-dataset"
+            },
+            {
+              "label": "Oorspronkelijke kalibratiekloof",
+              "value": "23,27 pp",
+              "source": "Projectmetriek op vergrendelde testset"
+            },
+            {
+              "label": "Herkalibreerde kloof",
+              "value": "18,26 pp",
+              "source": "Projectmetriek op vergrendelde testset"
+            },
+            {
+              "label": "Geëvalueerde modellen",
+              "value": "Logistische regressie, Naive Bayes, Bayesiaanse LR",
+              "source": "Projectartefacten"
+            },
+            {
+              "label": "Kalibratiemethoden",
+              "value": "Platt scaling, isotone regressie",
+              "source": "Projectartefacten"
+            }
+          ],
+          "limitations": [
+            "Stanford Probability for AI is een cursusprogramma, geen Stanford-graad. Dit was cursuswerk.",
+            "De kalibratiekloof is een projectspecifieke ECE-variant.",
+            "Resultaten zijn afkomstig van een eindproject op een standaard UCI-benchmark, geen productiedataset.",
+            "Sommige onderdelen zijn inherent gezamenlijk tot stand gekomen.",
+            "Indien onderzoeksartefacten niet toegankelijk zijn, wordt ontbrekend bewijs expliciet vermeld."
+          ]
+        }
+      },
+      "sauti-mtaani-nairobi": {
+        "tagline": "Privacybewuste burgerparticipatie en wijkpeilingen",
+        "summary": "Een tweetalig (Engels en Kiswahili) platform voor burgerfeedback. De Nairobi-implementatie laat inwoners vrijwillig deelnemen aan korte wijkpeilingen en biedt moderatoren geaggregeerde, privacybeschermde resultaten. AI-suggesties vereisen menselijke goedkeuring.",
+        "status": "Live webapp",
+        "projectType": "Burgerplatform",
+        "role": "Full-stack & AI-engineer",
+        "proofLabel": "Medewerkers keuren elke AI-suggestie goed · PII lokaal gewist vóór elke AI-aanroep",
+        "highlights": [
+          "Wijkpeilingen met voorafgaande toestemming in Engels en Kiswahili, met uitsluitend geaggregeerde dashboards",
+          "Onderdrukkingsdrempels, digest-gebaseerde antimisbruikcontrole en lokale PII-opschoning vóór elke AI-aanroep",
+          "Menselijk toezicht: AI-thema- en moderatiesuggesties vereisen goedkeuring van medewerkers"
+        ],
+        "caseStudy": {
+          "problem": "Inwoners hebben een gestructureerde, privacyvriendelijke manier nodig om te delen wat er speelt in hun wijk. Moderatoren hebben geaggregeerd inzicht nodig zonder individuele persoonsgegevens te verwerken.",
+          "users": "Inwoners van Nairobi in het Engels of Kiswahili en geautoriseerde platformmoderatoren.",
+          "built": [
+            "Toestemmings- en privacyverklaringen, gevolgd door een korte registratie (wijk, leeftijdsgroep, geslacht) en een peiling van 2–4 vragen.",
+            "Privacyveilige live resultaten voor inwoners en geaggregeerde dashboards voor medewerkers.",
+            "Onderdrukkingsdrempels zodat kleine groepen nooit herleidbaar worden getoond.",
+            "Digest-gebaseerde antimisbruikcontrole om dubbele inzendingen te beperken zonder ruwe identificatoren op te slaan.",
+            "Een bewoners-FAQ gebaseerd op gepubliceerde feiten.",
+            "Optionele Groq-ondersteuning met lokale PII-opschoning voordat tekst de server verlaat.",
+            "Adviserende thema- en moderatiesuggesties: AI labelt nooit zelfstandig inzendingen of wijzigt openbare inhoud."
+          ],
+          "architecture": [
+            {
+              "step": "Bewonersapp",
+              "detail": "Engelse/Kiswahili-interface; toestemming, registratie en korte peilingen."
+            },
+            {
+              "step": "Server",
+              "detail": "Validatie, antimisbruik-digests, quota's en rate limits."
+            },
+            {
+              "step": "Data",
+              "detail": "Supabase PostgreSQL met Row Level Security."
+            },
+            {
+              "step": "Rapportage",
+              "detail": "Totalen met onderdrukkingsdrempels; medewerkers zien nooit individuele antwoorden."
+            },
+            {
+              "step": "AI-assistentie",
+              "detail": "PII lokaal gewist → Groq → suggestiewachtrij → goedkeuring door medewerkers."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Mensen aan het roer houden",
+              "detail": "AI doet suggesties, geen beslissingen. Geautoriseerde medewerkers keuren elke tag of moderatieactie goed."
+            },
+            {
+              "title": "Privacy in kleine wijken",
+              "detail": "Onderdrukkingsdrempels verbergen uitsplitsingen die te klein zijn om veilig te publiceren."
+            },
+            {
+              "title": "Misbruik voorkomen zonder mensen te volgen",
+              "detail": "Digest-controles beperken herhaalde inzendingen zonder ruwe persoonsgegevens te bewaren."
+            }
+          ],
+          "quality": [
+            "CI-controles voor typechecking, linting, Vitest-tests en een productiebuild (project-README).",
+            "Supabase Row Level Security; lokale PII-opschoning; quota's en rate limits op AI-functies."
+          ],
+          "limitations": [
+            "Resultaten komen van een zelfgekozen groep inwoners en vormen geen wetenschappelijke steekproef.",
+            "Deelname heeft geen invloed op toekenning van beurzen, programma's of andere diensten.",
+            "AI-suggesties zijn adviserend en worden pas actief na beoordeling door medewerkers."
+          ]
+        }
+      },
+      "tutalearn": {
+        "tagline": "AI-ondersteund leren voor het Keniaanse Competency-Based Curriculum (CBC)",
+        "summary": "Een mobile-first leerplatform voor het Keniaanse CBC: leerstof per leerjaar, quizzen en examens, voortgangsregistratie en rapportkaarten, met een AI-tutor die het leerjaar en vak van de leerling kent. WhatsApp- en M-Pesa-functies volgen binnenkort.",
+        "status": "Live webapp · in actieve ontwikkeling",
+        "projectType": "Zelfstandig product",
+        "role": "Full-stack & AI-engineer",
+        "proofLabel": "Publieke leercatalogus · quizzen, periode-toetsen en AI-tutor",
+        "highlights": [
+          "Leerstof, quizzen en examens per leerjaar, met voortgangsregistratie, rapportkaarten en ouderweergave",
+          "AI-begeleiding afgestemd op leerjaar en vak",
+          "Contentpijplijn met validatie en conceptbeoordeling vóór publicatie; geautomatiseerde tests en CI/CD"
+        ],
+        "caseStudy": {
+          "problem": "Leerlingen en ouders die het Keniaanse CBC volgen hebben leerplan-specifieke oefenstof en duidelijke voortgangsrapportage nodig. Algemene AI-tutoren weten niet aan welk leerjaar of vak een leerling werkt.",
+          "users": "CBC-leerlingen en hun ouders of voogden.",
+          "built": [
+            "Lessen per leerjaar, onderwerpquizzen en periodetoetsen in de publieke leercatalogus.",
+            "Voortgangsregistratie, rapportkaarten en ouderweergaven.",
+            "AI-tutoring die het leerjaar en vak van de leerling als context gebruikt.",
+            "Een curriculum-operatiepijplijn: gegenereerde lesstof wordt gevalideerd, als concept bewaard en pas na review gepubliceerd.",
+            "Supabase Auth met PostgreSQL en Row Level Security voor leerlinggegevens.",
+            "Integratiearchitectuur voor WhatsApp en Safaricom Daraja (M-Pesa), ter voorbereiding op de lancering."
+          ],
+          "architecture": [
+            {
+              "step": "Contentpijplijn",
+              "detail": "Genereren → valideren → concept → beoordelen → publiceren."
+            },
+            {
+              "step": "Data",
+              "detail": "Supabase Auth en PostgreSQL met Row Level Security."
+            },
+            {
+              "step": "Leerapp",
+              "detail": "Next.js-webapp voor lessen, toetsen en voortgang."
+            },
+            {
+              "step": "Tutor",
+              "detail": "LLM-tutoring met context van leerjaar en vak."
+            },
+            {
+              "step": "Rapportage",
+              "detail": "Rapportkaarten en ouderweergaven op basis van voortgangsdata."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Kwaliteitscontrole op gegenereerde lesstof",
+              "detail": "Gegenereerde lessen doorlopen validatie en blijven in conceptstatus tot ze zijn beoordeeld en gepubliceerd."
+            },
+            {
+              "title": "Contextbewuste tutoring",
+              "detail": "De tutor is afgebakend tot het leerjaar en vak van de leerling, zodat antwoorden aansluiten bij de lesstof."
+            }
+          ],
+          "quality": [
+            "Geautomatiseerde tests en een CI/CD-pijplijn zijn ingericht (bevestigd door de eigenaar).",
+            "Row Level Security op leerlinggegevens."
+          ],
+          "limitations": [
+            "WhatsApp- en M-Pesa (Daraja)-functies komen binnenkort en zijn nog niet live.",
+            "In actieve ontwikkeling; offline gebruik is beperkt."
+          ]
+        }
+      },
+      "luminae": {
+        "tagline": "Analyse van wetenschappelijke artikelen met vijf agents op Mistral-modellen",
+        "summary": "Een inzending voor de Mistral Worldwide Hackathon die een onderzoeksartikel leest met Mistral OCR en vijf gespecialiseerde agents draait: methodologiekritiek, datasetaudit, experimentvoorstellen, subsidie-opzet en een synthese.",
+        "status": "Live webapp",
+        "projectType": "Hackathon-inzending",
+        "role": "Full-stack & AI-engineer",
+        "event": "Mistral Worldwide Hackathon",
+        "proofLabel": "≈ $0,05 per artikel (README-schatting) · budgetmiddleware beperkt uitgaven",
+        "highlights": [
+          "Vijf agents: Methodology Critic, Dataset Auditor, Experiment Designer, Synthesis Agent, Grant Generator",
+          "Mistral OCR en figuurbegrip voor verwerking van meerdere documentformaten",
+          "Gestructureerde uitvoer, Redis-caching en budgetmiddleware om API-kosten te beperken"
+        ],
+        "caseStudy": {
+          "problem": "Het beoordelen van methodologie, data en mogelijke vervolgexperimenten van een artikel kost veel experttijd. Studenten en kleine onderzoeksteams profiteren van een gestructureerde eerste screening.",
+          "users": "Onderzoekers, studenten en kleine onderzoeksteams.",
+          "built": [
+            "Documentinname met Mistral OCR, inclusief figuren.",
+            "Vijf gespecialiseerde agents over het verwerkte document: Methodology Critic, Dataset Auditor, Experiment Designer, Grant Generator en Synthesis Agent.",
+            "Gestructureerde modeluitvoer voor voorspelbare, betrouwbare weergave.",
+            "FastAPI-backend, Next.js-frontend, Supabase PostgreSQL en Redis (Upstash)-caching.",
+            "Budgetmiddleware die API-gebruik bijhoudt en begrenst."
+          ],
+          "architecture": [
+            {
+              "step": "Inname",
+              "detail": "Upload → Mistral OCR en figuurbegrip."
+            },
+            {
+              "step": "Analyse",
+              "detail": "Vier specialistische agents draaien over het verwerkte document."
+            },
+            {
+              "step": "Synthese",
+              "detail": "Synthesis Agent combineert de specialistische uitkomsten."
+            },
+            {
+              "step": "Beheersing",
+              "detail": "Gestructureerde uitvoer, Redis-caching en budgetmiddleware."
+            },
+            {
+              "step": "Opslag & weergave",
+              "detail": "Supabase PostgreSQL; Next.js-interface."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Meerdere agents orkestreren",
+              "detail": "Specialistische agents werken parallel en een synthesestap bundelt hun bevindingen in één rapport."
+            },
+            {
+              "title": "Voorspelbare uitvoer",
+              "detail": "Gestructureerde uitvoer houdt elk agentresultaat in een vast schema voor de interface."
+            },
+            {
+              "title": "Binnen het hackathonbudget blijven",
+              "detail": "Caching voorkomt herhaalde analyse van hetzelfde artikel en budgetmiddleware begrenst de uitgaven."
+            }
+          ],
+          "results": [
+            {
+              "label": "Geschatte kosten",
+              "value": "≈ $0,05 per artikel binnen een hackathonbudget van $15",
+              "source": "README-schatting, niet onafhankelijk gemeten"
+            }
+          ],
+          "limitations": [
+            "Uitvoer is AI-gegenereerde beslissingsondersteuning, geen geverifieerde onderzoeksconclusie.",
+            "Hackathon-inzending; geen prijs of rangschikking geclaimd."
+          ]
+        }
+      },
+      "autoresearcher": {
+        "tagline": "Workflow met zeven agents die een prompt omzet in een onderzoeksrapport met bronvermelding",
+        "summary": "Eindproject voor Google's 5-Day AI Agents-cursus: een hiërarchisch systeem met zeven agents, gebouwd met de Vertex AI Agent Development Kit en Gemini. Het doorzoekt het web met Tavily en compileert een rapport met bronvermelding naar PDF via Pandoc en LaTeX.",
+        "status": "Cursuseindproject",
+        "projectType": "Cursuseindproject",
+        "role": "Full-stack & AI-engineer",
+        "event": "Google 5-Day AI Agents-cursus",
+        "proofLabel": "Prompt → PDF in <10 min · 50+ bronnen · rijk aan citaties (README)",
+        "highlights": [
+          "Hiërarchie van zeven agents: Supervisor, Researcher, FactChecker, Visualizer, Writer, Formatter, Compiler",
+          "Vertex AI ADK voor Python met Gemini 2.5 Pro/Flash; gedeelde MEMORY-status in notebook",
+          "Tavily voor webonderzoek; Matplotlib voor grafieken; Pandoc + LaTeX voor PDF-compilatie",
+          "Fact-checking agent controleert beweringen en statistieken",
+          "Gestructureerd academisch schrijven van samenvatting tot conclusie met bronnen",
+          "Kaggle/Colab-runtime met platformgeheimen voor API-sleutels"
+        ],
+        "caseStudy": {
+          "problem": "Het opstellen van een goed onderbouwd onderzoeksrapport vanuit één enkele vraag vereist veel handmatige stappen.",
+          "users": "Cursusproject; toepasbaar voor iedereen die een eerste literatuur- of marktverkenning nodig heeft.",
+          "built": [
+            "Een hiërarchie van zeven agents gebouwd met de Vertex AI Agent Development Kit.",
+            "Gemini 2.5 Pro en Flash voor planning en schrijven; Tavily voor webonderzoek.",
+            "Pandoc en LaTeX om een PDF met citaties te compileren.",
+            "Gedeelde MEMORY-dictionary voor gecoördineerd, stateful agentwerk.",
+            "Visualizer-agent genereert Matplotlib-grafieken.",
+            "Formatter bouwt Markdown met inhoudsopgave en referenties; Compiler zet om naar PDF."
+          ],
+          "architecture": [
+            {
+              "step": "Supervisor",
+              "detail": "Gemini 2.5 Pro; beheert workflow en JSON-taakroutering."
+            },
+            {
+              "step": "Researcher",
+              "detail": "Gemini 2.5 Flash + Tavily; verzamelt actuele webbronnen."
+            },
+            {
+              "step": "FactChecker",
+              "detail": "Gemini 2.5 Pro + Tavily; controleert beweringen en cijfers."
+            },
+            {
+              "step": "Visualizer",
+              "detail": "Gemini 2.5 Flash + Python REPL; genereert Matplotlib-grafieken."
+            },
+            {
+              "step": "Writer",
+              "detail": "Gemini 2.5 Pro; schrijft academische secties."
+            },
+            {
+              "step": "Formatter",
+              "detail": "Gemini 2.5 Flash; bouwt Markdown met inhoudsopgave en referenties."
+            },
+            {
+              "step": "Compiler",
+              "detail": "Pandoc + LaTeX; converteert Markdown → PDF."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Zeven agents coördineren met gedeelde status",
+              "detail": "Alle agents delen een MEMORY-dictionary in het notebook voor gecoördineerde uitvoering."
+            },
+            {
+              "title": "Bronnauwkeurigheid borgen en hallucinaties voorkomen",
+              "detail": "Een aparte FactChecker-agent controleert claims via Tavily; de Supervisor dwingt gestructureerde uitvoer af."
+            },
+            {
+              "title": "End-to-end PDF-generatie in een notebookomgeving",
+              "detail": "Pandoc + LaTeX-compilatie vanuit Markdown met afhankelijkheden beheerd in Kaggle/Colab."
+            }
+          ],
+          "quality": [
+            "Draait op Kaggle en Colab met platformgeheimen (geen sleutels in de code).",
+            "Repository bevat SECURITY.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md en SECRET_HANDLING.md.",
+            "Architectuurdiagram opgenomen in de repository."
+          ],
+          "limitations": [
+            "Cursuseindproject, geen klant- of productiewerk.",
+            "Door AI gegenereerde beweringen en citaties moeten onafhankelijk worden geverifieerd.",
+            "Afhankelijk van externe API's (Gemini, Tavily) en runtimeomgeving (Kaggle/Colab)."
+          ]
+        }
+      },
+      "postshifterpro": {
+        "tagline": "Zet een link of artikel om in kant-en-klare socialmedia- en nieuwsbriefconcepten",
+        "summary": "Plak een URL of artikel en ontvang vier platformspecifieke concepten: een X-thread, een LinkedIn-post, een nieuwsbriefsectie en een Instagram-bijschrift, gegenereerd met Llama-modellen op Groq.",
+        "status": "Live webapp",
+        "projectType": "Zelfstandig project",
+        "role": "Full-stack & AI-engineer",
+        "highlights": [
+          "Inhoudsextractie met Cheerio",
+          "Vier platformvarianten met kopiëren in één klik"
+        ],
+        "caseStudy": {
+          "problem": "Eén tekst handmatig aanpassen voor verschillende sociale platforms is repetitief werk.",
+          "users": "Schrijvers, marketeers en kleine teams die op meerdere platforms publiceren.",
+          "built": [
+            "URL- en artikelinname met Cheerio.",
+            "Generatie van vier platformspecifieke varianten met Llama via Groq.",
+            "Kopiëren met één klik en directe feedback in de interface."
+          ],
+          "limitations": [
+            "Gegenereerde concepten moeten vóór publicatie worden nagelezen."
+          ]
+        }
+      },
+      "live-interviewer": {
+        "tagline": "Genereert scenariogerichte sollicitatievragen voor elke functie",
+        "summary": "Een Next.js-app die contextrijke, scenariogestuurde sollicitatievragen genereert voor een opgegeven functie. Ondersteunt meerdere modelproviders, herstelt van API-fouten en is installeerbaar als PWA.",
+        "status": "Live webapp",
+        "projectType": "Zelfstandig project",
+        "role": "Full-stack & AI-engineer",
+        "highlights": [
+          "Ondersteuning voor meerdere modellen (Mistral en Groq)",
+          "Herstel bij API-fouten; installeerbare PWA"
+        ],
+        "caseStudy": {
+          "problem": "Sollicitatievoorbereiding leunt vaak op algemene vragenlijsten die niet aansluiten bij de specifieke functie.",
+          "users": "Sollicitanten en interviewers die functiespecifieke vragen voorbereiden.",
+          "built": [
+            "Functiespecifieke, scenariogestuurde vraaggeneratie.",
+            "Ondersteuning voor meerdere modelproviders met foutherstel.",
+            "Installeerbare PWA."
+          ],
+          "limitations": [
+            "Gegenereerde vragen zijn een startpunt en moeten worden beoordeeld."
+          ]
+        }
+      },
+      "serenity-ai": {
+        "tagline": "AI-welzijnsmetgezel voor reflectie en stemmingsregistratie",
+        "summary": "Een welzijnsmetgezel die ondersteunende gesprekken, stemmingsregistratie en dagboekinzichten biedt via agent-gebaseerde workflows geschreven in JacLang met Groq-modellen.",
+        "status": "Live webapp",
+        "projectType": "Zelfstandig project",
+        "role": "Full-stack & AI-engineer",
+        "highlights": [
+          "Agent-gebaseerd gesprek, stemmingsregistratie en dagboekinzichten"
+        ],
+        "caseStudy": {
+          "problem": "Mensen zoeken laagdrempelige manieren om tussen andere vormen van ondersteuning door te reflecteren op hun stemming en welzijn.",
+          "users": "Volwassenen die een reflectieve dagboek- en stemmingsmetgezel zoeken.",
+          "built": [
+            "Ondersteunende gesprekken aangedreven door Groq-modellen.",
+            "Stemmingsregistratie, dagboekinzichten en patroonanalyse.",
+            "Agentlogica geschreven in JacLang."
+          ],
+          "limitations": [
+            "Een welzijnshulpmiddel, geen vervanging voor professionele geestelijke gezondheidszorg."
+          ]
+        }
+      },
+      "codebase-genius": {
+        "tagline": "Genereert documentatie vanuit een GitHub-repository",
+        "summary": "Analyseert een GitHub-codebase met LLM's om conceptdocumentatie op te stellen en visualiseert de codestructuur als een graaf.",
+        "status": "Live demo",
+        "projectType": "Zelfstandig project",
+        "role": "Full-stack & AI-engineer",
+        "liveNote": "Gehost op Streamlit Community Cloud; de app kan even tijd nodig hebben om op te starten.",
+        "highlights": [
+          "Door LLM gegenereerde documentatie op basis van repository-analyse",
+          "Graafweergave van de codestructuur met NetworkX"
+        ],
+        "caseStudy": {
+          "problem": "Documentatie voor onbekende codebases ontbreekt vaak of is verouderd.",
+          "users": "Ontwikkelaars die zich inwerken in een nieuwe repository.",
+          "built": [
+            "Repository-analyse en conceptdocumentatie met de Gemini API.",
+            "Graafvisualisatie van de codestructuur met NetworkX.",
+            "Streamlit-interface ondersteund door FastAPI."
+          ],
+          "limitations": [
+            "Gegenereerde documentatie is een concept en moet aan de hand van de code worden gecontroleerd."
+          ]
+        }
+      },
+      "kazi-connect": {
+        "tagline": "AI-ondersteunde vacaturematching voor werkzoekenden",
+        "summary": "Een banenmarktplaats die AI gebruikt om werkzoekenden te koppelen aan passende kansen, met cv-analyse, vaardigheidsbeoordeling, sollicitatiebeheer en persoonlijke aanbevelingen.",
+        "status": "Live webapp",
+        "projectType": "Zelfstandig project",
+        "role": "Full-stack & AI-engineer",
+        "highlights": [
+          "Cv-analyse en persoonlijke vacature-aanbevelingen",
+          "Sollicitatiebeheer; installeerbare PWA"
+        ],
+        "caseStudy": {
+          "problem": "Werkzoekenden besteden veel tijd aan het vinden van functies die echt bij hun vaardigheden passen.",
+          "users": "Werkzoekenden in Kenia.",
+          "built": [
+            "AI-ondersteunde matching tussen kandidaatprofielen en vacatures.",
+            "Cv-analyse, vaardigheidsbeoordeling en sollicitatiebeheer.",
+            "Next.js PWA met een Firebase-backend."
+          ],
+          "limitations": [
+            "Matchsuggesties zijn aanbevelingen, geen aannamebeslissingen."
+          ]
+        }
+      },
+      "urbanspark-ai": {
+        "tagline": "Creatieve assistent voor jonge Keniaanse ondernemers, in Sheng-Engels",
+        "summary": "Een Flutter-appconcept voor Keniaanse ondernemers van circa 15–25 jaar. Het zet een foto en een Sheng-Engelse prompt om in logo-ideeën, socialmediaberichten, marketingteksten, bedrijfssuggesties en vervolgstappen.",
+        "status": "In ontwikkeling",
+        "projectType": "Zelfstandig project",
+        "role": "Full-stack & AI-engineer",
+        "highlights": [
+          "Afbeelding plus Sheng-Engelse prompts voor cultureel relevante uitvoer",
+          "Offline caching met Hive; Supabase-backend"
+        ],
+        "caseStudy": {
+          "problem": "Jonge ondernemers missen vaak het budget voor branding en marketinghulp, en de meeste AI-tools begrijpen geen Sheng.",
+          "users": "Keniaanse ondernemers van circa 15–25 jaar.",
+          "built": [
+            "Flutter-app met Riverpod-statusbeheer.",
+            "Multimodale prompts (afbeelding plus Sheng-Engelse tekst) voor logoconcepten, social content, marketingteksten en actiestappen.",
+            "Hive offline caching en een Supabase-backend."
+          ],
+          "limitations": [
+            "In ontwikkeling en nog niet publiekelijk uitgebracht."
+          ]
+        }
+      }
+    }
   },
   "education": {
     "title": "Opleiding",
@@ -37,7 +1183,11 @@
     "period": "{{start}} · Verwachte afronding {{expected}}",
     "completedOn": "Afgerond in {{date}}",
     "snapshot": "Studiegegevens per {{date}}. GPA {{gpa}}/{{scale}} en {{creditsEarned}} van de {{creditsRequired}} studiepunten behaald.",
-    "distinction": "Afgestudeerd met onderscheiding · gemiddeld {{average}}%"
+    "distinction": "Afgestudeerd met onderscheiding · gemiddeld {{average}}%",
+    "titles": {
+      "uopeople": "B.Sc. Informatica (Computer Science)",
+      "mua": "Diploma ICT (Informatie- en Communicatietechnologie)"
+    }
   },
   "badges": {
     "title": "Certificeringen en trainingen",
@@ -83,7 +1233,8 @@
     "caseStudy": "Casestudy",
     "privacy": "Laadt de YouTube-speler (youtube-nocookie.com).",
     "iframeTitle": "YouTube-playlist met projectdemo's",
-    "openOnYoutube": "Playlist openen op YouTube"
+    "openOnYoutube": "Playlist openen op YouTube",
+    "playlistTitle": "Mijn projecten in actie"
   },
   "writing": {
     "title": "Artikelen en demo's",
@@ -206,7 +1357,9 @@
     "ctaProjects": "Bekijk projecten",
     "ctaGithub": "Bekijk GitHub",
     "ctaDownloadCv": "CV downloaden",
-    "ctaContact": "Neem contact op"
+    "ctaContact": "Neem contact op",
+    "location": "Kenia",
+    "headline": "Software- & AI-engineer | Agentic AI & MCP | Toegepaste Machine Learning | Cloud & Automatisering"
   },
   "about": {
     "title": "Over mij",
@@ -280,6 +1433,9 @@
         "Evenementen gefilmd, gemonteerd en live uitgezonden.",
         "Communicatie met belanghebbenden en digitale mediaoperaties ondersteund."
       ]
+    },
+    "locations": {
+      "pap": "Midrand, Zuid-Afrika"
     }
   },
   "expertise": {
@@ -319,7 +1475,8 @@
     "errorEmail": "Vul je e-mailadres in."
   },
   "footer": {
-    "social": "Sociale profielen"
+    "social": "Sociale profielen",
+    "roleTitle": "Software- & AI-engineer"
   },
   "notFound": {
     "title": "Pagina niet gevonden",

@@ -16,7 +16,7 @@ const Education: FC = () => {
           {EDUCATION.map((record) => (
             <li className="education-card" key={record.id} data-education-id={record.id}>
               <span className="status-chip">{t(`education.${record.status}`)}</span>
-              <h3>{record.title}</h3>
+              <h3>{t(`education.titles.${record.id}`, { defaultValue: record.title })}</h3>
               <p className="education-card__institution">{record.institution}</p>
               {record.started && record.expected && (
                 <p className="education-card__date">{t('education.period', {

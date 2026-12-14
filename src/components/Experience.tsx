@@ -29,7 +29,7 @@ const Experience: FC = () => {
                   <h3 className="timeline__title">{i18n.language === 'en' ? entry.title : t(`experience.titles.${id}`)}</h3>
                   <p className="timeline__meta">
                     {entry.organisation}
-                    {entry.location && <> · {entry.location}</>}
+                    {entry.location && <> · {t(`experience.locations.${id}`, { defaultValue: entry.location })}</>}
                   </p>
                   <ul className="timeline__highlights">
                     {highlights.map((text) => <li key={text}>{text}</li>)}

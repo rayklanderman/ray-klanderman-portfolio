@@ -38,6 +38,9 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   const toggleTheme = useCallback(() => {
     const next: Theme = readDomTheme() === 'light' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', next);
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', next === 'dark' ? '#10231C' : '#fcfaf5');
     try {
       localStorage.setItem(THEME_STORAGE_KEY, next);
     } catch {

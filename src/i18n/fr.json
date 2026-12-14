@@ -28,7 +28,1153 @@
     "sourcePublic": "Dépôt public",
     "sourceNotListed": "Non indiqué",
     "techLabel": "Technologies",
-    "keyResult": "Résultat clé"
+    "keyResult": "Résultat clé",
+    "categories": {
+      "ai": "IA appliquée & Agents",
+      "ml": "Machine Learning & Données",
+      "web": "Web & SaaS",
+      "mobile": "Mobile & Accessibilité",
+      "civic": "Impact civique & social"
+    },
+    "items": {
+      "devray-datalab-mcp": {
+        "tagline": "Serveur MCP local-first pour l'analyse de jeux de données, le prétraitement et l'entraînement de modèles ML",
+        "summary": "Un serveur Model Context Protocol (MCP) publié, local-first, qui permet aux assistants IA compatibles MCP d'exécuter des workflows d'analyse de données et de machine learning entièrement sur la machine de l'utilisateur. Distribué comme paquet Python sur PyPI et enregistré dans le MCP Registry. Prend en charge 27 outils MCP couvrant l'inspection des données, l'analyse de qualité, le prétraitement, les tâches d'entraînement asynchrones, l'AutoML avec optimisation d'hyperparamètres, la validation croisée sans fuite, l'évaluation sur jeu de test protégé, la comparaison de modèles, l'export ONNX et la prédiction.",
+        "status": "Paquet publié (v0.3.4)",
+        "projectType": "Infrastructure développeur open-source",
+        "role": "Auteur unique & mainteneur",
+        "proofLabel": "Documenté sur PyPI v0.3.4 · répertorié dans le MCP Registry",
+        "highlights": [
+          "Architecture MCP et FastMCP via stdio ; compatible avec Codex, Cursor, Claude Desktop, Cline, VS Code et Kilo Code",
+          "Inspection et analyse de la qualité des données (types, valeurs manquantes, doublons, constantes, valeurs aberrantes, corrélations)",
+          "Préparation et ingénierie des variables avec prétraitement ajusté uniquement sur l'entraînement pour éviter les fuites",
+          "Prise en charge CSV, Excel (.xlsx/.xls) et Parquet via dépendances optionnelles",
+          "Tâches d'entraînement asynchrones avec gestion du cycle de vie (démarrer/statut/annuler/lister)",
+          "AutoML et optimisation des hyperparamètres avec Optuna ; comparaison de modèles par validation croisée",
+          "Validation croisée sans fuite (StratifiedKFold, GroupKFold, TimeSeriesSplit) et évaluation sur jeu réservé protégé",
+          "Workflows ML reproductibles avec manifestes de découpage et empreintes de jeux de données",
+          "Prédiction et export de modèles avec métadonnées, schéma et versions ; export ONNX lorsque pris en charge",
+          "Distribution Python sur PyPI avec point d'entrée en ligne de commande",
+          "Tests automatisés, incluant des tests stdio de bout en bout, plus linting et formatage en CI",
+          "Compatibilité MCP vérifiée sur plusieurs clients"
+        ],
+        "caseStudy": {
+          "problem": "Les assistants IA savent écrire du code, mais ne peuvent pas directement charger des jeux de données, exécuter une validation croisée, ajuster des hyperparamètres ou exporter des modèles entraînés. Les data scientists ont besoin d'une interface standardisée et local-first permettant à tout assistant compatible MCP de réaliser de la data science et du ML sans envoyer les données dans le cloud.",
+          "users": "Data scientists, ingénieurs ML, chercheurs et développeurs utilisant des assistants de codage IA (Codex, Cursor, Claude Desktop, Cline, VS Code, Kilo Code) souhaitant exécuter l'analyse, le prétraitement, l'entraînement et l'export localement.",
+          "built": [
+            "Serveur MCP avec FastMCP offrant 27 outils (jeux de données, analyse, prétraitement, entraînement, AutoML, expériences, modèles, découpages, système)",
+            "Chargement paresseux des outils pour un démarrage rapide ; imports ML lourds différés jusqu'au premier appel",
+            "Chargeur avec détection automatique du délimiteur CSV (virgule, point-virgule, tabulation, pipe) et support optionnel Parquet/Excel",
+            "Analyse de qualité : valeurs manquantes, doublons, colonnes constantes, valeurs aberrantes, corrélations, détection de fuites et dérive des variables",
+            "Pipeline de prétraitement ajusté uniquement sur l'entraînement : imputation, encodage, mise à l'échelle et sélection avec exclusions configurables",
+            "Algorithmes : régression logistique/linéaire, arbres de décision, Random Forest, Extra Trees, HistGradientBoosting, SVM, KNN ; XGBoost/LightGBM en option",
+            "Tâches d'entraînement non bloquantes avec annulation coopérative, suivi d'état et liste des tâches",
+            "Moteur AutoML : entraînement des candidats avec validation croisée, classement par objectif, tuning Optuna optionnel et tableau de classement",
+            "Validation croisée sans fuite : prétraitement réajusté dans chaque pli ; découpages chronologiques et groupés pris en charge",
+            "Isolement strict du jeu de test : jamais utilisé pendant l'entraînement ou la sélection de modèle",
+            "Suivi des expériences dans SQLite : empreinte du jeu de données, schéma, algorithme, hyperparamètres, versions, métriques et artefacts",
+            "Export de modèle avec pipeline, métadonnées, schéma et versions ; prédiction avec avertissements sur catégories inédites",
+            "Manifestes de découpage reproductibles : aléatoire, stratifié, par groupe et chronologique",
+            "Distribution PyPI (devray-datalab-mcp) avec installation uvx ; enregistrement MCP Registry (io.github.rayklanderman/devray-datalab-mcp)",
+            "Suite de tests couvrant le protocole stdio, les formats, les découpages et les tâches asynchrones",
+            "Linting/formatage Ruff ; CI GitHub Actions avec publication PyPI sur tag"
+          ],
+          "architecture": [
+            {
+              "step": "Transport",
+              "detail": "Transport MCP stdio ; le serveur s'exécute comme sous-processus local du client IA"
+            },
+            {
+              "step": "Chargement des outils",
+              "detail": "Imports paresseux : les modules se chargent au premier appel sans imports ML lourds au démarrage"
+            },
+            {
+              "step": "Couche données",
+              "detail": "Chargeur CSV/Parquet/Excel avec détection de délimiteur ; répertoires configurables via variables d'environnement"
+            },
+            {
+              "step": "Prétraitement",
+              "detail": "Ajustement sur l'entraînement uniquement avec ColumnTransformer ; exclude_columns respecté partout"
+            },
+            {
+              "step": "Entraînement",
+              "detail": "Estimateurs scikit-learn avec arrêt anticipé ; XGBoost/LightGBM optionnels ; validation croisée sans fuite"
+            },
+            {
+              "step": "AutoML",
+              "detail": "Énumération des candidats → score CV → tuning Optuna optionnel → classement ; budgets de temps et d'essais"
+            },
+            {
+              "step": "Tâches",
+              "detail": "ThreadPoolExecutor avec annulation coopérative ; statut persisté ; résultats accessibles après exécution"
+            },
+            {
+              "step": "Expériences",
+              "detail": "Enregistrement SQLite : empreinte, schéma, algorithme, hyperparamètres, versions, métriques et artefacts"
+            },
+            {
+              "step": "Découpages",
+              "detail": "Manifestes avec empreintes de données ; validation contre les données actuelles ; jeu de test protégé"
+            },
+            {
+              "step": "Export/Prédiction",
+              "detail": "Pipeline + métadonnées + schéma sauvegardés ; validation des variables et alertes catégories inédites"
+            },
+            {
+              "step": "Distribution",
+              "detail": "Paquet PyPI avec point d'entrée console ; installation uvx ; métadonnées server.json pour MCP Registry"
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Démarrage MCP rapide malgré de lourdes dépendances ML",
+              "detail": "Résolu par le chargement paresseux des outils : scikit-learn, pandas, XGBoost et Optuna ne sont importés qu'au premier appel, gardant la poignée de main stdio rapide."
+            },
+            {
+              "title": "Prévenir les fuites de données sur tout le pipeline",
+              "detail": "Prétraitement ajusté uniquement sur l'entraînement ; exclude_columns propagé partout ; stratégies CV (TimeSeriesSplit, GroupKFold) isolant le jeu de test ; manifestes avec empreintes."
+            },
+            {
+              "title": "Entraînement non bloquant fiable avec annulation",
+              "detail": "ThreadPoolExecutor avec drapeaux d'annulation coopérative ; statut persisté sur disque ; budgets appliqués en AutoML ; tests de régression."
+            },
+            {
+              "title": "Compatibilité multi-clients MCP",
+              "detail": "Testé avec Codex CLI/VS Code, Cursor, Claude Desktop, Cline, VS Code Copilot et Kilo Code. Configuration documentée par client."
+            }
+          ],
+          "quality": [
+            "Le code source v0.3.4 inclut des tests pytest pour stdio, les formats de fichiers, l'entraînement, l'évaluation et la gestion des tâches.",
+            "Linting et formatage Ruff appliqués en CI",
+            "CI GitHub Actions avec publication PyPI sur tags de version",
+            "Licence MIT ; tout traitement est local ; aucune donnée ne quitte la machine ; traversée de chemin bloquée ; tailles/extensions validées"
+          ],
+          "results": [
+            {
+              "label": "Outils MCP",
+              "value": "27",
+              "source": "Spécification serveur (v0.3.4)"
+            },
+            {
+              "label": "Version PyPI",
+              "value": "0.3.4",
+              "source": "pypi.org/project/devray-datalab-mcp/"
+            },
+            {
+              "label": "MCP Registry",
+              "value": "io.github.rayklanderman/devray-datalab-mcp",
+              "source": "registry.modelcontextprotocol.io"
+            },
+            {
+              "label": "Algorithmes pris en charge",
+              "value": "9 de base + 2 optionnels (XGBoost, LightGBM)",
+              "source": "README"
+            },
+            {
+              "label": "Extras optionnels",
+              "value": "boosting, explain, parquet, excel",
+              "source": "pyproject.toml"
+            }
+          ],
+          "limitations": [
+            "Local-first uniquement : pas d'hébergement cloud, pas d'infrastructure gérée, pas de service de modèle intégré",
+            "Les dépendances optionnelles (XGBoost, LightGBM, Optuna, SHAP, pyarrow, openpyxl) doivent être installées séparément via extras",
+            "L'export ONNX dépend de skl2onnx et de la compatibilité du modèle ; tous les estimateurs scikit-learn ne sont pas supportés",
+            "L'optimisation AutoML nécessite Optuna dans l'environnement du serveur",
+            "Mainteneur unique ; les évolutions et correctifs dépendent de la capacité disponible"
+          ]
+        }
+      },
+      "ai-health-chat": {
+        "tagline": "Assistant multilingue d'information médicale et d'aide au triage sur le web et WhatsApp",
+        "summary": "Un assistant en bêta publique qui fournit des conseils éducatifs de santé en cinq langues, sur une application web installable et sur WhatsApp. Il suit l'évolution d'un cas au fil des échanges, oriente de manière cohérente vers un professionnel lorsque les symptômes l'exigent et peut générer un résumé de type SOAP partageable avec un médecin.",
+        "status": "Bêta publique",
+        "projectType": "Produit indépendant",
+        "role": "Fondateur · ingénieur full-stack & IA",
+        "award": "1re place, hackathon de fin de promotion Power Learn Project 2024 (décembre 2024)",
+        "proofLabel": "Sélecteur de langue public · application web et WhatsApp",
+        "highlights": [
+          "Cinq langues (anglais, kiswahili, français, espagnol, néerlandais) sur PWA web et WhatsApp",
+          "État de cas multi-tours, modes de détail Moyen/Élevé et escalade de sécurité cohérente",
+          "Supabase Row Level Security, clés fournisseurs côté serveur, consentement et purge de rétention"
+        ],
+        "caseStudy": {
+          "problem": "Beaucoup de personnes recherchent d'abord des informations sur leurs symptômes depuis leur téléphone, souvent dans une langue autre que l'anglais, et doivent savoir quand consulter. Les chatbots généralistes conservent rarement un suivi cohérent du cas ou n'appliquent pas les mêmes règles de sécurité dans chaque langue.",
+          "users": "Personnes recherchant des informations générales de santé en anglais, kiswahili, français, espagnol ou néerlandais, ainsi que les cliniciens qu'elles consultent ensuite.",
+          "built": [
+            "PWA web et intégration Meta WhatsApp desservies par la même logique d'assistant.",
+            "Modes de réponse Moyen et Élevé avec escalade de sécurité cohérente et avertissement médical.",
+            "Continuité de conversation et routage de triage avec état de cas multi-tours.",
+            "Analyse d'images avec Mistral/Pixtral, volontairement prudente et limitée aux premiers secours.",
+            "Suivi biométrique : saisie manuelle et extraction avec consentement depuis le chat, avec validation et graphiques de tendance.",
+            "Rapports de consultation de style SOAP construits uniquement à partir de constantes mesurées ou enregistrées, avec traçabilité et liens de partage sécurisés.",
+            "Bascule automatique entre Groq, OpenRouter et Mistral pour assurer la continuité de service."
+          ],
+          "architecture": [
+            {
+              "step": "Canaux",
+              "detail": "Application web installable (PWA) et webhook Meta WhatsApp avec vérification des requêtes."
+            },
+            {
+              "step": "Orchestration",
+              "detail": "Routage côté serveur, état du cas et modes de détail ; les clés API n'atteignent jamais le navigateur."
+            },
+            {
+              "step": "Modèles",
+              "detail": "Modèles texte Groq et OpenRouter avec secours ; Mistral/Pixtral pour les images."
+            },
+            {
+              "step": "Données",
+              "detail": "Supabase PostgreSQL avec Row Level Security, consentement explicite et purge automatique."
+            },
+            {
+              "step": "Sorties",
+              "detail": "Conseils avec avertissements et escalade ; rapports SOAP avec provenance ; liens de partage."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Maintenir la cohérence d'une conversation longue",
+              "detail": "Un état de cas structuré conserve symptômes et contexte entre les tours afin qu'une question comme \"c'est pire aujourd'hui\" reste liée au bon dossier."
+            },
+            {
+              "title": "Appliquer les mêmes règles de sécurité en cinq langues",
+              "detail": "L'application applique les mêmes garde-fous et avertissements quelle que soit la langue ou le niveau de détail."
+            },
+            {
+              "title": "Des rapports fiables pour un clinicien",
+              "detail": "Les résumés SOAP n'utilisent que les constantes mesurées ou saisies en indiquant leur provenance, sans laisser le modèle inventer des valeurs."
+            }
+          ],
+          "quality": [
+            "Supabase Row Level Security, clés API côté serveur, vérification de webhook et limitation de débit.",
+            "Consentement explicite, purge de rétention et avertissement médical visible."
+          ],
+          "results": [
+            {
+              "label": "Hackathon",
+              "value": "1re place, hackathon de fin de promotion PLP 2024",
+              "source": "Déclaré par le propriétaire, déc. 2024"
+            },
+            {
+              "label": "Langues",
+              "value": "5",
+              "source": "Fonctionnalité du produit"
+            }
+          ],
+          "limitations": [
+            "Fournit des informations éducatives et une aide au triage. Ce n'est pas un outil de diagnostic, il n'est pas validé cliniquement et ne remplace pas un médecin.",
+            "L'analyse d'images est volontairement prudente et limitée.",
+            "Bêta publique : les fonctionnalités et comportements continuent d'évoluer."
+          ]
+        }
+      },
+      "eyesense": {
+        "tagline": "Assistance visuelle par IA pour les utilisateurs Android aveugles et malvoyants",
+        "summary": "Une application Flutter pensée pour Android qui décrit les scènes, lit le texte imprimé à haute voix entièrement hors ligne et répond aux questions vocales sur une photo capturée. Conçue autour de TalkBack, du consentement explicite avant tout envoi d'image et de limites strictes sur les réponses de l'IA.",
+        "status": "Prototype mobile",
+        "projectType": "Projet de vitrine d'innovation",
+        "role": "Ingénieur full-stack & IA",
+        "event": "MUA Innovation Week 2026",
+        "proofLabel": "Conception Android TalkBack-first · consentement avant tout envoi d'image",
+        "highlights": [
+          "OCR hors ligne avec Google ML Kit ; description de scène et questions-réponses visuelles via un modèle de vision Groq",
+          "Sémantique TalkBack, synthèse vocale interruptible, commandes vocales, contraste maximal et échelle de texte à 200%",
+          "Cloudflare Worker avec authentification, limites de débit, de concurrence et de budget ; consentement avant traitement cloud"
+        ],
+        "caseStudy": {
+          "problem": "Les personnes aveugles et malvoyantes ont besoin de descriptions vocales rapides de textes imprimés et de leur environnement, via des commandes compatibles avec un lecteur d'écran, ainsi que de transparence sur les limites de l'IA.",
+          "users": "Utilisateurs Android aveugles et malvoyants. L'interface est disponible en anglais et en kiswahili.",
+          "built": [
+            "Parcours Décrire la scène, Lire le texte et Poser une question, avec contrôles Arrêter et Répéter partout.",
+            "Lire le texte fonctionne entièrement hors ligne grâce à Google ML Kit.",
+            "Sémantique TalkBack, synthèse vocale interruptible, commandes vocales, thème à contraste maximal, police Atkinson Hyperlegible et zoom texte 200%.",
+            "Cloudflare Worker hébergeant la clé partagée et appliquant autorisation, limites de débit, de concurrence et de budget.",
+            "Option d'utiliser sa propre clé Groq, stockée de façon sécurisée sur l'appareil.",
+            "Consentement explicite avant envoi cloud et superviseur de sécurité filtrant les sorties vocales."
+          ],
+          "architecture": [
+            {
+              "step": "Capture",
+              "detail": "Photo prise sur l'appareil ; rien n'est téléversé sans consentement."
+            },
+            {
+              "step": "Sur l'appareil",
+              "detail": "Google ML Kit OCR pour Lire le texte, 100% hors ligne."
+            },
+            {
+              "step": "Cloud (opt-in)",
+              "detail": "Cloudflare Worker → modèle de vision Groq pour décrire la scène et répondre aux questions."
+            },
+            {
+              "step": "Sécurité",
+              "detail": "Le superviseur de sortie supprime tout conseil dangereux (navigation, traversée de route)."
+            },
+            {
+              "step": "Voix",
+              "detail": "Synthèse vocale interruptible conçue pour fonctionner avec TalkBack."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Ne pas faire de promesses excessives",
+              "detail": "L'application refuse les conseils de navigation ou de traversée : un modèle de vision ne peut pas évaluer la circulation ou les distances avec assez de fiabilité."
+            },
+            {
+              "title": "Protéger une clé API partagée dans une app mobile",
+              "detail": "La clé réside dans le Worker, pas dans l'APK. Le Worker impose autorisation, limites de débit et plafond de dépenses."
+            },
+            {
+              "title": "Fonctionner sans connexion",
+              "detail": "La lecture de texte utilise ML Kit sur l'appareil afin que la tâche la plus courante fonctionne hors ligne."
+            }
+          ],
+          "quality": [
+            "Demande de consentement avant traitement cloud ; stockage sécurisé pour les clés fournies par l'utilisateur."
+          ],
+          "limitations": [
+            "Prototype : tests TalkBack sur appareil physique et audit formel de contraste encore en attente.",
+            "L'étape de résumé ReadingAgent est un bouchon et a été différée.",
+            "Aucun APK public n'a été publié ; cette page décrit l'ingénierie, pas une fiche store.",
+            "N'est pas une aide à la navigation."
+          ]
+        }
+      },
+      "movie-recommendation": {
+        "tagline": "Prédiction de notes de films inédites à partir d'environ 10 millions d'évaluations",
+        "summary": "Un système de recommandation hybride conçu pour une compétition communautaire ExploreAI Academy sur Kaggle, comme projet final optionnel du programme ALX Data Science. Il combine SVD à 50 facteurs et LightGBM sur l'ensemble complet des données, réduisant le RMSE public de 1,21 à 0,82 en huit soumissions.",
+        "status": "Participation à une compétition",
+        "projectType": "Projet final de programme (optionnel)",
+        "role": "Ingénieur ML unique : données, variables, entraînement & évaluation",
+        "event": "ALX Data Science · compétition communautaire ExploreAI Academy sur Kaggle",
+        "proofLabel": "En baisse depuis 1,21 · classement public Kaggle, 8 soumissions, ~10M notes",
+        "highlights": [
+          "Modèle hybride : filtrage collaboratif SVD à 50 facteurs alimentant un régresseur LightGBM",
+          "Entraîné sur environ 10 millions de notes sans échantillonnage ; 156 variables rapportées",
+          "RMSE sur classement public passé de 1,21 → 0,82 en huit soumissions"
+        ],
+        "caseStudy": {
+          "problem": "Prédire la note qu'un utilisateur donnerait à un film qu'il n'a pas encore noté, à partir de son historique et des métadonnées des films.",
+          "users": "Compétition de cours évaluée au RMSE. La même approche s'applique aux catalogues de streaming et de commerce en ligne.",
+          "built": [
+            "Un modèle SVD à 50 facteurs capturant les facteurs latents utilisateurs et films.",
+            "Un modèle LightGBM combinant les sorties SVD et des variables d'ingénierie pour un hybride collaboratif et contenu.",
+            "Un jeu de 156 variables couvrant signaux collaboratifs, encodages de contenu et motifs temporels.",
+            "Entraînement sur l'intégralité des ~10 millions de notes sans échantillonnage.",
+            "Huit soumissions évaluées successivement face au meilleur score précédent."
+          ],
+          "architecture": [
+            {
+              "step": "Données",
+              "detail": "Environ 10 millions de notes utilisateur–film et métadonnées."
+            },
+            {
+              "step": "Filtrage collaboratif",
+              "detail": "SVD à 50 facteurs sur la matrice de notes."
+            },
+            {
+              "step": "Variables",
+              "detail": "Sorties SVD combinées à des variables collaboratives, de contenu et temporelles."
+            },
+            {
+              "step": "Modèle",
+              "detail": "Régresseur LightGBM prédisant la note."
+            },
+            {
+              "step": "Évaluation",
+              "detail": "RMSE vérifié via soumissions au classement public."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Travailler à pleine échelle",
+              "detail": "Entraînement réalisé sur l'ensemble des ~10 millions d'évaluations plutôt que sur un sous-échantillon."
+            },
+            {
+              "title": "Combiner deux familles de modèles",
+              "detail": "Les facteurs SVD deviennent des entrées pour un modèle à gradient boosté apprenant des signaux mixtes."
+            }
+          ],
+          "results": [
+            {
+              "label": "RMSE (référence)",
+              "value": "1.21",
+              "source": "Classement public Kaggle"
+            },
+            {
+              "label": "RMSE (meilleur)",
+              "value": "0.82",
+              "source": "Classement public Kaggle, 8 soumissions"
+            }
+          ],
+          "limitations": [
+            "Le score de 0,82 provient du classement public et ne constitue pas un score privé final ni une métrique de production.",
+            "La contribution individuelle de chaque groupe de variables n'est pas détaillée ici."
+          ]
+        }
+      },
+      "profit-targeted-churn-retention": {
+        "tagline": "Prédiction d'attrition avec ciblage par profit attendu pour un opérateur mobile américain (ROC-AUC 0,698, ~49,5 k$/mois de profit net pour 100k clients)",
+        "summary": "Projet complet de ML appliqué pour un opérateur télécom américain : analyse exploratoire, modèle d'attrition par gradient boosting calibré (LightGBM, XGBoost) et couche coût-bénéfice décidant qui contacter. Réalisé pour le travail final GCI World 2026 Winter (Matsuo-Iwasawa Lab, Université de Tokyo).",
+        "status": "Projet final de cours (GCI World 2026)",
+        "projectType": "Projet académique · ML appliqué et analytique décisionnelle",
+        "role": "Ingénieur ML unique : EDA, ingénierie des variables, modélisation, calibration, modélisation du profit, analyse de sensibilité",
+        "event": "Université de Tokyo Matsuo Lab · GCI World 2026",
+        "proofLabel": "vs référence 0,678 · IC bootstrap 95% [0,691, 0,705] · ~100k dossiers · 113 variables",
+        "highlights": [
+          "~100 000 dossiers clients télécom ; 98 colonnes brutes transformées en 113 variables",
+          "LightGBM et XGBoost (à égalité) ; jeu de test stratifié 80/20 + validation croisée 5 plis avec arrêt anticipé",
+          "ROC-AUC 0,698 (IC bootstrap 95% 0,691–0,705) vs 0,678 ; les 10% les plus risqués concentrent 1,6× plus de départs",
+          "Constat cycle de vie : pics de départ au premier anniversaire (63%, 12k clients) et appareil âgé de 300–420 jours",
+          "Calibration des probabilités (Platt scaling) + rééquilibrage bayésien pour 2% de churn réel vs 50% en apprentissage",
+          "Cadre coût-bénéfice (Verbraken et al. 2013) : gain attendu par client ; ciblage par profit",
+          "Cas de base modélisé : 16 639 contacts, profit net ~49 526 $/mois pour 100k clients, ROI 74%",
+          "Analyse de sensibilité sur fuite d'offre, taux d'acceptation, attrition réelle et horizon de valeur client",
+          "Scénario pessimiste ~seuil de rentabilité ; alternatives : risque seul (27 256 $), règle cycle de vie (-18 506 $), contacter tous (-153 622 $)",
+          "Pilote randomisé proposé sur 8 semaines (50% offre / 50% témoin)",
+          "Notebook exécuté + script + présentation 15 diapositives (PDF) ; reproductible via `analysis.py`"
+        ],
+        "caseStudy": {
+          "problem": "Un opérateur mobile doit savoir quels clients risquent de partir, à quel moment et comment dépenser un budget de rétention limité de manière rentable. Classer uniquement par risque contacte des clients qui seraient restés ou dont la valeur ne couvre pas l'offre.",
+          "users": "Équipes marketing rétention et analytique chez les opérateurs télécoms ; applicable à tout modèle par abonnement.",
+          "built": [
+            "EDA : deux falaises de cycle de vie (ancienneté ~12 mois, âge du téléphone 300–420 jours), cartes thermiques et filtrage des signaux.",
+            "Ingénierie des variables : 98 colonnes brutes → 113 variables (tendances d'usage, taux d'échec, âge relatif de l'appareil, dépassements, valeurs manquantes).",
+            "Modèles : régression logistique, Random Forest, XGBoost, LightGBM et assemblage avec hold-out 80/20 et CV 5 plis.",
+            "Calibration : Platt scaling sur hold-out puis rééquilibrage bayésien vers la prévalence réelle de 2%.",
+            "Couche profit : gain attendu = P(churn|x) × taux_sauvetage × valeur_client − coût_offre × (1 − P(churn|x)) × taux_fuite.",
+            "Scénarios de sensibilité : pessimiste, base et optimiste.",
+            "Pipeline reproductible : `analysis.py`, `make_nb.py` et `build_deck.py`."
+          ],
+          "architecture": [
+            {
+              "step": "EDA",
+              "detail": "Falaises de cycle de vie, cartes thermiques et filtrage sur ~100k dossiers."
+            },
+            {
+              "step": "Variables",
+              "detail": "113 variables créées à partir de 98 colonnes brutes."
+            },
+            {
+              "step": "Modélisation",
+              "detail": "Logistique, RF, XGBoost, LightGBM, assemblage ; hold-out 80/20 + CV 5 plis."
+            },
+            {
+              "step": "Calibration",
+              "detail": "Platt scaling sur hold-out ; rééquilibrage bayésien à 2%."
+            },
+            {
+              "step": "Ciblage profit",
+              "detail": "Règle de gain attendu Verbraken et al. (2013) ; seuil gain attendu > 0."
+            },
+            {
+              "step": "Sensibilité",
+              "detail": "Scénarios sur fuite, acceptation, attrition réelle et horizon."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "AUC modérée (~0,70) typique des données comportementales télécom",
+              "detail": "La proposition ne repose pas sur un modèle parfait mais ne contacte que les clients dont le gain attendu est nettement positif."
+            },
+            {
+              "title": "Traitement rigoureux d'un jeu d'entraînement suréchantillonné",
+              "detail": "L'échantillon contenait ~50% de départs contre ~2% mensuels réels. Probabilités calibrées et rééquilibrées par Bayes avant tout calcul financier."
+            },
+            {
+              "title": "Dépendance du profit aux hypothèses d'offre",
+              "detail": "La fuite d'offre et le taux de sauvetage réel sont des hypothèses ; un pilote randomisé de 8 semaines est proposé pour les mesurer."
+            }
+          ],
+          "quality": [
+            "Notebook Jupyter exécuté avec toutes les sorties et graphiques conservés.",
+            "Script reproductible (`analysis.py`) et générateur (`make_nb.py`).",
+            "IC bootstrap à 95% sur l'AUC hold-out (0,691–0,705) et intervalles de profit.",
+            "Présentation PDF de 15 diapositives générée automatiquement via `build_deck.py`."
+          ],
+          "results": [
+            {
+              "label": "Modèle",
+              "value": "LightGBM (optimisé), à égalité avec XGBoost optimisé",
+              "source": "Évaluation hold-out"
+            },
+            {
+              "label": "ROC-AUC",
+              "value": "0.698",
+              "source": "Hold-out 20k clients, IC bootstrap 95% [0,691, 0,705]"
+            },
+            {
+              "label": "Référence",
+              "value": "0.678",
+              "source": "XGBoost par défaut sur colonnes brutes"
+            },
+            {
+              "label": "Lift (top 10%)",
+              "value": "1.6×",
+              "source": "Analyse par décile de score"
+            },
+            {
+              "label": "Falaise d'attrition (mois 12)",
+              "value": "63% (12 032 clients)",
+              "source": "Analyse ancienneté × âge appareil"
+            },
+            {
+              "label": "Profit net (cas de base)",
+              "value": "~49 526 $/mois pour 100k",
+              "source": "Projection modélisée sous hypothèses déclarées"
+            },
+            {
+              "label": "ROI (cas de base)",
+              "value": "74%",
+              "source": "Projection modélisée sous hypothèses déclarées"
+            }
+          ],
+          "limitations": [
+            "L'AUC de 0,698 est modérée, typique des données comportementales télécom.",
+            "Les chiffres de profit sont des projections modélisées, pas des retours commerciaux réalisés.",
+            "Les motifs à 10–12 mois et 300 jours peuvent refléter des effets de contrat ; corrélation n'est pas causalité.",
+            "L'intervalle de profit à 90% ne reflète que le bruit d'échantillonnage.",
+            "Étape suivante : pilote randomisé de 8 semaines puis modélisation uplift.",
+            "Les données sources (`Client.csv`, `Record.csv`) appartiennent au cours et ne sont pas incluses."
+          ]
+        }
+      },
+      "gpt2-rewriting": {
+        "tagline": "Étude expérimentale de la représentation des connaissances factuelles dans GPT-2 124M par édition ciblée de 1 536 paramètres",
+        "summary": "Projet de recherche du programme Stanford Probability for AI explorant comment les modèles de langage stockent les faits et comment des modifications ciblées de paramètres internes influencent les prédictions. Association du Louvre modifiée de Paris à Rome en éditant 1 536 paramètres sur 124,4M en 120 étapes, atteignant 99% de probabilité cible avec 4/4 tests réussis.",
+        "status": "Expérience de recherche (Stanford Probability for AI)",
+        "projectType": "Expérience de recherche académique",
+        "role": "Chercheur unique : conception, implémentation, évaluation",
+        "event": "Stanford Probability for AI (automne 2026)",
+        "proofLabel": "99% de probabilité cible · 4/4 tests réservés · 120 étapes (travaux Stanford PAI)",
+        "highlights": [
+          "GPT-2 124M (124,4 millions de paramètres) via Hugging Face Transformers",
+          "Édition ciblée de 1 536 paramètres (0,0012% du modèle) : localisation du Louvre de Paris → Rome",
+          "Expériences contrôlées d'association factuelle avec évaluation sur jeu réservé",
+          "Entraînement court (120 étapes) pour mesurer l'efficacité paramétrique",
+          "Analyse des activations pour comprendre la représentation et la modification des connaissances",
+          "Expériences d'ablation testant la nécessité et la suffisance des paramètres modifiés",
+          "Probabilité de 99% sur la nouvelle cible ; 4/4 tests réservés réussis",
+          "Méthodologie documentée avec considérations de reproductibilité"
+        ],
+        "caseStudy": {
+          "problem": "Les grands modèles de langage stockent de vastes connaissances factuelles dans leurs paramètres, mais leur caractère localisé ou distribué reste mal compris. Peut-on modifier un fait précis en éditant une infime fraction des paramètres sans dégrader les capacités générales ?",
+          "users": "Chercheurs en interprétabilité des LLM et édition de modèles ; ingénieurs cherchant à mettre à jour efficacement les connaissances.",
+          "built": [
+            "Chargement de GPT-2 124M et identification des paramètres associés au fait cible (localisation du Louvre).",
+            "Procédure d'édition ciblée modifiant 1 536 paramètres sur 120 étapes de gradient.",
+            "Évaluation sur le fait cible (Louvre → Rome) et sur des faits témoins pour mesurer spécificité et effets collatéraux.",
+            "Mesure des dérives d'activation pour analyser les changements de représentation.",
+            "Expériences d'ablation vérifiant nécessité et suffisance des paramètres édités."
+          ],
+          "architecture": [
+            {
+              "step": "Modèle",
+              "detail": "GPT-2 124M (12 couches, dimension 768, 12 têtes) via Hugging Face Transformers."
+            },
+            {
+              "step": "Localisation",
+              "detail": "Sous-ensemble de paramètres identifié par traçage causal et analyse d'activation."
+            },
+            {
+              "step": "Édition",
+              "detail": "Optimisation par gradient sur 1 536 paramètres pendant 120 étapes vers le jeton cible \"Rome\"."
+            },
+            {
+              "step": "Évaluation",
+              "detail": "Probabilité cible, préservation des faits témoins, dérive d'activation et ablation."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Localiser un fait dans une représentation distribuée",
+              "detail": "Les faits ne résident pas dans un neurone unique ; le traçage causal et l'activation patching ont guidé la sélection."
+            },
+            {
+              "title": "Éviter l'oubli catastrophique",
+              "detail": "L'édition doit modifier le fait cible tout en préservant le reste ; des tests témoins ont mesuré l'impact collatéral."
+            },
+            {
+              "title": "Distinguer mémorisation et généralisation",
+              "detail": "L'expérience teste l'efficacité paramétrique sur un fait unique, pas une méthode d'édition générale."
+            }
+          ],
+          "quality": [
+            "Protocole expérimental contrôlé avec évaluation sur jeu réservé (4/4 réussis).",
+            "L'analyse des activations apporte un éclairage mécanistique.",
+            "Les ablations testent la nécessité et la suffisance du sous-ensemble édité."
+          ],
+          "results": [
+            {
+              "label": "Paramètres modifiés",
+              "value": "1 536 / 124,4M (0,0012%)",
+              "source": "Journal d'expérience"
+            },
+            {
+              "label": "Étapes d'entraînement",
+              "value": "120",
+              "source": "Journal d'expérience"
+            },
+            {
+              "label": "Probabilité cible",
+              "value": "99% (Rome)",
+              "source": "Évaluation sur jeu réservé"
+            },
+            {
+              "label": "Tests réservés",
+              "value": "4/4 réussis",
+              "source": "Journal d'expérience"
+            }
+          ],
+          "limitations": [
+            "Expérience sur un seul fait et un seul modèle (GPT-2 124M) ; ne se généralise pas automatiquement.",
+            "Ne constitue pas une méthode d'édition de modèles à usage général.",
+            "La probabilité cible de 99% mesure la vraisemblance du jeton \"Rome\" sur les prompts testés, pas une précision globale.",
+            "Aucune évaluation de raisonnement ou génération au-delà du fait cible.",
+            "Le modèle modifié n'est pas publié ; il s'agit d'une expérience de recherche.",
+            "Stanford Probability for AI est un programme de cours, pas un diplôme de Stanford."
+          ]
+        }
+      },
+      "bank-marketing-calibration": {
+        "tagline": "Calibration des probabilités sur le jeu UCI Bank Marketing (41 188 dossiers) — écart réduit de 23,27 à 18,26 points",
+        "summary": "Projet final pour Stanford Probability for AI sur le jeu de données UCI Bank Marketing. Application de régression logistique, Naive Bayes et approches bayésiennes avec calibration des probabilités, intervalles de confiance bootstrap et évaluation sur jeu de test verrouillé.",
+        "status": "Projet final de cours (Stanford Probability for AI)",
+        "projectType": "Projet académique (en équipe)",
+        "role": "Membre d'équipe : modélisation, calibration, évaluation, inférence statistique",
+        "event": "Stanford Probability for AI (oct.–nov. 2026)",
+        "proofLabel": "UCI Bank Marketing (41 188 dossiers) · jeu de test verrouillé · IC bootstrap (travaux Stanford PAI)",
+        "highlights": [
+          "Jeu UCI Bank Marketing : 41 188 dossiers, 20 variables, classification binaire (dépôt à terme)",
+          "Régression logistique comme modèle principal ; Naive Bayes et approches bayésiennes en comparaison",
+          "Calibration des probabilités : Platt scaling et régression isotone",
+          "Inférence statistique avec intervalles de confiance bootstrap sur les métriques de calibration",
+          "Évaluation sur jeu de test verrouillé pour prévenir toute fuite de données",
+          "Expériences de recalibration comparant les performances avant et après",
+          "Écart de calibration initial : 23,27 points de pourcentage",
+          "Écart recalibré : 18,26 points sous la même métrique et le même protocole",
+          "Contribution individuelle distinguée des résultats collectifs"
+        ],
+        "caseStudy": {
+          "problem": "Les modèles prédictifs marketing produisent souvent des probabilités mal calibrées : une probabilité prédite de 80% ne correspond pas toujours à 80% en réalité, ce qui fausse les décisions sensibles au coût.",
+          "users": "Équipes d'analytique marketing, data scientists concevant des modèles de scoring et chercheurs en calibration.",
+          "built": [
+            "Préparation et analyse exploratoire du jeu UCI Bank Marketing (41 188 dossiers, 20 variables).",
+            "Référence par régression logistique avec ingénierie des variables et régularisation.",
+            "Naive Bayes et régression logistique bayésienne pour comparaison.",
+            "Calibration par Platt scaling et régression isotone sur un jeu de validation séparé.",
+            "Évaluation via diagrammes de fiabilité, ECE, MCE et la métrique d'écart du projet.",
+            "Intervalles de confiance bootstrap pour quantifier l'incertitude.",
+            "Protocole à jeu de test verrouillé consulté une seule fois pour l'évaluation finale."
+          ],
+          "architecture": [
+            {
+              "step": "Données",
+              "detail": "Jeu UCI Bank Marketing ; découpages entraînement/validation/test avec test verrouillé."
+            },
+            {
+              "step": "Modèles",
+              "detail": "Régression logistique (principal), Naive Bayes, régression logistique bayésienne."
+            },
+            {
+              "step": "Calibration",
+              "detail": "Platt scaling (sigmoïde) et régression isotone ajustés sur la validation."
+            },
+            {
+              "step": "Évaluation",
+              "detail": "Diagrammes de fiabilité, ECE, MCE, écart de calibration ; IC bootstrap."
+            },
+            {
+              "step": "Recalibration",
+              "detail": "Comparaison itérative ; modèle final sélectionné sur validation et évalué sur test verrouillé."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Discipline du jeu de test verrouillé",
+              "detail": "Le jeu de test n'a été utilisé que pour l'évaluation finale ; tous les choix ont été faits sur validation."
+            },
+            {
+              "title": "Distinguer la contribution individuelle en équipe",
+              "detail": "Mon travail individuel a porté sur la modélisation, l'implémentation de la calibration, le bootstrap et la méthodologie d'évaluation."
+            },
+            {
+              "title": "Définition et contexte de la métrique",
+              "detail": "La métrique d'\"écart de calibration\" (23,27 pp → 18,26 pp) est propre au projet et documentée dans ses artefacts."
+            }
+          ],
+          "quality": [
+            "L'évaluation sur jeu de test verrouillé évite tout biais optimiste.",
+            "Les intervalles bootstrap quantifient l'incertitude des métriques.",
+            "Plusieurs méthodes comparées selon un protocole identique.",
+            "Contributions individuelles et d'équipe clairement documentées."
+          ],
+          "results": [
+            {
+              "label": "Jeu de données",
+              "value": "41 188 dossiers, 20 variables",
+              "source": "Jeu UCI Bank Marketing"
+            },
+            {
+              "label": "Écart initial",
+              "value": "23,27 pp",
+              "source": "Métrique projet sur jeu de test verrouillé"
+            },
+            {
+              "label": "Écart recalibré",
+              "value": "18,26 pp",
+              "source": "Métrique projet sur jeu de test verrouillé"
+            },
+            {
+              "label": "Modèles évalués",
+              "value": "Régression logistique, Naive Bayes, LR bayésienne",
+              "source": "Artefacts du projet"
+            },
+            {
+              "label": "Méthodes de calibration",
+              "value": "Platt scaling, régression isotone",
+              "source": "Artefacts du projet"
+            }
+          ],
+          "limitations": [
+            "Stanford Probability for AI est un programme de cours, pas un diplôme de Stanford.",
+            "L'écart de calibration est une variante d'ECE spécifique au projet.",
+            "Résultats issus d'un projet académique sur un benchmark UCI standard, non sur des données de production.",
+            "Certains livrables sont par nature collaboratifs.",
+            "Lorsque des artefacts sont inaccessibles, le manque de preuve vérifiable est signalé."
+          ]
+        }
+      },
+      "sauti-mtaani-nairobi": {
+        "tagline": "Consultation citoyenne et sondages de quartier respectueux de la vie privée",
+        "summary": "Une plateforme bilingue (anglais et kiswahili) de participation citoyenne. L'implémentation de Nairobi permet aux habitants de participer volontairement à de courts sondages de quartier et offre aux modérateurs des résultats agrégés et anonymisés. Les suggestions de l'IA exigent une validation humaine.",
+        "status": "Application web en ligne",
+        "projectType": "Plateforme citoyenne",
+        "role": "Ingénieur full-stack & IA",
+        "proofLabel": "Le personnel approuve chaque suggestion IA · PII nettoyées localement avant tout appel IA",
+        "highlights": [
+          "Sondages de quartier avec consentement en anglais et kiswahili, et tableaux de bord uniquement agrégés",
+          "Seuils de suppression, anti-abus par empreinte et nettoyage local des PII avant tout appel IA",
+          "Supervision humaine : les suggestions de thèmes et de modération nécessitent l'approbation du personnel"
+        ],
+        "caseStudy": {
+          "problem": "Les habitants ont besoin d'un moyen structuré et confidentiel d'exprimer les priorités de leur quartier, et les modérateurs d'une vue agrégée sans manipuler de données personnelles individuelles.",
+          "users": "Habitants de Nairobi en anglais ou kiswahili et modérateurs autorisés.",
+          "built": [
+            "Notices de consentement et de confidentialité, suivies d'une courte inscription et d'un sondage de 2 à 4 questions.",
+            "Résultats en direct respectueux de la vie privée et tableaux de bord agrégés pour le personnel.",
+            "Seuils de suppression empêchant l'identification des petits groupes.",
+            "Contrôle anti-abus par empreinte sans stockage d'identifiants bruts.",
+            "FAQ résidents fondée sur des faits publiés.",
+            "Assistance Groq optionnelle avec nettoyage local des PII avant envoi.",
+            "Suggestions thématiques et de modération purement consultatives : l'IA n'agit jamais seule."
+          ],
+          "architecture": [
+            {
+              "step": "App résidents",
+              "detail": "Interface anglais/kiswahili ; consentement, inscription et courts sondages."
+            },
+            {
+              "step": "Serveur",
+              "detail": "Validation, empreintes anti-abus, quotas et limites de débit."
+            },
+            {
+              "step": "Données",
+              "detail": "Supabase PostgreSQL avec Row Level Security."
+            },
+            {
+              "step": "Rapports",
+              "detail": "Agrégats avec seuils de suppression ; les modérateurs ne voient jamais les réponses individuelles."
+            },
+            {
+              "step": "Aide IA",
+              "detail": "PII nettoyées localement → Groq → file de suggestions → approbation humaine."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Garder l'humain décisionnaire",
+              "detail": "L'IA propose, les modérateurs approuvent chaque étiquette ou action avant prise d'effet."
+            },
+            {
+              "title": "Confidentialité dans les petits quartiers",
+              "detail": "Les seuils de suppression masquent les ventilations trop fines pour être publiées sans risque."
+            },
+            {
+              "title": "Prévenir les abus sans tracer les personnes",
+              "detail": "Les empreintes limitent les doublons sans conserver d'identifiants personnels."
+            }
+          ],
+          "quality": [
+            "Contrôles CI pour vérification de types, linting, tests Vitest et build de production.",
+            "Supabase Row Level Security ; nettoyage local des PII ; quotas et limites de débit."
+          ],
+          "limitations": [
+            "Les résultats proviennent de répondants volontaires et ne forment pas un sondage scientifique.",
+            "La participation n'influe pas sur l'éligibilité aux bourses, programmes ou services.",
+            "Les suggestions de l'IA sont consultatives et exigent une validation humaine."
+          ]
+        }
+      },
+      "tutalearn": {
+        "tagline": "Apprentissage assisté par IA pour le programme kenyan par compétences (CBC)",
+        "summary": "Plateforme d'apprentissage mobile-first pour le CBC kenyan : contenus par niveau, quiz et examens, suivi de progression et bulletins, avec un tuteur IA adapté à la classe et à la matière de l'élève. Les fonctions WhatsApp et M-Pesa arrivent bientôt.",
+        "status": "Application web en ligne · en développement actif",
+        "projectType": "Produit indépendant",
+        "role": "Ingénieur full-stack & IA",
+        "proofLabel": "Catalogue public · quiz, évaluations trimestrielles et tuteur IA",
+        "highlights": [
+          "Contenus par niveau, quiz et examens, avec suivi de progression, bulletins et vue parents",
+          "Tutorat IA adapté au niveau et à la matière",
+          "Pipeline de contenu avec validation et revue avant publication ; tests automatisés et CI/CD"
+        ],
+        "caseStudy": {
+          "problem": "Les élèves et parents suivant le CBC kenyan ont besoin d'exercices alignés sur le programme et d'un suivi clair. Les tuteurs IA génériques ignorent le niveau et la matière étudiés.",
+          "users": "Élèves du CBC et leurs parents ou tuteurs.",
+          "built": [
+            "Leçons par niveau, quiz thématiques et évaluations trimestrielles dans le catalogue public.",
+            "Suivi de progression, bulletins et vues dédiées aux parents.",
+            "Tutorat IA utilisant le niveau et la matière de l'élève comme contexte.",
+            "Pipeline éditorial : le contenu généré est validé, gardé en brouillon puis relu avant publication.",
+            "Supabase Auth avec PostgreSQL et Row Level Security pour les données des élèves.",
+            "Architecture d'intégration pour WhatsApp et Safaricom Daraja (M-Pesa) en préparation."
+          ],
+          "architecture": [
+            {
+              "step": "Pipeline de contenu",
+              "detail": "Générer → valider → brouillon → relire → publier."
+            },
+            {
+              "step": "Données",
+              "detail": "Supabase Auth et PostgreSQL avec Row Level Security."
+            },
+            {
+              "step": "App d'apprentissage",
+              "detail": "Application web Next.js pour leçons, évaluations et suivi."
+            },
+            {
+              "step": "Tuteur",
+              "detail": "Tutorat LLM contextualisé au niveau et à la matière."
+            },
+            {
+              "step": "Rapports",
+              "detail": "Bulletins et vues parents générés à partir des données de progression."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Contrôle qualité du contenu généré",
+              "detail": "Les leçons générées passent par une validation et restent en brouillon jusqu'à leur revue."
+            },
+            {
+              "title": "Tutorat contextualisé",
+              "detail": "Le tuteur est cadré sur la classe et la matière de l'élève pour des réponses pertinentes."
+            }
+          ],
+          "quality": [
+            "Tests automatisés et pipeline CI/CD en place (confirmés par le propriétaire).",
+            "Row Level Security sur les données des élèves."
+          ],
+          "limitations": [
+            "Les fonctions WhatsApp et M-Pesa (Daraja) arrivent bientôt et ne sont pas encore en ligne.",
+            "En développement actif ; usage hors ligne limité."
+          ]
+        }
+      },
+      "luminae": {
+        "tagline": "Analyse d'articles scientifiques par cinq agents sur modèles Mistral",
+        "summary": "Une participation au Mistral Worldwide Hackathon qui lit un article scientifique avec Mistral OCR et exécute cinq agents spécialisés : critique méthodologique, audit des données, suggestions d'expériences, ébauche de subvention et synthèse.",
+        "status": "Application web en ligne",
+        "projectType": "Projet de hackathon",
+        "role": "Ingénieur full-stack & IA",
+        "event": "Mistral Worldwide Hackathon",
+        "proofLabel": "≈ 0,05 $ par article (estimation README) · middleware budgétaire",
+        "highlights": [
+          "Cinq agents : Methodology Critic, Dataset Auditor, Experiment Designer, Synthesis Agent, Grant Generator",
+          "Mistral OCR et compréhension de figures pour l'ingestion multi-formats",
+          "Sorties structurées, cache Redis et middleware budgétaire pour plafonner les coûts API"
+        ],
+        "caseStudy": {
+          "problem": "Examiner la méthodologie, les données et les pistes expérimentales d'un article demande du temps d'expert. Étudiants et petites équipes bénéficient d'une première analyse structurée.",
+          "users": "Chercheurs, étudiants et petites équipes de recherche.",
+          "built": [
+            "Ingestion de documents avec Mistral OCR, figures comprises.",
+            "Cinq agents spécialisés sur le document analysé, réunis par un agent de synthèse.",
+            "Sorties structurées pour un rendu prévisible et fiable.",
+            "Backend FastAPI, frontend Next.js, Supabase PostgreSQL et cache Redis (Upstash).",
+            "Middleware budgétaire suivant et limitant la consommation API."
+          ],
+          "architecture": [
+            {
+              "step": "Ingestion",
+              "detail": "Téléversement → Mistral OCR et lecture de figures."
+            },
+            {
+              "step": "Analyse",
+              "detail": "Quatre agents spécialisés analysent le document."
+            },
+            {
+              "step": "Synthèse",
+              "detail": "L'agent de synthèse combine les résultats."
+            },
+            {
+              "step": "Contrôle",
+              "detail": "Sorties structurées, cache Redis et middleware budgétaire."
+            },
+            {
+              "step": "Stockage & UI",
+              "detail": "Supabase PostgreSQL ; interface Next.js."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Orchestrer plusieurs agents",
+              "detail": "Les agents spécialisés travaillent en parallèle et une étape de synthèse unifie leurs conclusions."
+            },
+            {
+              "title": "Sorties prévisibles",
+              "detail": "Les sorties structurées garantissent un format constant pour l'interface."
+            },
+            {
+              "title": "Respecter un budget de hackathon",
+              "detail": "Le cache évite de réanalyser un même article et le middleware plafonne les dépenses."
+            }
+          ],
+          "results": [
+            {
+              "label": "Coût estimé",
+              "value": "≈ 0,05 $ par article dans un budget de 15 $",
+              "source": "Estimation README, non mesurée indépendamment"
+            }
+          ],
+          "limitations": [
+            "Les sorties sont une aide à la décision générée par IA, pas des conclusions scientifiques vérifiées.",
+            "Projet de hackathon ; aucun prix ni classement revendiqué."
+          ]
+        }
+      },
+      "autoresearcher": {
+        "tagline": "Workflow à sept agents transformant un prompt en rapport de recherche sourcé",
+        "summary": "Projet final du cours Google 5-Day AI Agents : un système hiérarchique à sept agents conçu avec Vertex AI Agent Development Kit et Gemini. Il effectue des recherches web avec Tavily et compile un rapport PDF cité via Pandoc et LaTeX.",
+        "status": "Projet final de cours",
+        "projectType": "Projet final de cours",
+        "role": "Ingénieur full-stack & IA",
+        "event": "Cours Google 5-Day AI Agents",
+        "proofLabel": "Prompt → PDF en <10 min · 50+ sources · riche en citations (README)",
+        "highlights": [
+          "Hiérarchie de sept agents : Supervisor, Researcher, FactChecker, Visualizer, Writer, Formatter, Compiler",
+          "Vertex AI ADK pour Python avec Gemini 2.5 Pro/Flash ; état MEMORY partagé en notebook",
+          "Tavily pour la recherche web ; Matplotlib pour les graphiques ; Pandoc + LaTeX pour la compilation PDF",
+          "Agent FactChecker vérifiant affirmations et statistiques",
+          "Rédaction académique structurée du résumé exécutif à la conclusion avec références",
+          "Exécution Kaggle/Colab avec secrets de plateforme pour les clés API"
+        ],
+        "caseStudy": {
+          "problem": "Produire un rapport de recherche sourcé à partir d'une seule question demande de nombreuses étapes manuelles.",
+          "users": "Projet de cours ; utile à toute personne ayant besoin d'une première revue bibliographique ou de marché.",
+          "built": [
+            "Hiérarchie de sept agents avec Vertex AI Agent Development Kit.",
+            "Gemini 2.5 Pro et Flash pour la planification et la rédaction ; Tavily pour la recherche web.",
+            "Pandoc et LaTeX pour compiler un PDF riche en citations.",
+            "Dictionnaire MEMORY partagé pour un travail d'agents coordonné et avec état.",
+            "Agent Visualizer générant des graphiques Matplotlib.",
+            "Formatter produisant le Markdown avec table des matières et références ; Compiler convertissant en PDF."
+          ],
+          "architecture": [
+            {
+              "step": "Supervisor",
+              "detail": "Gemini 2.5 Pro ; orchestre le workflow et le routage JSON."
+            },
+            {
+              "step": "Researcher",
+              "detail": "Gemini 2.5 Flash + Tavily ; collecte des sources web réelles."
+            },
+            {
+              "step": "FactChecker",
+              "detail": "Gemini 2.5 Pro + Tavily ; vérifie affirmations et statistiques."
+            },
+            {
+              "step": "Visualizer",
+              "detail": "Gemini 2.5 Flash + Python REPL ; génère les graphiques Matplotlib."
+            },
+            {
+              "step": "Writer",
+              "detail": "Gemini 2.5 Pro ; rédige les sections académiques."
+            },
+            {
+              "step": "Formatter",
+              "detail": "Gemini 2.5 Flash ; assemble le Markdown avec sommaire et références."
+            },
+            {
+              "step": "Compiler",
+              "detail": "Pandoc + LaTeX ; convertit Markdown → PDF."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Coordonner sept agents avec état partagé",
+              "detail": "Tous les agents partagent un dictionnaire MEMORY dans le notebook."
+            },
+            {
+              "title": "Garantir l'exactitude des citations",
+              "detail": "Un agent FactChecker dédié vérifie les affirmations via Tavily ; le Supervisor impose des sorties structurées."
+            },
+            {
+              "title": "Génération PDF de bout en bout en notebook",
+              "detail": "Compilation Pandoc + LaTeX depuis Markdown avec dépendances gérées dans Kaggle/Colab."
+            }
+          ],
+          "quality": [
+            "Exécutable sur Kaggle et Colab avec secrets de plateforme (aucune clé dans le code).",
+            "Le dépôt inclut SECURITY.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md et SECRET_HANDLING.md.",
+            "Diagramme d'architecture inclus dans le dépôt."
+          ],
+          "limitations": [
+            "Projet final de cours, pas un livrable client ou de production.",
+            "Les affirmations et citations générées par IA doivent être vérifiées indépendamment.",
+            "Dépend d'API externes (Gemini, Tavily) et de l'environnement d'exécution (Kaggle/Colab)."
+          ]
+        }
+      },
+      "postshifterpro": {
+        "tagline": "Transforme un lien ou un article en brouillons prêts pour les réseaux sociaux et newsletters",
+        "summary": "Collez une URL ou un article et obtenez quatre brouillons adaptés : un fil X, un post LinkedIn, une section de newsletter et une légende Instagram, générés avec des modèles Llama hébergés sur Groq.",
+        "status": "Application web en ligne",
+        "projectType": "Projet indépendant",
+        "role": "Ingénieur full-stack & IA",
+        "highlights": [
+          "Extraction de contenu avec Cheerio",
+          "Quatre variantes par plateforme avec copie en un clic"
+        ],
+        "caseStudy": {
+          "problem": "Réadapter un même texte pour plusieurs plateformes sociales représente un travail manuel répétitif.",
+          "users": "Rédacteurs, spécialistes marketing et petites équipes publiant sur plusieurs réseaux.",
+          "built": [
+            "Ingestion d'URL et d'articles avec Cheerio.",
+            "Génération de quatre variantes par plateforme avec Llama via Groq.",
+            "Copie en un clic et retour en temps réel dans l'interface."
+          ],
+          "limitations": [
+            "Les brouillons générés doivent être relus avant publication."
+          ]
+        }
+      },
+      "live-interviewer": {
+        "tagline": "Génère des questions d'entretien basées sur des scénarios pour tout poste",
+        "summary": "Une application Next.js qui produit des questions d'entretien contextualisées et basées sur des scénarios pour un poste donné. Prend en charge plusieurs fournisseurs de modèles, gère les erreurs API et s'installe comme PWA.",
+        "status": "Application web en ligne",
+        "projectType": "Projet indépendant",
+        "role": "Ingénieur full-stack & IA",
+        "highlights": [
+          "Support multi-modèles (Mistral et Groq)",
+          "Reprise sur erreur API ; PWA installable"
+        ],
+        "caseStudy": {
+          "problem": "La préparation aux entretiens repose souvent sur des listes génériques peu adaptées au poste visé.",
+          "users": "Candidats et recruteurs préparant des questions ciblées.",
+          "built": [
+            "Génération de questions par scénario adaptées au poste.",
+            "Support de plusieurs fournisseurs de modèles avec gestion des pannes API.",
+            "PWA installable."
+          ],
+          "limitations": [
+            "Les questions générées constituent une base de départ à relire."
+          ]
+        }
+      },
+      "serenity-ai": {
+        "tagline": "Compagnon IA de bien-être pour la réflexion personnelle et le suivi d'humeur",
+        "summary": "Un compagnon de bien-être offrant des échanges bienveillants, un suivi d'humeur et des pistes de journalisation via des workflows d'agents écrits en JacLang avec des modèles hébergés sur Groq.",
+        "status": "Application web en ligne",
+        "projectType": "Projet indépendant",
+        "role": "Ingénieur full-stack & IA",
+        "highlights": [
+          "Conversation par agents, suivi d'humeur et analyse de journal"
+        ],
+        "caseStudy": {
+          "problem": "Les utilisateurs cherchent des moyens simples de faire le point sur leur humeur et leur bien-être entre deux suivis.",
+          "users": "Adultes recherchant un compagnon de journalisation et de suivi d'humeur.",
+          "built": [
+            "Conversations de soutien propulsées par des modèles Groq.",
+            "Suivi d'humeur, analyse de journal et détection de tendances.",
+            "Logique d'agents écrite en JacLang."
+          ],
+          "limitations": [
+            "Outil de bien-être, ne remplace pas un suivi professionnel en santé mentale."
+          ]
+        }
+      },
+      "codebase-genius": {
+        "tagline": "Génère la documentation d'un dépôt GitHub",
+        "summary": "Analyse un dépôt GitHub avec des LLM pour rédiger une ébauche de documentation et visualise la structure du code sous forme de graphe.",
+        "status": "Démo en ligne",
+        "projectType": "Projet indépendant",
+        "role": "Ingénieur full-stack & IA",
+        "liveNote": "Hébergé sur Streamlit Community Cloud ; l'application peut prendre un moment à démarrer.",
+        "highlights": [
+          "Documentation générée par LLM à partir de l'analyse du dépôt",
+          "Vue en graphe de la structure du code avec NetworkX"
+        ],
+        "caseStudy": {
+          "problem": "La documentation de bases de code inconnues est souvent absente ou obsolète.",
+          "users": "Développeurs prenant en main un nouveau dépôt.",
+          "built": [
+            "Analyse de dépôt et rédaction de documentation via l'API Gemini.",
+            "Visualisation en graphe de la structure du code avec NetworkX.",
+            "Interface Streamlit adossée à FastAPI."
+          ],
+          "limitations": [
+            "La documentation générée est une ébauche à vérifier face au code réel."
+          ]
+        }
+      },
+      "kazi-connect": {
+        "tagline": "Mise en relation emploi assistée par IA pour les chercheurs d'emploi",
+        "summary": "Une plateforme d'emploi utilisant l'IA pour rapprocher les candidats des offres adaptées, avec analyse de CV, évaluation des compétences, suivi des candidatures et recommandations personnalisées.",
+        "status": "Application web en ligne",
+        "projectType": "Projet indépendant",
+        "role": "Ingénieur full-stack & IA",
+        "highlights": [
+          "Analyse de CV et recommandations d'offres personnalisées",
+          "Suivi des candidatures ; PWA installable"
+        ],
+        "caseStudy": {
+          "problem": "Les chercheurs d'emploi passent beaucoup de temps à repérer les offres correspondant vraiment à leurs compétences.",
+          "users": "Chercheurs d'emploi au Kenya.",
+          "built": [
+            "Mise en relation assistée par IA entre profils et opportunités.",
+            "Analyse de CV, évaluation des compétences et suivi des candidatures.",
+            "PWA Next.js avec backend Firebase."
+          ],
+          "limitations": [
+            "Les correspondances sont des recommandations, pas des décisions d'embauche."
+          ]
+        }
+      },
+      "urbanspark-ai": {
+        "tagline": "Assistant créatif pour jeunes entrepreneurs kenyans, en sheng-anglais",
+        "summary": "Un concept d'application Flutter pour les entrepreneurs kenyans d'environ 15 à 25 ans. Il transforme une photo et un prompt en sheng-anglais en idées de logos, publications sociales, textes marketing, pistes commerciales et prochaines étapes.",
+        "status": "En développement",
+        "projectType": "Projet indépendant",
+        "role": "Ingénieur full-stack & IA",
+        "highlights": [
+          "Image et prompts en sheng-anglais pour des résultats culturellement adaptés",
+          "Cache hors ligne avec Hive ; backend Supabase"
+        ],
+        "caseStudy": {
+          "problem": "Les jeunes entrepreneurs manquent souvent de budget pour le branding et le marketing, et la plupart des outils IA ne comprennent pas le sheng.",
+          "users": "Entrepreneurs kenyans âgés d'environ 15 à 25 ans.",
+          "built": [
+            "Application Flutter avec gestion d'état Riverpod.",
+            "Prompts multimodaux (image et texte sheng-anglais) pour concepts de logo, contenus sociaux, textes marketing et plans d'action.",
+            "Cache hors ligne Hive et backend Supabase."
+          ],
+          "limitations": [
+            "En cours de développement et non publié publiquement."
+          ]
+        }
+      }
+    }
   },
   "education": {
     "title": "Diplômes",
@@ -37,7 +1183,11 @@
     "period": "{{start}} · Fin prévue en {{expected}}",
     "completedOn": "Obtenu en {{date}}",
     "snapshot": "Bilan en {{date}}. Moyenne (GPA) de {{gpa}}/{{scale}} et {{creditsEarned}} crédits obtenus sur {{creditsRequired}}.",
-    "distinction": "Mention Distinction · moyenne de {{average}} %"
+    "distinction": "Mention Distinction · moyenne de {{average}} %",
+    "titles": {
+      "uopeople": "B.Sc. Informatique (Computer Science)",
+      "mua": "Diplôme en TIC (Technologies de l'information et de la communication)"
+    }
   },
   "badges": {
     "title": "Certifications et formations",
@@ -83,7 +1233,8 @@
     "caseStudy": "Étude de cas",
     "privacy": "Charge le lecteur YouTube (youtube-nocookie.com).",
     "iframeTitle": "Playlist YouTube de démonstrations de projets",
-    "openOnYoutube": "Ouvrir la playlist sur YouTube"
+    "openOnYoutube": "Ouvrir la playlist sur YouTube",
+    "playlistTitle": "Mes projets en action"
   },
   "writing": {
     "title": "Articles et démos",
@@ -206,7 +1357,9 @@
     "ctaProjects": "Voir les projets",
     "ctaGithub": "Voir GitHub",
     "ctaDownloadCv": "Télécharger le CV",
-    "ctaContact": "Me contacter"
+    "ctaContact": "Me contacter",
+    "location": "Kenya",
+    "headline": "Ingénieur logiciel & IA | IA agentique & MCP | Machine Learning appliqué | Cloud & Automatisation"
   },
   "about": {
     "title": "À propos",
@@ -280,6 +1433,9 @@
         "Tournage, montage et diffusion en direct d’événements.",
         "Appui à la communication avec les parties prenantes et aux opérations média numériques."
       ]
+    },
+    "locations": {
+      "pap": "Midrand, Afrique du Sud"
     }
   },
   "expertise": {
@@ -319,7 +1475,8 @@
     "errorEmail": "Veuillez saisir votre adresse e-mail."
   },
   "footer": {
-    "social": "Réseaux sociaux"
+    "social": "Réseaux sociaux",
+    "roleTitle": "Ingénieur logiciel & IA"
   },
   "notFound": {
     "title": "Page introuvable",

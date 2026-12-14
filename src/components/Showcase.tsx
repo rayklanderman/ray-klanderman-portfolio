@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { FaPlay, FaYoutube } from 'react-icons/fa';
 import { LINKS, SHOWCASE, showcaseEmbedUrl } from '../data/site';
 import { getProjectBySlug, projectPath } from '../data/projects';
+import { localizeProject } from '../i18n/localizeProject';
 import './Showcase.scss';
 
 const thumb = (id: string, size: 'lg' | 'sm') => `/images/showcase/${id}${size === 'sm' ? '-sm' : ''}.jpg`;
@@ -13,7 +14,7 @@ const thumb = (id: string, size: 'lg' | 'sm') => `/images/showcase/${id}${size =
  * third-party script) loads only after the visitor presses play or picks a video.
  */
 const Showcase: FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(false);
   const videos = SHOWCASE.videos;
@@ -69,13 +70,14 @@ const Showcase: FC = () => {
           <p className="showcase__playlist-head">
             <FaYoutube aria-hidden="true" />
             <span>
-              <strong>{SHOWCASE.playlistTitle}</strong>
+              <strong>{t('showcase.playlistTitle', { defaultValue: SHOWCASE.playlistTitle })}</strong>
               <span className="showcase__count">{t('showcase.videoCount', { count: videos.length })}</span>
             </span>
           </p>
           <ol className="showcase__list" aria-label={t('showcase.listLabel')}>
             {videos.map((video, i) => {
-              const project = getProjectBySlug(video.project);
+              const rawProject = getProjectBySlug(video.project);
+              const project = rawProject ? localizeProject(rawProject, t, i18n.language) : undefined;
               const isActive = i === active;
               return (
                 <li key={video.id} className={`showcase__item${isActive ? ' is-active' : ''}`}>

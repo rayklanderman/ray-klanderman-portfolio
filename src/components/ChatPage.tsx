@@ -11,12 +11,21 @@ const ChatPage = () => {
 
   const suggestions = t('chat.suggestions', { returnObjects: true }) as string[];
 
+  const greeting = t('chat.greeting');
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: 'assistant',
-      content: t('chat.greeting'),
+      content: greeting,
     },
   ]);
+
+  useEffect(() => {
+    setMessages((prev) =>
+      prev.length === 1 && prev[0].role === 'assistant' && prev[0].content !== greeting
+        ? [{ role: 'assistant', content: greeting }]
+        : prev,
+    );
+  }, [greeting]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);

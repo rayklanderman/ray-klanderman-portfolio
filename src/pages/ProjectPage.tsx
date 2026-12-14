@@ -13,6 +13,7 @@ import {
   projectPath,
   publicRepoUrl,
 } from '../data/projects';
+import { localizeProject } from '../i18n/localizeProject';
 import './ProjectPage.scss';
 
 const Glance: FC<{ project: Project }> = ({ project }) => {
@@ -31,7 +32,7 @@ const Glance: FC<{ project: Project }> = ({ project }) => {
     [t('caseStudy.type'), project.projectType],
     [t('caseStudy.context'), project.event],
     [t('caseStudy.years'), project.years],
-    [t('caseStudy.categories'), project.categories.map((c) => CATEGORY_LABELS[c]).join(' · ')],
+    [t('caseStudy.categories'), project.categories.map((c) => t(`projects.categories.${c}`, { defaultValue: CATEGORY_LABELS[c] })).join(' · ')],
     [
       t('caseStudy.source'),
       repoUrl ? (
@@ -60,12 +61,14 @@ const Glance: FC<{ project: Project }> = ({ project }) => {
 
 const ProjectPage: FC = () => {
   const { slug } = useParams();
-  const { t } = useTranslation();
-  const project = getProjectBySlug(slug);
+  const { t, i18n } = useTranslation();
+  const rawProject = getProjectBySlug(slug);
 
-  if (!project) {
+  if (!rawProject) {
     return <NotFoundPage kind="project" />;
   }
+
+  const project = localizeProject(rawProject, t, i18n.language);
 
   const { caseStudy: cs } = project;
   const programmePortfolio = CREDENTIALS.find((record) => record.id === cs.trainingCredential)?.portfolioUrl;

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { FaExternalLinkAlt, FaGithub, FaLock, FaCode } from 'react-icons/fa';
 import { projectPath, publicRepoUrl, Project } from '../data/projects';
+import { localizeProject } from '../i18n/localizeProject';
 import './FlagshipCard.scss';
 
 interface FlagshipCardProps {
@@ -10,8 +11,9 @@ interface FlagshipCardProps {
   logo: string;
 }
 
-const FlagshipCard: FC<FlagshipCardProps> = ({ project, logo }) => {
-  const { t } = useTranslation();
+const FlagshipCard: FC<FlagshipCardProps> = ({ project: rawProject, logo }) => {
+  const { t, i18n } = useTranslation();
+  const project = localizeProject(rawProject, t, i18n.language);
   const repoUrl = publicRepoUrl(project);
   const isPrivate = project.repo.visibility === 'private';
 

@@ -28,7 +28,14 @@
     "sourcePublic": "Public repository",
     "sourceNotListed": "Not listed",
     "techLabel": "Technologies",
-    "keyResult": "Key result"
+    "keyResult": "Key result",
+    "categories": {
+      "ai": "Applied AI & Agents",
+      "ml": "Machine Learning & Data",
+      "web": "Web & SaaS",
+      "mobile": "Mobile & Accessibility",
+      "civic": "Civic & Social Impact"
+    }
   },
   "education": {
     "title": "Education",
@@ -37,7 +44,11 @@
     "period": "{{start}} · Expected {{expected}}",
     "completedOn": "Completed {{date}}",
     "snapshot": "Academic snapshot, {{date}}. GPA {{gpa}}/{{scale}} with {{creditsEarned}} of {{creditsRequired}} credits earned.",
-    "distinction": "Distinction · {{average}}% average"
+    "distinction": "Distinction · {{average}}% average",
+    "titles": {
+      "uopeople": "B.Sc. Computer Science",
+      "mua": "Diploma in ICT (Information & Communication Technology)"
+    }
   },
   "badges": {
     "title": "Certifications & Training",
@@ -83,7 +94,8 @@
     "caseStudy": "Case study",
     "privacy": "Loads the YouTube player (youtube-nocookie.com).",
     "iframeTitle": "Project demo playlist on YouTube",
-    "openOnYoutube": "Open the playlist on YouTube"
+    "openOnYoutube": "Open the playlist on YouTube",
+    "playlistTitle": "My Projects in Action"
   },
   "writing": {
     "title": "Writing & demos",
@@ -206,7 +218,9 @@
     "ctaProjects": "Explore projects",
     "ctaGithub": "View GitHub",
     "ctaDownloadCv": "Download CV",
-    "ctaContact": "Contact me"
+    "ctaContact": "Contact me",
+    "location": "Kenya",
+    "headline": "Software & AI Engineer | Agentic AI & MCP | Applied Machine Learning | Cloud & Automation"
   },
   "about": {
     "title": "About",
@@ -274,6 +288,9 @@
         "Filmed, edited and livestreamed events.",
         "Supported stakeholder communications and technology-assisted media operations."
       ]
+    },
+    "locations": {
+      "pap": "Midrand, South Africa"
     }
   },
   "expertise": {
@@ -313,7 +330,8 @@
     "errorEmail": "Please enter your email address."
   },
   "footer": {
-    "social": "Social profiles"
+    "social": "Social profiles",
+    "roleTitle": "Software & AI Engineer"
   },
   "notFound": {
     "title": "Page not found",

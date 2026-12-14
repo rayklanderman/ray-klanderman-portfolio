@@ -21,7 +21,7 @@ const Footer: FC = () => {
         <div>
           <p className="site-footer__name">{PERSON.displayName}</p>
           <p className="site-footer__role">
-            {PERSON.title} · {PERSON.location}
+            {t('footer.roleTitle', { defaultValue: PERSON.title })} · {t('hero.location', { defaultValue: PERSON.location })}
           </p>
         </div>
         <ul className="site-footer__social" role="list" aria-label={t('footer.social')}>

@@ -43,7 +43,7 @@ const Projects: FC = () => {
 
   const filters: { id: Filter; label: string }[] = [
     { id: 'all', label: t('projects.filterAll') },
-    ...categories.map((c) => ({ id: c, label: CATEGORY_LABELS[c] })),
+    ...categories.map((c) => ({ id: c, label: t(`projects.categories.${c}`, { defaultValue: CATEGORY_LABELS[c] }) })),
   ];
 
   return (

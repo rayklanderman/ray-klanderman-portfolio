@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FaCode, FaExternalLinkAlt, FaGithub, FaLock, FaTrophy } from 'react-icons/fa';
 import { Project, projectPath, publicRepoUrl } from '../data/projects';
+import { localizeProject } from '../i18n/localizeProject';
 
 interface ProjectLinksProps {
   project: Project;
@@ -63,8 +64,9 @@ interface ProjectCardProps {
   headingLevel?: 'h3' | 'h4';
 }
 
-const ProjectCard: FC<ProjectCardProps> = ({ project, variant, headingLevel = 'h3' }) => {
-  const { t } = useTranslation();
+const ProjectCard: FC<ProjectCardProps> = ({ project: rawProject, variant, headingLevel = 'h3' }) => {
+  const { t, i18n } = useTranslation();
+  const project = localizeProject(rawProject, t, i18n.language);
   const Heading = headingLevel;
   const titleId = `project-${project.slug}-title`;
   const isFeatured = variant === 'featured';

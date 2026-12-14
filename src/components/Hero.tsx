@@ -2,7 +2,7 @@ import { FC, useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
-import { FaDownload, FaFileAlt, FaGithub, FaLinkedin, FaShareAlt } from 'react-icons/fa';
+import { FaDownload, FaEnvelope, FaFileAlt, FaGithub, FaLinkedin, FaShareAlt } from 'react-icons/fa';
 import CVRequestModal from './CVRequestModal';
 import { CV_PUBLIC_URL, LINKS, PERSON, SITE_URL } from '../data/site';
 import './Hero.scss';
@@ -46,11 +46,11 @@ const Hero: FC = () => {
         </div>
 
         <div className="hero__text">
-          <p className="hero__eyebrow mono">{PERSON.location}</p>
+          <p className="hero__eyebrow mono">{t('hero.location', { defaultValue: PERSON.location })}</p>
           <h1 id="hero-title" className="hero__name">
             <span className="highlight">Raymond</span> (DevRay) Klanderman
           </h1>
-          <p className="hero__headline">{PERSON.headline}</p>
+          <p className="hero__headline">{t('hero.headline', { defaultValue: PERSON.headline })}</p>
 
           <div className="hero__ctas">
             <Link to={{ pathname: '/', hash: '#projects' }} className="btn btn--primary">
@@ -78,8 +78,8 @@ const Hero: FC = () => {
                 <FaFileAlt aria-hidden="true" /> {t('header.downloadCV')}
               </button>
             )}
-            <Link to={{ pathname: '/', hash: '#contact' }} className="btn btn--ghost">
-              {t('hero.ctaContact')}
+            <Link to={{ pathname: '/', hash: '#contact' }} className="btn btn--secondary">
+              <FaEnvelope aria-hidden="true" /> {t('hero.ctaContact')}
             </Link>
           </div>
 

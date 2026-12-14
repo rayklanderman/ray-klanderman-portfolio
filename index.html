@@ -1,9 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#10231C" />
+    <meta name="theme-color" content="#fcfaf5" />
+    <script>
+      try {
+        if (localStorage.getItem('colorTheme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', '#10231C');
+        }
+      } catch (e) {}
+    </script>
 
     <!--seo:start-->
     <title>Raymond (DevRay) Klanderman | Software &amp; AI Engineer | Agentic AI &amp; MCP | Applied Machine Learning | Cloud &amp; Automation</title>
